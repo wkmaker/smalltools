@@ -8,6 +8,7 @@ const CATEGORY_EN_LABELS: Record<string, string> = {
   finance: 'Financial Tools',
   workplace: 'Workplace & Life',
   developer: 'Developer Tools',
+  security: 'Security & Privacy',
   network: 'Network Utilities',
   media: 'Media & Documents',
   utility: 'Life & Entertainment',
@@ -89,12 +90,12 @@ export default function NotFound() {
                     </span>
                   </div>
                   <span className="text-xs bg-select-bg px-2 py-0.5 rounded-full text-text-sub font-mono">
-                    {cat.tools.length} Tools
+                    {cat.tools.filter((t) => !t.isExternal).length} Tools
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-2.5">
-                  {cat.tools.slice(0, 4).map((tool) => (
+                  {cat.tools.filter((t) => !t.isExternal).slice(0, 4).map((tool) => (
                     <Link
                       key={tool.href}
                       href={tool.href}

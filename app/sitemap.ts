@@ -17,8 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/privacy/en/`, lastModified: LAST_MODIFIED, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  // 工具頁一律由中央註冊表 app/config/tools-meta.ts 推導，新增工具無需再改本檔。
+  // 工具頁一律由中央註冊表 app/config/tools-meta.ts 推導，新增工具無需再改本檔（跳過外部合作服務卡片）。
   for (const tool of ALL_TOOLS_META) {
+    if (tool.isExternal) continue;
     entries.push(
       { url: `${BASE_URL}${tool.href}`, lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },
       { url: `${BASE_URL}${tool.hrefEn}`, lastModified: LAST_MODIFIED, changeFrequency: 'monthly', priority: 0.8 },

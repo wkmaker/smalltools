@@ -145,10 +145,13 @@
 }
 
 .tabBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 50px;
-    padding: 0.55rem 1.25rem;
+    padding: 0.55rem 1.15rem;
     color: var(--text-secondary);
     font-size: 0.875rem;
     font-weight: 500;
@@ -156,6 +159,27 @@
     cursor: pointer;
     transition: all 0.25s ease;
     font-family: var(--font-main);
+}
+
+.tabCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.25rem;
+    padding: 0 0.4rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, 0.07);
+    color: inherit;
+    opacity: 0.85;
+}
+
+.tabBtn.active .tabCount {
+    background: rgba(0, 240, 255, 0.18);
+    opacity: 1;
 }
 
 .tabBtn:hover {
@@ -214,6 +238,11 @@
 .categorySection[data-section="developer"] .sectionTitle::before {
     background: linear-gradient(180deg, #00f0ff, #0077ff);
     box-shadow: 0 0 8px rgba(0, 195, 255, 0.6);
+}
+
+.categorySection[data-section="security"] .sectionTitle::before {
+    background: linear-gradient(180deg, #10b981, #06b6d4);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
 }
 
 .categorySection[data-section="network"] .sectionTitle::before {
@@ -567,6 +596,31 @@
 .screenCaptureCard:hover h3 { color: #ff3b30; text-shadow: 0 0 10px rgba(255, 59, 48, 0.4); }
 .screenCaptureCard .cardAction { color: #ff3b30; }
 
+.prv5PartnerCard::before { background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(16, 185, 129, 0.08), transparent 40%); }
+.prv5PartnerCard:hover { border-color: rgba(16, 185, 129, 0.45); box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 22px rgba(16, 185, 129, 0.18); }
+.prv5PartnerCard:hover h3 { color: #34d399; text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+.prv5PartnerCard .cardAction { color: #34d399; }
+
+.partnerBadge {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    z-index: 5;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
 
 .placeholderCard {
     border-style: dashed;
@@ -826,6 +880,23 @@
 :global([data-theme='light']) .calendarCard .cardAction { color: #0891b2; text-shadow: none; } /* 深青藍 */
 :global([data-theme='light']) .screenCaptureCard:hover h3,
 :global([data-theme='light']) .screenCaptureCard .cardAction { color: #dc2626; text-shadow: none; } /* 深紅 */
+
+:global([data-theme='light']) .prv5PartnerCard:hover h3,
+:global([data-theme='light']) .prv5PartnerCard .cardAction { color: #047857; text-shadow: none; } /* 深翡翠綠 (WCAG AA) */
+
+:global([data-theme='light']) .partnerBadge {
+    color: #047857;
+    background: rgba(5, 150, 105, 0.1);
+    border-color: rgba(5, 150, 105, 0.3);
+}
+
+:global([data-theme='light']) .tabCount {
+    background: rgba(15, 23, 42, 0.06);
+}
+
+:global([data-theme='light']) .tabBtn.active .tabCount {
+    background: rgba(2, 132, 199, 0.14);
+}
 
 
 /* ====== 常用工具釘選按鈕 (Pin Button) ====== */

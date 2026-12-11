@@ -170,7 +170,11 @@ export default function CommandPalette() {
           isPinned,
           onSelect: () => {
             setIsOpen(false);
-            router.push(targetHref);
+            if (tool.isExternal) {
+              window.open(targetHref, '_blank', 'noopener,noreferrer');
+            } else {
+              router.push(targetHref);
+            }
           },
         });
       }
