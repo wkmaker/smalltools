@@ -1,4 +1,4 @@
-export type Category = 'finance' | 'workplace' | 'developer' | 'network' | 'media' | 'utility';
+export type Category = 'finance' | 'workplace' | 'developer' | 'security' | 'network' | 'media' | 'utility';
 
 export interface ToolMeta {
   name: string;
@@ -13,6 +13,14 @@ export interface ToolMeta {
   category: Category;
   keywords: string;
   keywordsEn: string;
+  /** 外部合作服務卡片（開新分頁、不納入站內 sitemap 與 SEO 頁面稽核） */
+  isExternal?: boolean;
+  /** 卡片右上角標記（如「合作夥伴」/「Partner」） */
+  badge?: string;
+  badgeEn?: string;
+  /** 外部卡片底部行動文案（如「前往 prv5.com」） */
+  externalAction?: string;
+  externalActionEn?: string;
 }
 
 export interface CategoryMetaSection {
@@ -243,20 +251,6 @@ export const CATEGORIES_META: CategoryMetaSection[] = [
         keywordsEn: 'url encoder decoder uri component query params parse encode decode',
       },
       {
-        name: '安全密碼生成器',
-        nameEn: 'Secure Password Generator',
-        subtitle: 'PASSWORD GENERATOR (CSPRNG)',
-        subtitleEn: 'PASSWORD GENERATOR (CSPRNG)',
-        description: '密碼學安全強隨機數密碼生成工具（CSPRNG），支援排除易混淆字元、強制每種字元分佈、即時強度評估與生成歷史記錄。',
-        descriptionEn: 'Cryptographically secure random password generator (CSPRNG) with character exclusion, entropy strength evaluation, and generation history.',
-        href: '/password/',
-        hrefEn: '/password/en/',
-        cardClass: 'passwordCard',
-        category: 'developer',
-        keywords: '安全密碼生成器 password generator csprng 強度 隨機',
-        keywordsEn: 'password generator csprng secure random entropy strength history',
-      },
-      {
         name: 'JSON 格式化與美化器',
         nameEn: 'JSON Formatter & Minifier',
         subtitle: 'JSON FORMATTER & MINIFIER',
@@ -269,64 +263,6 @@ export const CATEGORIES_META: CategoryMetaSection[] = [
         category: 'developer',
         keywords: 'json 格式化 美化器 formatter minifier lint 驗證 壓縮',
         keywordsEn: 'json formatter minifier beautifier lint tree view parser validate',
-      },
-      {
-        name: 'SSL 憑證格式轉換器',
-        nameEn: 'SSL Certificate Converter',
-        subtitle: 'SSL CERTIFICATE CONVERTER',
-        subtitleEn: 'SSL CERTIFICATE CONVERTER',
-        description: '專業的安全 SSL 憑證格式轉換工具。支援 PFX/P12, PEM, DER 雙向轉換，具備私鑰/憑證金鑰雜湊匹配檢查與證書到期動態警示。',
-        descriptionEn: 'Secure SSL certificate format converter. Convert between PFX/P12, PEM, and DER with private key hash matching and expiration alerts.',
-        href: '/ssl-converter/',
-        hrefEn: '/ssl-converter/en/',
-        cardClass: 'sslConverterCard',
-        category: 'developer',
-        keywords: 'ssl certificate converter pfx p12 pem der key crt ca-bundle x509 pkcs12 憑證 格式 轉換 密鑰 雜湊',
-        keywordsEn: 'ssl certificate converter pfx p12 pem der x509 crt key pkcs12',
-      },
-      {
-        name: 'CA / 伺服器憑證產生器',
-        nameEn: 'CA & Server Certificate Generator',
-        subtitle: 'SELF-SIGNED CA & SERVER CERT GENERATOR',
-        subtitleEn: 'SELF-SIGNED CA & SERVER CERT GENERATOR',
-        description: '純前端自簽憑證產生工具，支援「純自簽」或「CA + 伺服器憑證」兩種模式，可選 RSA / ECDSA / Ed25519 金鑰演算法與 PEM / DER / PKCS#12 輸出格式，適合本地開發與內部測試 HTTPS 環境。',
-        descriptionEn: 'Pure client-side self-signed certificate generator with a direct or CA-issued mode, RSA / ECDSA / Ed25519 key algorithms, and PEM / DER / PKCS#12 output, ideal for local development and internal test HTTPS environments.',
-        href: '/cert-generator/',
-        hrefEn: '/cert-generator/en/',
-        cardClass: 'certGeneratorCard',
-        category: 'developer',
-        keywords: 'ca 憑證產生器 自簽憑證 伺服器憑證 self-signed certificate generator ssl san rsa ecdsa ed25519 pkcs12 der 根憑證 本地開發',
-        keywordsEn: 'self-signed certificate generator ca root certificate server certificate san rsa ecdsa ed25519 pkcs12 der localhost https',
-      },
-      {
-        name: 'HAR 敏感資料清理工具',
-        nameEn: 'HAR Sanitizer & Privacy Cleaner',
-        subtitle: 'HAR SANITIZER & PRIVACY CLEANER',
-        subtitleEn: 'HAR SANITIZER & PRIVACY CLEANER',
-        description: '專業純前端 HAR 封包脫敏與瘦身神器！一鍵清除 Cookie、授權 Token、JWT、API 密鑰與敏感個資，並可自動刪除肥大二進位媒體酬載，100% 本機運算守護資安。',
-        descriptionEn: 'Zero-server client-side HAR desensitization tool. Strip cookies, auth tokens, JWT, API keys, and bloated binary payloads with 100% local privacy.',
-        href: '/har-cleaner/',
-        hrefEn: '/har-cleaner/en/',
-        cardClass: 'harCleanerCard',
-        category: 'developer',
-        keywords: 'har cleaner sanitizer privacy cookie token jwt api key redacted 敏感資料 脫敏 封包 清理 瘦身',
-        keywordsEn: 'har cleaner sanitizer privacy cookie token jwt api key redact security',
-      },
-      {
-        name: '檔案雜湊計算與校驗工具',
-        nameEn: 'File Hash Calculator & Checksum Verifier',
-        subtitle: 'FILE HASH CALCULATOR & CHECKSUM VERIFIER',
-        subtitleEn: 'FILE HASH CALCULATOR & CHECKSUM VERIFIER',
-        description:
-          '純前端檔案雜湊計算與完整性校驗工具，拖曳檔案即可算出 MD5 / SHA-1 / SHA-256 / SHA-512 / CRC32，並可直接丟入官方校驗清單檔案（含 .sfv）自動比對是否相符。',
-        descriptionEn:
-          'Client-side file hash calculator and integrity checker. Compute MD5 / SHA-1 / SHA-256 / SHA-512 / CRC32 and drop in the official checksum manifest (including .sfv) for automatic verification.',
-        href: '/checksum-verifier/',
-        hrefEn: '/checksum-verifier/en/',
-        cardClass: 'checksumCard',
-        category: 'developer',
-        keywords: '檔案雜湊計算 md5 sha256 sha512 crc32 checksum verifier 校驗碼 完整性驗證 sha256sum md5sum sfv',
-        keywordsEn: 'file hash calculator md5 sha256 sha512 crc32 checksum verifier integrity check sha256sum md5sum sfv',
       },
       {
         name: 'Epoch 時間戳記轉換',
@@ -383,6 +319,105 @@ export const CATEGORIES_META: CategoryMetaSection[] = [
         category: 'developer',
         keywords: '台灣統一編號產生器 統一編號產生器 統編產生器 統編驗證 2023統編新制 mod 5 檢查碼 電子發票測試 taiwan ubn tax id generator',
         keywordsEn: 'taiwan ubn generator tax id validator unified business number gui checksum mod 5 qa test data',
+      },
+    ],
+  },
+  {
+    id: 'security',
+    label: '資安與隱私',
+    labelEn: 'Security & Privacy',
+    emoji: '🛡️',
+    tools: [
+      {
+        name: '安全密碼生成器',
+        nameEn: 'Secure Password Generator',
+        subtitle: 'PASSWORD GENERATOR (CSPRNG)',
+        subtitleEn: 'PASSWORD GENERATOR (CSPRNG)',
+        description: '密碼學安全強隨機數密碼生成工具（CSPRNG），支援排除易混淆字元、強制每種字元分佈、即時強度評估與生成歷史記錄。',
+        descriptionEn: 'Cryptographically secure random password generator (CSPRNG) with character exclusion, entropy strength evaluation, and generation history.',
+        href: '/password/',
+        hrefEn: '/password/en/',
+        cardClass: 'passwordCard',
+        category: 'security',
+        keywords: '安全密碼生成器 password generator csprng 強度 隨機',
+        keywordsEn: 'password generator csprng secure random entropy strength history',
+      },
+      {
+        name: 'SSL 憑證格式轉換器',
+        nameEn: 'SSL Certificate Converter',
+        subtitle: 'SSL CERTIFICATE CONVERTER',
+        subtitleEn: 'SSL CERTIFICATE CONVERTER',
+        description: '專業的安全 SSL 憑證格式轉換工具。支援 PFX/P12, PEM, DER 雙向轉換，具備私鑰/憑證金鑰雜湊匹配檢查與證書到期動態警示。',
+        descriptionEn: 'Secure SSL certificate format converter. Convert between PFX/P12, PEM, and DER with private key hash matching and expiration alerts.',
+        href: '/ssl-converter/',
+        hrefEn: '/ssl-converter/en/',
+        cardClass: 'sslConverterCard',
+        category: 'security',
+        keywords: 'ssl certificate converter pfx p12 pem der key crt ca-bundle x509 pkcs12 憑證 格式 轉換 密鑰 雜湊',
+        keywordsEn: 'ssl certificate converter pfx p12 pem der x509 crt key pkcs12',
+      },
+      {
+        name: 'CA / 伺服器憑證產生器',
+        nameEn: 'CA & Server Certificate Generator',
+        subtitle: 'SELF-SIGNED CA & SERVER CERT GENERATOR',
+        subtitleEn: 'SELF-SIGNED CA & SERVER CERT GENERATOR',
+        description: '純前端自簽憑證產生工具，支援「純自簽」或「CA + 伺服器憑證」兩種模式，可選 RSA / ECDSA / Ed25519 金鑰演算法與 PEM / DER / PKCS#12 輸出格式，適合本地開發與內部測試 HTTPS 環境。',
+        descriptionEn: 'Pure client-side self-signed certificate generator with a direct or CA-issued mode, RSA / ECDSA / Ed25519 key algorithms, and PEM / DER / PKCS#12 output, ideal for local development and internal test HTTPS environments.',
+        href: '/cert-generator/',
+        hrefEn: '/cert-generator/en/',
+        cardClass: 'certGeneratorCard',
+        category: 'security',
+        keywords: 'ca 憑證產生器 自簽憑證 伺服器憑證 self-signed certificate generator ssl san rsa ecdsa ed25519 pkcs12 der 根憑證 本地開發',
+        keywordsEn: 'self-signed certificate generator ca root certificate server certificate san rsa ecdsa ed25519 pkcs12 der localhost https',
+      },
+      {
+        name: 'HAR 敏感資料清理工具',
+        nameEn: 'HAR Sanitizer & Privacy Cleaner',
+        subtitle: 'HAR SANITIZER & PRIVACY CLEANER',
+        subtitleEn: 'HAR SANITIZER & PRIVACY CLEANER',
+        description: '專業純前端 HAR 封包脫敏與瘦身神器！一鍵清除 Cookie、授權 Token、JWT、API 密鑰與敏感個資，並可自動刪除肥大二進位媒體酬載，100% 本機運算守護資安。',
+        descriptionEn: 'Zero-server client-side HAR desensitization tool. Strip cookies, auth tokens, JWT, API keys, and bloated binary payloads with 100% local privacy.',
+        href: '/har-cleaner/',
+        hrefEn: '/har-cleaner/en/',
+        cardClass: 'harCleanerCard',
+        category: 'security',
+        keywords: 'har cleaner sanitizer privacy cookie token jwt api key redacted 敏感資料 脫敏 封包 清理 瘦身',
+        keywordsEn: 'har cleaner sanitizer privacy cookie token jwt api key redact security',
+      },
+      {
+        name: '檔案雜湊計算與校驗工具',
+        nameEn: 'File Hash Calculator & Checksum Verifier',
+        subtitle: 'FILE HASH CALCULATOR & CHECKSUM VERIFIER',
+        subtitleEn: 'FILE HASH CALCULATOR & CHECKSUM VERIFIER',
+        description:
+          '純前端檔案雜湊計算與完整性校驗工具，拖曳檔案即可算出 MD5 / SHA-1 / SHA-256 / SHA-512 / CRC32，並可直接丟入官方校驗清單檔案（含 .sfv）自動比對是否相符。',
+        descriptionEn:
+          'Client-side file hash calculator and integrity checker. Compute MD5 / SHA-1 / SHA-256 / SHA-512 / CRC32 and drop in the official checksum manifest (including .sfv) for automatic verification.',
+        href: '/checksum-verifier/',
+        hrefEn: '/checksum-verifier/en/',
+        cardClass: 'checksumCard',
+        category: 'security',
+        keywords: '檔案雜湊計算 md5 sha256 sha512 crc32 checksum verifier 校驗碼 完整性驗證 sha256sum md5sum sfv',
+        keywordsEn: 'file hash calculator md5 sha256 sha512 crc32 checksum verifier integrity check sha256sum md5sum sfv',
+      },
+      {
+        name: 'PRV5 私密檔案分享',
+        nameEn: 'PRV5 Private File Sharing',
+        subtitle: 'ENCRYPTED & EPHEMERAL FILE SHARING',
+        subtitleEn: 'ENCRYPTED & EPHEMERAL FILE SHARING',
+        description: '專注隱私保護的暫時性檔案與筆記分享服務。支援端對端加密、密碼保護，並可依時間或存取次數自動銷毀，適合安全傳遞機敏檔案。',
+        descriptionEn: 'Privacy-first temporary file and note sharing service with end-to-end encryption, password protection, and automatic destruction by time or view limit.',
+        href: 'https://www.prv5.com/zh-tw/?utm_source=smalltools&utm_medium=partner',
+        hrefEn: 'https://www.prv5.com/en/?utm_source=smalltools&utm_medium=partner',
+        cardClass: 'prv5PartnerCard',
+        category: 'security',
+        keywords: 'prv5 私密分享 加密傳檔 閱後即焚 暫時性檔案分享 私密筆記 端對端加密 e2ee 安全傳檔',
+        keywordsEn: 'prv5 private file sharing encrypted transfer ephemeral burn after reading secure note e2ee',
+        isExternal: true,
+        badge: '合作夥伴',
+        badgeEn: 'Partner',
+        externalAction: '前往 prv5.com',
+        externalActionEn: 'Visit prv5.com',
       },
     ],
   },

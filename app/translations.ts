@@ -38,7 +38,7 @@ export const TRANSLATIONS: Record<'zh-TW' | 'en', HomeTranslations> = {
     title: '工具庫',
     subtitleTop: 'MY TOOLBOX',
     pageDescription:
-      '免費、無廣告、精緻的線上工具庫。涵蓋房貸/信貸/車貸計算機、JSON格式化、Base64/URL編碼解碼、密碼生成器、SSL憑證轉換、DNS診斷等 39+ 開發與理財工具，免下載即用。',
+      '免費、無廣告、精緻的線上工具庫。涵蓋房貸/信貸/車貸計算機、JSON格式化、Base64/URL編碼解碼、密碼生成器、SSL憑證轉換、DNS診斷等 40+ 開發、資安與理財工具，免下載即用。',
     searchPlaceholder: '搜尋工具... (e.g. loan, json, base64)',
     searchClearTitle: '清除搜尋',
     openTool: '開啟工具',
@@ -54,6 +54,7 @@ export const TRANSLATIONS: Record<'zh-TW' | 'en', HomeTranslations> = {
       finance: '金融理財',
       workplace: '職場生活',
       developer: '開發輔助',
+      security: '資安隱私',
       network: '網路維運',
       media: '圖片文件',
       utility: '生活娛樂',
@@ -74,7 +75,7 @@ export const TRANSLATIONS: Record<'zh-TW' | 'en', HomeTranslations> = {
     title: 'Online Toolbox',
     subtitleTop: 'FREE WEB UTILITIES',
     pageDescription:
-      'Free, ad-free, and crafted online developer & utility toolbox. Featuring mortgage/loan calculators, JSON formatter, Base64/URL tools, CSPRNG password generator, SSL converter, DNS dig and 39+ utilities with 100% local privacy.',
+      'Free, ad-free, and crafted online developer & utility toolbox. Featuring mortgage/loan calculators, JSON formatter, Base64/URL tools, CSPRNG password generator, SSL converter, DNS dig and 40+ utilities with 100% local privacy.',
     searchPlaceholder: 'Search tools... (e.g. loan, json, base64)',
     searchClearTitle: 'Clear search',
     openTool: 'Open Tool',
@@ -90,6 +91,7 @@ export const TRANSLATIONS: Record<'zh-TW' | 'en', HomeTranslations> = {
       finance: 'Finance',
       workplace: 'Workplace',
       developer: 'Dev Tools',
+      security: 'Security',
       network: 'Network',
       media: 'Media & Docs',
       utility: 'Utilities',

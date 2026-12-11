@@ -123,7 +123,7 @@ export default function ToolLayout({
     if (!matchedCategory) return [];
     const currentSlug = cleanPath.split('/')[0];
     return matchedCategory.tools
-      .filter((t) => t.href.replace(/^\/|\/$/g, '') !== currentSlug)
+      .filter((t) => !t.isExternal && t.href.replace(/^\/|\/$/g, '') !== currentSlug)
       .slice(0, 4);
   }, [matchedCategory, cleanPath]);
 

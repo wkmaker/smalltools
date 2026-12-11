@@ -19,7 +19,15 @@ const ARROW_SVG = (
   </svg>
 );
 
-const ALL_TABS: Tab[] = ['all', 'finance', 'workplace', 'developer', 'network', 'media', 'utility'];
+const EXTERNAL_ARROW_SVG = (
+  <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <polyline points="15 3 21 3 21 9" />
+    <line x1="10" y1="14" x2="21" y2="3" />
+  </svg>
+);
+
+const ALL_TABS: Tab[] = ['all', 'finance', 'workplace', 'developer', 'security', 'network', 'media', 'utility'];
 
 const ACTIVE_TAB_KEY = 'smalltools_active_tab';
 
@@ -228,6 +236,22 @@ export default function HomeClient({ lang }: HomeClientProps) {
   };
 
   const allTools = useMemo(() => CATEGORIES.flatMap((s: CategorySection) => s.tools), []);
+  const tabCounts = useMemo(() => {
+    const counts: Record<Tab, number> = {
+      all: allTools.length,
+      finance: 0,
+      workplace: 0,
+      developer: 0,
+      security: 0,
+      network: 0,
+      media: 0,
+      utility: 0,
+    };
+    CATEGORIES.forEach((s) => {
+      counts[s.id] = s.tools.length;
+    });
+    return counts;
+  }, [allTools]);
   const pinnedTools = useMemo(() => {
     return pinnedHrefs
       .map((href: string) => allTools.find((t: Tool) => t.href === href))
@@ -353,7 +377,8 @@ export default function HomeClient({ lang }: HomeClientProps) {
               role="tab"
               aria-selected={activeTab === tab}
             >
-              {t.tabLabels[tab]}
+              <span>{t.tabLabels[tab]}</span>
+              <span className={styles.tabCount}>{tabCounts[tab]}</span>
             </button>
           ))}
         </div>
@@ -479,6 +504,38 @@ export default function HomeClient({ lang }: HomeClientProps) {
                 const toolName = isEn ? tool.nameEn : tool.name;
                 const toolSubtitle = isEn ? tool.subtitleEn : tool.subtitle;
                 const toolDesc = isEn ? tool.descriptionEn : tool.description;
+                const badgeText = isEn ? tool.badgeEn : tool.badge;
+
+                if (tool.isExternal) {
+                  const actionLabel = (isEn ? tool.externalActionEn : tool.externalAction) || t.openTool;
+                  return (
+                    <div key={tool.href} className={styles.toolCardWrapper}>
+                      <a
+                        href={targetHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${styles.toolCard} ${styles[tool.cardClass] || ''}`}
+                        onMouseMove={handleCardMouseMove}
+                      >
+                        <div>
+                          <h3>{toolName}</h3>
+                          <span className={styles.subtitle}>{toolSubtitle}</span>
+                          <p>{toolDesc}</p>
+                        </div>
+                        <div className={styles.cardAction}>
+                          {actionLabel} {EXTERNAL_ARROW_SVG}
+                        </div>
+                      </a>
+
+                      {badgeText && (
+                        <span className={styles.partnerBadge} aria-label={badgeText}>
+                          {badgeText}
+                        </span>
+                      )}
+                    </div>
+                  );
+                }
+
                 const toolId = `tool-${tool.href.replace(/^\/|\/$/g, '')}`;
                 const isPinned = pinnedHrefs.includes(tool.href);
 
@@ -520,17 +577,6 @@ export default function HomeClient({ lang }: HomeClientProps) {
                   </div>
                 );
               })}
-
-              {section.id === 'utility' && activeTab === 'all' && !searchQuery && (
-                <div className={`${styles.toolCard} ${styles.placeholderCard}`} onMouseMove={handleCardMouseMove}>
-                  <div>
-                    <h3>{t.comingSoonTitle}</h3>
-                    <span className={styles.subtitle}>{t.comingSoonSubtitle}</span>
-                    <p>{t.comingSoonDesc}</p>
-                  </div>
-                  <div className={styles.cardAction}>{t.comingSoonAction}</div>
-                </div>
-              )}
             </div>
           </div>
         );
