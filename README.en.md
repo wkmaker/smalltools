@@ -10,7 +10,7 @@
 [![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4.3.5-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
 
-**Smalltools** is a free, privacy-first collection of 39+ online utilities covering personal finance, workplace & life planning, developer tools, network diagnostics, media & document processing, and everyday utilities.
+**Smalltools** is a free, privacy-first collection of 42+ online utilities covering personal finance, workplace & life planning, developer tools, network diagnostics, media & document processing, and everyday utilities.
 
 👉 **Live Site: [https://tools.cjkuo.net/en/](https://tools.cjkuo.net/en/)**
 
@@ -22,7 +22,7 @@
 * 🔒 **100% Client-Side Privacy First**: All computations—including PDF compression, image conversion, password generation, SSL/X.509 certificate handling, HAR sanitization, and financial calculations—run strictly inside your browser. Files and sensitive data are never uploaded to any server.
 * ⚡ **Static Export & Non-Blocking Processing (SSG)**: Built with Next.js App Router `output: 'export'` and served globally via Cloudflare + AWS CloudFront + S3. Heavy crypto/hashing libraries are dynamically imported on demand, and intensive tasks yield asynchronously to keep the UI smooth at 60fps.
 * 🔗 **Two-Way URL State Sync**: Inputs sync effortlessly with URL query parameters so you can bookmark, back up, or share exact calculator states with a single link.
-* ⚡ **Global Command Palette (`Cmd + K` / `Ctrl + K`)**: Press `Cmd/Ctrl + K` from any page to fuzzy-search all 39+ tools and categories, switch themes, or toggle languages instantly.
+* ⚡ **Global Command Palette (`Cmd + K` / `Ctrl + K`)**: Press `Cmd/Ctrl + K` from any page to fuzzy-search all 42+ tools and categories, switch themes, or toggle languages instantly.
 * ⭐ **Favorites & Recent Tools Workspace**: Pin your go-to tools and revisit recently used ones directly from the home dashboard, stored locally in `localStorage`.
 * 💾 **Tiered Local Persistence & Zero-Persistence Security (`IndexedDB`)**: Media and large-text tools (screen recorder, image processor, PDF compressor, `.ics` splitter, diff checker) auto-save binary `Blob`s and drafts in `IndexedDB` with TTL expiration to survive accidental page reloads. Sensitive tools (password generator, HAR cleaner, SSL converter, cert generator, checksum verifier) strictly enforce an in-memory, zero-disk-write boundary.
 * 🧭 **Breadcrumbs, Related Tools & Schema.org**: Every tool page includes glassmorphic breadcrumbs (`Home > Category > Tool`), same-category related tool recommendations, and automated `BreadcrumbList`, `WebApplication`, and `FAQPage` JSON-LD structured data.
@@ -31,7 +31,7 @@
 
 ---
 
-## 🛠️ Included Tools (39 Tools)
+## 🛠️ Included Tools (42 Tools)
 
 ### 🏦 Finance & Wealth
 * **[Compound Interest Calculator](https://tools.cjkuo.net/compound-interest/en/)** (`/compound-interest/en/`) - Supports lump sum & recurring deposits, annual/monthly compounding, inflation-adjusted purchasing power, Rule of 72 doubling estimate, dynamic stacked charts, and CSV export.
@@ -61,6 +61,7 @@
 * **[File Hash Calculator & Checksum Verifier](https://tools.cjkuo.net/checksum-verifier/en/)** (`/checksum-verifier/en/`) - Drag and drop files to compute MD5, SHA-1, SHA-256, SHA-512, and CRC32 locally, or drop official checksum manifests (`sha256sum`, `CHECKSUMS`, `.sfv`) for automatic verification.
 * **[Taiwan National ID Generator](https://tools.cjkuo.net/taiwan-id-generator/en/)** (`/taiwan-id-generator/en/`) - Pure client-side Taiwan National ID and New/Legacy Resident Certificate generator & validator with county/gender filters, TXT/CSV/JSON batch export, and step-by-step checksum breakdown for QA testing.
 * **[Test Credit Card Generator](https://tools.cjkuo.net/credit-card-generator/en/)** (`/credit-card-generator/en/`) - Pure client-side random test credit card generator & Luhn validator supporting 6 card networks, custom BIN prefixes, batch export, and payment sandbox test card lookup (randomly generated test data only — not real working cards).
+* **[Taiwan UBN (Tax ID) Generator](https://tools.cjkuo.net/taiwan-ubn-generator/en/)** (`/taiwan-ubn-generator/en/`) - Pure client-side Taiwan Unified Business Number (UBN / Tax ID) generator & validator supporting 2023 Ministry of Finance mod-5 and legacy mod-10 rules, new-rule-only QA edge testing, 7th-digit-7 exception, batch export, and 8-digit checksum breakdown.
 
 ### 🌐 Network & DevOps
 * **[DNS DIG Web Tool](https://tools.cjkuo.net/dns-dig/en/)** (`/dns-dig/en/`) - Query A, CNAME, MX, TXT, and NS records via encrypted Cloudflare or Google DNS over HTTPS (DoH).

@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.37.0] - 2026-12-12
+
+### Added
+- **全新上線：台灣統一編號產生器與驗證器 (`/taiwan-ubn-generator/`、`/taiwan-ubn-generator/en/`)**：
+  - 完整實作財政部 **2023 年 4 月新制（mod 5）**與**舊制相容（mod 10）**雙重檢核邏輯，支援「2023 新制全部」「舊制相容」「僅 2023 新制合法（QA 專測）」三種模式切換，協助工程師與 QA 快速驗證系統是否已升級支援新制統編。
+  - 支援自訂前綴（最多 6 碼數字）、強制第 7 碼為 7（測試 `7×4=28 → 2+8=10` 或 `1+0=1` 特殊例外規則）、批次產生（1/5/10/20/50 筆）、一鍵複製與 TXT / CSV / JSON 匯出。
+  - 內建單筆／批次即時驗證器（自動全形轉半形與去空白／連字號）、8 碼邏輯乘數 `[1, 2, 1, 2, 1, 2, 4, 1]` 逐步加權驗算明細、繁英雙語 FAQ、JSON-LD 結構化資料與 Open Graph 封面圖；100% 瀏覽器端 CSPRNG 純記憶體運算、零持久化儲存。
+  - 新增純函式核心引擎 (`app/taiwan-ubn-generator/engine.ts`) 與單元測試 (`tests/engine/taiwan-ubn-generator.test.mjs`)。
+  - 同步註冊至 `app/config/tools-meta.ts`、`app/config/tool-icons.tsx`、`app/page.module.css` 與 `app/utils/og-generator.tsx`，並與 `/taiwan-id-generator/`、`/credit-card-generator/` 組成「台灣開發測試資料三件套」快捷導流。
+
 ## [1.36.0] - 2026-11-27
 
 ### Added
