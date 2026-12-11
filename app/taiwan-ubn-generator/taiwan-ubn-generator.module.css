@@ -1,0 +1,621 @@
+/* app/taiwan-ubn-generator/taiwan-ubn-generator.module.css
+ * 台灣統一編號產生器與驗證器 — 亮暗雙主題毛玻璃與 WCAG AA 高對比降階樣式
+ */
+
+.panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 1.5rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  min-width: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:global([data-theme='light']) .panel {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ====== 免責聲明橫幅 ====== */
+.disclaimerBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.disclaimerIcon {
+  color: #38bdf8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.disclaimerTitle {
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.15rem;
+}
+
+:global([data-theme='light']) .disclaimerBanner {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+:global([data-theme='light']) .disclaimerIcon,
+:global([data-theme='light']) .disclaimerTitle {
+  color: #0369a1;
+}
+
+/* ====== 頂部模式切換 ====== */
+.modeTabs {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.5rem;
+}
+
+:global([data-theme='light']) .modeTabs {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.modeTabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modeTabBtn:hover {
+  color: var(--text-primary);
+}
+
+.modeTabActive {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.14);
+}
+
+:global([data-theme='light']) .modeTabActive {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.42);
+  color: #0369a1;
+  box-shadow: none;
+}
+
+/* ====== 選項按鈕 / 分段控制 ====== */
+.segmentBtn {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.segmentBtn:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:global([data-theme='light']) .segmentBtn {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme='light']) .segmentBtn:hover {
+  border-color: rgba(2, 132, 199, 0.38);
+}
+
+.segmentBtnActive {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.52);
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+:global([data-theme='light']) .segmentBtnActive {
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.48);
+  color: #0369a1;
+}
+
+.countBtn {
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.countBtn:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:global([data-theme='light']) .countBtn {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.countBtnActive {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.52);
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+:global([data-theme='light']) .countBtnActive {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.48);
+  color: #0369a1;
+}
+
+/* ====== 表單輸入框 ====== */
+.inputControl,
+.textareaControl {
+  width: 100%;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.inputControl:focus,
+.textareaControl:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+:global([data-theme='light']) .inputControl,
+:global([data-theme='light']) .textareaControl {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+:global([data-theme='light']) .inputControl:focus,
+:global([data-theme='light']) .textareaControl:focus {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.checkboxCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.checkboxCard:hover {
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+:global([data-theme='light']) .checkboxCard {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.checkboxInput {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  accent-color: #38bdf8;
+  flex-shrink: 0;
+}
+
+:global([data-theme='light']) .checkboxInput {
+  accent-color: #0284c7;
+}
+
+/* ====== 主行動按鈕 ====== */
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.58);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.14));
+  color: #38bdf8;
+  transition: all 0.2s ease;
+}
+
+.primaryBtn:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(14, 165, 233, 0.22));
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+  transform: translateY(-1px);
+}
+
+:global([data-theme='light']) .primaryBtn {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
+}
+
+:global([data-theme='light']) .primaryBtn:hover {
+  background: #0369a1;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #38bdf8;
+}
+
+:global([data-theme='light']) .secondaryBtn {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme='light']) .secondaryBtn:hover {
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+/* ====== 大字焦點結果卡 ====== */
+.heroUbnBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  margin-bottom: 1.25rem;
+}
+
+:global([data-theme='light']) .heroUbnBox {
+  background: rgba(2, 132, 199, 0.07);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+.heroUbnText {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #38bdf8;
+  line-height: 1.2;
+}
+
+:global([data-theme='light']) .heroUbnText {
+  color: #0369a1;
+}
+
+/* ====== 語意文字與徽章 ====== */
+.accentText {
+  color: #38bdf8;
+}
+
+:global([data-theme='light']) .accentText {
+  color: #0369a1;
+}
+
+.errorText {
+  color: #ff6b6b;
+  font-size: 0.8125rem;
+}
+
+:global([data-theme='light']) .errorText {
+  color: #b91c1c;
+}
+
+.badgeValid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+}
+
+:global([data-theme='light']) .badgeValid {
+  background: rgba(22, 163, 74, 0.1);
+  border-color: rgba(22, 163, 74, 0.32);
+  color: #15803d;
+}
+
+.badgeNewOnly {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+:global([data-theme='light']) .badgeNewOnly {
+  background: rgba(217, 119, 6, 0.11);
+  border-color: rgba(217, 119, 6, 0.34);
+  color: #b45309;
+}
+
+.badgeInvalid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(255, 82, 82, 0.14);
+  border: 1px solid rgba(255, 82, 82, 0.35);
+  color: #ff6b6b;
+}
+
+:global([data-theme='light']) .badgeInvalid {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.32);
+  color: #b91c1c;
+}
+
+.badgeNeutral {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+}
+
+:global([data-theme='light']) .badgeNeutral {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* ====== 資料表與行動版卡片 ====== */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.dataTable th {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.dataTable td {
+  padding: 0.65rem 0.75rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+
+.dataTable tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+:global([data-theme='light']) .dataTable th {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme='light']) .dataTable td {
+  border-bottom-color: rgba(15, 23, 42, 0.07);
+}
+
+:global([data-theme='light']) .dataTable tr:hover td {
+  background: rgba(2, 132, 199, 0.04);
+}
+
+.rowClickable {
+  cursor: pointer;
+}
+
+.rowSelected td {
+  background: rgba(56, 189, 248, 0.08) !important;
+}
+
+:global([data-theme='light']) .rowSelected td {
+  background: rgba(2, 132, 199, 0.09) !important;
+}
+
+.mobileCard {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+:global([data-theme='light']) .mobileCard {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.mobileCardSelected {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+:global([data-theme='light']) .mobileCardSelected {
+  border-color: rgba(2, 132, 199, 0.48);
+}
+
+/* ====== 8 碼權重拆解方格 ====== */
+.weightGrid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(72px, 1fr));
+  gap: 0.45rem;
+}
+
+.weightCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.35rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+:global([data-theme='light']) .weightCell {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.weightCellHighlight {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+:global([data-theme='light']) .weightCellHighlight {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
+.summaryStatCard {
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:global([data-theme='light']) .summaryStatCard {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+.relatedLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  transition: all 0.2s ease;
+}
+
+.relatedLink:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+:global([data-theme='light']) .relatedLink {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+:global([data-theme='light']) .relatedLink:hover {
+  background: rgba(2, 132, 199, 0.15);
+}
+
+/* ====== Toast 提示 ====== */
+.toast {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(12, 20, 32, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+:global([data-theme='light']) .toast {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(2, 132, 199, 0.45);
+  color: #0369a1;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}

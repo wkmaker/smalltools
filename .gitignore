@@ -27,3 +27,6 @@ Thumbs.db
 
 # TypeScript 增量建置快取
 tsconfig.tsbuildinfo
+
+# 本地 SEO 成效追蹤（不納入版控）
+SEO_TRACKING.md

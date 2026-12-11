@@ -67,7 +67,10 @@ const CARD_ACCENT_COLORS: Record<string, string> = {
   diceCard: '#ea580c', // 深橘
   liarsDiceCard: '#ea580c', // 深橘
   ogGeneratorCard: '#4f46e5', // 湛藍靛青
-screenCaptureCard: '#dc2626', // 深紅
+  screenCaptureCard: '#dc2626', // 深紅
+  taiwanIdCard: '#0d9488', // 深藍綠
+  creditCardCard: '#d97706', // 深琥珀金
+  taiwanUbnCard: '#0284c7', // 深海天藍
 };
 
 const CATEGORY_NAMES_ZH: Record<string, string> = {
