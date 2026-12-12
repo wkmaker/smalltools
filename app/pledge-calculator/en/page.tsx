@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Stock Margin & Pledge Calculator',
   url: 'https://tools.cjkuo.net/pledge-calculator/en/',
+  image: 'https://tools.cjkuo.net/pledge-calculator/en/opengraph-image',
   description: 'Free online stock pledge margin calculator with SVG gauge and market crash stress testing.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

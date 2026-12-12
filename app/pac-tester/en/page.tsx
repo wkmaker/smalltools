@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PAC Tester & Simulator',
   url: 'https://tools.cjkuo.net/pac-tester/en/',
+  image: 'https://tools.cjkuo.net/pac-tester/en/opengraph-image',
   description: 'Professional online visual PAC (Proxy Auto-Config) simulator and debugger with trace logs and batch verification.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

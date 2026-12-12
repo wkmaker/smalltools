@@ -36,9 +36,10 @@ export const metadata: Metadata = {
     locale: 'zh_TW',
     images: [
       {
-        url: '/img/StockSnap_00F7DB5857.webp',
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: '工具庫 - 免費線上工具集',
       },
     ],
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     title: '工具庫 | 免費線上工具集 - 39+ 精緻實用工具',
     description:
       '免費線上工具庫，包含房貸計算機、信貸計算機、JSON格式化、Base64編碼解碼、SSL憑證轉換、密碼生成器、圖片壓縮裁切等 39+ 精緻實用工具，無廣告、免下載。',
-    images: ['/img/StockSnap_00F7DB5857.webp'],
+    images: ['/opengraph-image'],
   },
   icons: {
     icon: [

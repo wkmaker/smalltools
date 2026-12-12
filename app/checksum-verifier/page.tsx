@@ -33,6 +33,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '檔案雜湊計算與校驗工具',
   url: 'https://tools.cjkuo.net/checksum-verifier/',
+  image: 'https://tools.cjkuo.net/checksum-verifier/opengraph-image',
   description: '純前端檔案雜湊計算與校驗清單比對工具，支援 MD5、SHA-1、SHA-256、SHA-512、CRC32。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

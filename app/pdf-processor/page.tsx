@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PDF 頁面組合器',
   url: 'https://tools.cjkuo.net/pdf-processor/',
+  image: 'https://tools.cjkuo.net/pdf-processor/opengraph-image',
   description: '專業免費的純前端 PDF 頁面組合器，支援多檔合併、拖曳排序、單頁旋轉刪除與圖片轉 PDF 匯出。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

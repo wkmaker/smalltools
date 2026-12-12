@@ -37,6 +37,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'OG Image Generator',
   url: 'https://tools.cjkuo.net/og-generator/en/',
+  image: 'https://tools.cjkuo.net/og-generator/en/opengraph-image',
   description:
     'Professional client-side Open Graph and social media cover generator supporting 4 templates, logo embedding, and PNG/JPEG/WEBP/SVG export.',
   applicationCategory: 'DesignApplication',

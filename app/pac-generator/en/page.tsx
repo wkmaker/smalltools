@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PAC Script Generator',
   url: 'https://tools.cjkuo.net/pac-generator/en/',
+  image: 'https://tools.cjkuo.net/pac-generator/en/opengraph-image',
   description: 'Professional online visual PAC (Proxy Auto-Config) builder with IPv4/IPv6 and multi-proxy failover chains.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

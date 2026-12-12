@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Fetal Kick Counter',
   url: 'https://tools.cjkuo.net/kick-counter/en/',
+  image: 'https://tools.cjkuo.net/kick-counter/en/opengraph-image',
   description: 'Online fetal kick tracker with Count to 10 and 1-hour observation modes, combo tagging, and vitality charts.',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

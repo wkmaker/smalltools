@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '文字處理助手',
   url: 'https://tools.cjkuo.net/text-utility/',
+  image: 'https://tools.cjkuo.net/text-utility/opengraph-image',
   description: '專業免費的線上文字處理與排版工具，支援大小寫轉換、空白清理與字數統計。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Liar\'s Dice Roller',
   url: 'https://tools.cjkuo.net/liars-dice/en/',
+  image: 'https://tools.cjkuo.net/liars-dice/en/opengraph-image',
   description: 'Online Liar\'s Dice roller with anti-cheat timer showing time elapsed since last roll and top 5 history records.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

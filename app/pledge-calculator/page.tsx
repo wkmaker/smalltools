@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '股票質押與維持率壓力測試器',
   url: 'https://tools.cjkuo.net/pledge-calculator/',
+  image: 'https://tools.cjkuo.net/pledge-calculator/opengraph-image',
   description: '專業免費的台股股票質押借款與維持率試算工具，支援 130% 追繳臨界股價與大跌壓力測試。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Target Countdown Timer',
   url: 'https://tools.cjkuo.net/time/en/',
+  image: 'https://tools.cjkuo.net/time/en/opengraph-image',
   description: 'A beautiful online target countdown timer & time accumulator with customizable event titles and fullscreen mode.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'IPv4 Subnet & CIDR Calculator',
   url: 'https://tools.cjkuo.net/ip-calculator/en/',
+  image: 'https://tools.cjkuo.net/ip-calculator/en/opengraph-image',
   description: 'Free online IPv4 & CIDR subnet calculator supporting notation and standard subnet mask math with TXT/CSV export.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

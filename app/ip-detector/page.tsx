@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'IP 檢測助手',
   url: 'https://tools.cjkuo.net/ip-detector/',
+  image: 'https://tools.cjkuo.net/ip-detector/opengraph-image',
   description: '專業免費的網路 IP 檢測與診斷助手，支援 IPv4/IPv6 雙棧查詢與公有雲延遲量測。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

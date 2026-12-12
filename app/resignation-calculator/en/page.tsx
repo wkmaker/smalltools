@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Resignation & Notice Period Calculator',
   url: 'https://tools.cjkuo.net/resignation-calculator/en/',
+  image: 'https://tools.cjkuo.net/resignation-calculator/en/opengraph-image',
   description: 'Calculate official notice periods, last working days, and effective dates based on Taiwan Labor Law.',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'All',

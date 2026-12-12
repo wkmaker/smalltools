@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '複利試算器',
   url: 'https://tools.cjkuo.net/compound-interest/',
+  image: 'https://tools.cjkuo.net/compound-interest/opengraph-image',
   description: '專業免費的投資複利試算器，支援單筆與定期定額計算資產成長。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

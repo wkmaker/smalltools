@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Document Diff Checker',
   url: 'https://tools.cjkuo.net/diff-checker/en/',
+  image: 'https://tools.cjkuo.net/diff-checker/en/opengraph-image',
   description: 'Free online document diff checker supporting side-by-side split view and interactive unified merge.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

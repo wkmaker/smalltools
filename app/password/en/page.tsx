@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Secure Password Generator',
   url: 'https://tools.cjkuo.net/password/en/',
+  image: 'https://tools.cjkuo.net/password/en/opengraph-image',
   description: 'Free online cryptographically secure CSPRNG random password generator.',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

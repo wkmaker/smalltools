@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '兩份文件比對工具',
   url: 'https://tools.cjkuo.net/diff-checker/',
+  image: 'https://tools.cjkuo.net/diff-checker/opengraph-image',
   description: '專業免費的前端文件比對工具 (Document Diff Checker)，支援左右雙窗格與單窗格 PR 混合比對。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '高強度亂數密碼產生器',
   url: 'https://tools.cjkuo.net/password/',
+  image: 'https://tools.cjkuo.net/password/opengraph-image',
   description: '專業免費的線上客製化亂數密碼產生器，支援密碼強度熵值評估。',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

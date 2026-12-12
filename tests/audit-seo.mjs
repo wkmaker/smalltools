@@ -146,6 +146,29 @@ toolDirs.forEach(tool => {
       issues.push({ type: 'SCHEMA', severity: 'MEDIUM', message: `${relPath} 缺少 application/ld+json 結構化資料` });
     }
 
+    // 檢查專屬 opengraph-image.tsx 與 JSON-LD image 欄位
+    const ogFilePath = lang === 'zh'
+      ? path.join(appDir, tool, 'opengraph-image.tsx')
+      : path.join(appDir, tool, 'en', 'opengraph-image.tsx');
+    if (!fs.existsSync(ogFilePath)) {
+      issues.push({
+        type: 'OG_IMAGE',
+        severity: 'HIGH',
+        message: `缺少專屬 OG 圖片生成檔: ${path.relative(rootDir, ogFilePath)}`,
+      });
+    }
+
+    const expectedOgUrl = lang === 'zh'
+      ? `https://tools.cjkuo.net/${tool}/opengraph-image`
+      : `https://tools.cjkuo.net/${tool}/en/opengraph-image`;
+    if (content.includes('WebApplication') && !content.includes(expectedOgUrl)) {
+      issues.push({
+        type: 'SCHEMA_IMAGE',
+        severity: 'HIGH',
+        message: `${relPath} 的 WebApplication JSON-LD 缺少對應的 image 欄位 (${expectedOgUrl})`,
+      });
+    }
+
     // 檢查 FAQ 結構化資料
     if (content.includes('FaqSection') && !content.includes('faqJsonLd') && !content.includes('FAQPage') && !content.includes('generateFaqSchema')) {
       issues.push({ type: 'FAQ_SCHEMA', severity: 'MEDIUM', message: `${relPath} 有渲染 FAQSection 但未注入 FAQPage Schema (JSON-LD)` });

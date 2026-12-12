@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'HAR 敏感資料清理工具',
   url: 'https://tools.cjkuo.net/har-cleaner/',
+  image: 'https://tools.cjkuo.net/har-cleaner/opengraph-image',
   description:
     '專業免費的線上 HAR 封包脫敏與清理工具 (HAR Sensitive Data Sanitizer)，100% 純前端本機運算，安全去識別化。',
   applicationCategory: 'DeveloperApplication',

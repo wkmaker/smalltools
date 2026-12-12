@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'SSL 憑證格式轉換器',
   url: 'https://tools.cjkuo.net/ssl-converter/',
+  image: 'https://tools.cjkuo.net/ssl-converter/opengraph-image',
   description: '專業免費的純前端 SSL 憑證格式轉換工具，支援 PFX/P12, PEM, DER 憑證雙向安全轉換與私鑰配對驗證。',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

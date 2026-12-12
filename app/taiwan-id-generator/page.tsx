@@ -36,6 +36,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '台灣身分證產生器與驗證器',
   url: 'https://tools.cjkuo.net/taiwan-id-generator/',
+  image: 'https://tools.cjkuo.net/taiwan-id-generator/opengraph-image',
   description:
     '純前端台灣國民身分證字號與新／舊式外來人口統一證號產生及驗證工具，支援縣市性別篩選、批次匯出與檢查碼演算法拆解。',
   applicationCategory: 'DeveloperApplication',

@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '車貸試算器',
   url: 'https://tools.cjkuo.net/car-loan/',
+  image: 'https://tools.cjkuo.net/car-loan/opengraph-image',
   description: '專業免費的車貸試算器，支援本息與本金平均攤還計算與還款明細表。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '離職時間與預告期計算機',
   url: 'https://tools.cjkuo.net/resignation-calculator/',
+  image: 'https://tools.cjkuo.net/resignation-calculator/opengraph-image',
   description: '專業免費的線上台灣離職時間與預告期計算機，一鍵算出離職生效日與特休代金。',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'All',

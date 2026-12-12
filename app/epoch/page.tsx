@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Epoch 萬年時間戳記轉換器',
   url: 'https://tools.cjkuo.net/epoch/',
+  image: 'https://tools.cjkuo.net/epoch/opengraph-image',
   description: '專業免費的線上 Unix Epoch 時間戳記轉換工具，支援秒與毫秒自動判定及多時區比較。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

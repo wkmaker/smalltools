@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Car Loan Calculator',
   url: 'https://tools.cjkuo.net/car-loan/en/',
+  image: 'https://tools.cjkuo.net/car-loan/en/opengraph-image',
   description: 'Free online auto loan payment calculator with complete amortization table and APR solver.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

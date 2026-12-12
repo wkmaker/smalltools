@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Real Hourly Rate Calculator',
   url: 'https://tools.cjkuo.net/hourly-rate-calculator/en/',
+  image: 'https://tools.cjkuo.net/hourly-rate-calculator/en/opengraph-image',
   description: 'Free online Real Hourly Rate Calculator supporting commute/overtime deduction and salary percentile ranking.',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'All',

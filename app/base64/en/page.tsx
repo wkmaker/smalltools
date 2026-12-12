@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Base64 Encoder & Decoder',
   url: 'https://tools.cjkuo.net/base64/en/',
+  image: 'https://tools.cjkuo.net/base64/en/opengraph-image',
   description: 'Free online Base64 encoder and decoder tool, supporting UTF-8 and URL-Safe formats.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

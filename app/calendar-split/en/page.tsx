@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Google Calendar ICS Splitter',
   url: 'https://tools.cjkuo.net/calendar-split/en/',
+  image: 'https://tools.cjkuo.net/calendar-split/en/opengraph-image',
   description: 'Free online iCalendar (.ics) Splitter to overcome Google Calendar 1MB import file size limitations.',
   applicationCategory: 'UtilityApplication',
   operatingSystem: 'All',

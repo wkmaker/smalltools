@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PDF Page Composer',
   url: 'https://tools.cjkuo.net/pdf-processor/en/',
+  image: 'https://tools.cjkuo.net/pdf-processor/en/opengraph-image',
   description: 'Free online PDF Page Composer supporting multi-file PDF merge, page drag-and-drop reorder, rotation, deletion, and image-to-PDF export.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

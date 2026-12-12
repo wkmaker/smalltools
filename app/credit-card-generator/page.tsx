@@ -36,6 +36,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '測試信用卡號產生器與 Luhn 驗證器',
   url: 'https://tools.cjkuo.net/credit-card-generator/',
+  image: 'https://tools.cjkuo.net/credit-card-generator/opengraph-image',
   description:
     '純前端隨機測試信用卡號產生與 Luhn 演算法驗證工具，所有號碼皆為隨機產生、並非實際可用的信用卡，專供軟體開發與金流表單測試。',
   applicationCategory: 'DeveloperApplication',

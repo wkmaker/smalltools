@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'DIG 網路診斷工具 (DNS Lookup)',
   url: 'https://tools.cjkuo.net/dns-dig/',
+  image: 'https://tools.cjkuo.net/dns-dig/opengraph-image',
   description: '專業免費的線上 DNS DIG 網路診斷工具，利用 Cloudflare 與 Google DoH API 即時查詢各類 DNS 記錄。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

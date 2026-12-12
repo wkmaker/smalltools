@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'My IP Address & Diagnostics Tool',
   url: 'https://tools.cjkuo.net/ip-detector/en/',
+  image: 'https://tools.cjkuo.net/ip-detector/en/opengraph-image',
   description: 'Free online IP address detector supporting dual-stack IPv4/IPv6 lookup, geolocation, and latency testing for major cloud providers.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

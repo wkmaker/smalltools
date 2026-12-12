@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '薪資勞健保計算機',
   url: 'https://tools.cjkuo.net/my-salary-calculator/',
+  image: 'https://tools.cjkuo.net/my-salary-calculator/opengraph-image',
   description: '專業免費的線上台灣薪資勞保健保計算機，一鍵算得出實領薪資與雇主營運成本。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Compound Interest Calculator',
   url: 'https://tools.cjkuo.net/compound-interest/en/',
+  image: 'https://tools.cjkuo.net/compound-interest/en/opengraph-image',
   description: 'Free online compound interest calculator with investment growth chart and breakdown table.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

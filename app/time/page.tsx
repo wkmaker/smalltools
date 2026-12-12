@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '線上目標計時器',
   url: 'https://tools.cjkuo.net/time/',
+  image: 'https://tools.cjkuo.net/time/opengraph-image',
   description: '唯美精緻的線上目標計時器與倒數工具，支援自訂事件名稱、顯示格式選擇與全螢幕展示。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

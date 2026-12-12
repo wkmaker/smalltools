@@ -56,9 +56,10 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       type: 'website',
       images: [
       {
-        url: '/img/og-hourly-rate-calculator.webp',
+        url: '/hourly-rate-calculator/en/opengraph-image',
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: 'Real Hourly Rate Calculator - Salary Percentile Benchmark',
       },
     ],
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       card: 'summary_large_image',
       title,
       description,
-      images: ['/img/og-hourly-rate-calculator.webp'],
+      images: ['/hourly-rate-calculator/en/opengraph-image'],
   },
   };
 }
@@ -86,6 +87,7 @@ export default async function EnglishRankPage({ params }: RankPageProps) {
     name: `【${milestoneLabel} (PR ${milestonePr})】Taiwan Salary Ranking`,
     description: milestoneDesc,
     url: canonicalUrl,
+    image: 'https://tools.cjkuo.net/hourly-rate-calculator/en/opengraph-image',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',

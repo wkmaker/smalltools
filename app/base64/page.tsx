@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Base64 編碼解碼器',
   url: 'https://tools.cjkuo.net/base64/',
+  image: 'https://tools.cjkuo.net/base64/opengraph-image',
   description: '專業免費的線上 Base64 編碼與解碼工具，支援中文字元與 URL-Safe 格式。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

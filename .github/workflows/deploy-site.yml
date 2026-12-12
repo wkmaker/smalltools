@@ -263,11 +263,13 @@ jobs:
             --no-progress \
             --cache-control "public, max-age=31536000, immutable"
 
-          # 4. img/ 靜態圖片：快取 1 天
-          aws s3 sync ./out/img "s3://${S3_BUCKET}/img" \
-            --no-progress \
-            --delete \
-            --cache-control "public, max-age=86400"
+          # 4. img/ 靜態圖片（若有）：快取 1 天
+          if [ -d ./out/img ]; then
+            aws s3 sync ./out/img "s3://${S3_BUCKET}/img" \
+              --no-progress \
+              --delete \
+              --cache-control "public, max-age=86400"
+          fi
 
           # 5. opengraph-image 動態圖片（無副檔名檔案）：強制 image/png MIME + inline 顯示 + 快取 1 天
           aws s3 cp ./out "s3://${S3_BUCKET}" \

@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Online DNS DIG Tool',
   url: 'https://tools.cjkuo.net/dns-dig/en/',
+  image: 'https://tools.cjkuo.net/dns-dig/en/opengraph-image',
   description: 'Free online DNS DIG diagnostic tool querying DNS over HTTPS (DoH) APIs for instant domain record lookup.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

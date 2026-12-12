@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'JSON Formatter & Validator',
   url: 'https://tools.cjkuo.net/json/en/',
+  image: 'https://tools.cjkuo.net/json/en/opengraph-image',
   description: 'Free online JSON formatter, validator, beautifier, and minifier tool.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

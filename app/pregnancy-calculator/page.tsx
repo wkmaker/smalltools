@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '孕期與產檢假計算機',
   url: 'https://tools.cjkuo.net/pregnancy-calculator/',
+  image: 'https://tools.cjkuo.net/pregnancy-calculator/opengraph-image',
   description: '專業免費的線上孕期與產檢假計算機，精算預產期、40 週產檢時程與法定產假津貼。',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

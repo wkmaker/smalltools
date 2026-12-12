@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '日曆切割助手',
   url: 'https://tools.cjkuo.net/calendar-split/',
+  image: 'https://tools.cjkuo.net/calendar-split/opengraph-image',
   description: '專業免費的線上 iCalendar (.ics) 日曆切割工具，突破 Google 日曆 1MB 匯入大小上限限制。',
   applicationCategory: 'UtilityApplication',
   operatingSystem: 'All',

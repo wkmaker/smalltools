@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Taiwan Salary & Tax Calculator',
   url: 'https://tools.cjkuo.net/my-salary-calculator/en/',
+  image: 'https://tools.cjkuo.net/my-salary-calculator/en/opengraph-image',
   description: 'Free online Taiwan salary, labor insurance, health insurance & pension calculator.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

@@ -33,6 +33,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '宮縮計時器',
   url: 'https://tools.cjkuo.net/contraction-timer/',
+  image: 'https://tools.cjkuo.net/contraction-timer/opengraph-image',
   description: '免費線上宮縮計時器，自動計算宮縮頻率、持續時間、規律程度與 6 小時趨勢，資料只存在本機。',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

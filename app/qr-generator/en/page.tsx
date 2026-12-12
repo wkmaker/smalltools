@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Designer QR Code Generator',
   url: 'https://tools.cjkuo.net/qr-generator/en/',
+  image: 'https://tools.cjkuo.net/qr-generator/en/opengraph-image',
   description: 'Free professional designer QR Code generator supporting liquid dot styles, gradients, and center logo embedding.',
   applicationCategory: 'DesignApplication',
   operatingSystem: 'All',

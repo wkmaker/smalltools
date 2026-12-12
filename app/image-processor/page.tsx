@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '萬能圖片處理大師',
   url: 'https://tools.cjkuo.net/image-processor/',
+  image: 'https://tools.cjkuo.net/image-processor/opengraph-image',
   description: '專業免費的純前端圖片處理工具，支援手動裁切、尺寸縮放與 WebP 壓縮轉檔。',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'All',

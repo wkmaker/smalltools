@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'CA / 伺服器憑證產生器',
   url: 'https://tools.cjkuo.net/cert-generator/',
+  image: 'https://tools.cjkuo.net/cert-generator/opengraph-image',
   description: '專業免費的純前端自簽憑證產生工具，支援純自簽或 CA + 伺服器兩種模式、RSA/ECDSA/Ed25519 金鑰演算法與 PEM/DER/PKCS#12 輸出格式。',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

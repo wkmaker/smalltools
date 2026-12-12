@@ -41,6 +41,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Taiwan UBN (Tax ID) Generator & Validator',
   url: 'https://tools.cjkuo.net/taiwan-ubn-generator/en/',
+  image: 'https://tools.cjkuo.net/taiwan-ubn-generator/en/opengraph-image',
   description:
     'Pure client-side generator and validator for 8-digit Taiwan Unified Business Numbers (UBN / Tax ID) supporting both the 2023 mod-5 standard and legacy mod-10 compatibility.',
   applicationCategory: 'DeveloperApplication',

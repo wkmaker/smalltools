@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'URL Encoder & Decoder',
   url: 'https://tools.cjkuo.net/url/en/',
+  image: 'https://tools.cjkuo.net/url/en/opengraph-image',
   description: 'Free online URL encoder and decoder tool with query parameter table editing.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

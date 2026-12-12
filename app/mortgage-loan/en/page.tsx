@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Mortgage Loan Calculator',
   url: 'https://tools.cjkuo.net/mortgage-loan/en/',
+  image: 'https://tools.cjkuo.net/mortgage-loan/en/opengraph-image',
   description: 'Free online mortgage loan calculator supporting grace periods, stepped rates, and APR solver.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

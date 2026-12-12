@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Contraction Timer',
   url: 'https://tools.cjkuo.net/contraction-timer/en/',
+  image: 'https://tools.cjkuo.net/contraction-timer/en/opengraph-image',
   description: 'Free online contraction timer that calculates frequency, duration, regularity and a 6-hour trend, with data stored only on your device.',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

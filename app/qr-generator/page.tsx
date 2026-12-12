@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Designer QR Code 產生器',
   url: 'https://tools.cjkuo.net/qr-generator/',
+  image: 'https://tools.cjkuo.net/qr-generator/opengraph-image',
   description: '專業免費的藝術 QR Code 產生器，支援液態化點體、漸層色彩與中央 Logo 內嵌。',
   applicationCategory: 'DesignApplication',
   operatingSystem: 'All',

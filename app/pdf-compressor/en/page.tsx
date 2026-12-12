@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PDF Compressor Master',
   url: 'https://tools.cjkuo.net/pdf-compressor/en/',
+  image: 'https://tools.cjkuo.net/pdf-compressor/en/opengraph-image',
   description: 'Free online PDF Compressor Master with 100% client-side execution, multi-file batch processing, and structure inspection.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

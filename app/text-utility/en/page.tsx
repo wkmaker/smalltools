@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Text Utility & Stats',
   url: 'https://tools.cjkuo.net/text-utility/en/',
+  image: 'https://tools.cjkuo.net/text-utility/en/opengraph-image',
   description: 'Free online text processing & formatting tool with case conversion, space cleanup, and character stats.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

@@ -38,6 +38,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Free Online Screen Recorder',
   url: 'https://tools.cjkuo.net/screen-capture/en/',
+  image: 'https://tools.cjkuo.net/screen-capture/en/opengraph-image',
   description:
     'Pure client-side screen recording tool with real-time audio mixing, MP4/WebM encoding, and zero server storage.',
   applicationCategory: 'UtilityApplication',

@@ -33,6 +33,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '幸運轉盤抽獎小工具',
   url: 'https://tools.cjkuo.net/lucky-wheel/',
+  image: 'https://tools.cjkuo.net/lucky-wheel/opengraph-image',
   description: '免費線上幸運轉盤抽獎小工具，支援靈活自訂獎項名稱、數量、權重、尾牙雙抽與批次名單貼上。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

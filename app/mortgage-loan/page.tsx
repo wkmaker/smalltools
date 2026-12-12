@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '房貸計算機',
   url: 'https://tools.cjkuo.net/mortgage-loan/',
+  image: 'https://tools.cjkuo.net/mortgage-loan/opengraph-image',
   description: '專業免費的線上房屋貸款計算機，支援寬限期、多段階梯利率與 APR 實質年利率評估。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

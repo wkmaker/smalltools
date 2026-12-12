@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PAC 規則產生器',
   url: 'https://tools.cjkuo.net/pac-generator/',
+  image: 'https://tools.cjkuo.net/pac-generator/opengraph-image',
   description: '專業免費的線上 PAC 代理自動配置腳本產生工具，支援 IPv4/IPv6 雙棧與多重代理節點。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

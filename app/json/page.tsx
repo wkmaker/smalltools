@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'JSON 格式化與驗證器',
   url: 'https://tools.cjkuo.net/json/',
+  image: 'https://tools.cjkuo.net/json/opengraph-image',
   description: '專業免費的線上 JSON 格式化與美化工具，支援語法驗證與壓縮。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

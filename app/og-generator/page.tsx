@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'OG 圖片產生器',
   url: 'https://tools.cjkuo.net/og-generator/',
+  image: 'https://tools.cjkuo.net/og-generator/opengraph-image',
   description:
     '專業免費的 Open Graph 與社群封面圖片產生器，支援 4 種模板、Logo 嵌入與 PNG/JPEG/WEBP/SVG 匯出。',
   applicationCategory: 'DesignApplication',

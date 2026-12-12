@@ -56,9 +56,10 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       type: 'website',
       images: [
       {
-        url: '/img/og-hourly-rate-calculator.webp',
+        url: '/hourly-rate-calculator/opengraph-image',
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: '真實時薪計算器 - 薪資 PR 排行榜',
       },
     ],
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       card: 'summary_large_image',
       title,
       description,
-      images: ['/img/og-hourly-rate-calculator.webp'],
+      images: ['/hourly-rate-calculator/opengraph-image'],
   },
   };
 }
@@ -86,6 +87,7 @@ export default async function RankPage({ params }: RankPageProps) {
     name: `【${milestoneLabel} (PR ${milestonePr})】全台薪資排行榜專屬評定`,
     description: milestoneDesc,
     url: canonicalUrl,
+    image: 'https://tools.cjkuo.net/hourly-rate-calculator/opengraph-image',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',

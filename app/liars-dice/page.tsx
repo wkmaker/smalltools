@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '吹牛骰子搖骰器',
   url: 'https://tools.cjkuo.net/liars-dice/',
+  image: 'https://tools.cjkuo.net/liars-dice/opengraph-image',
   description: '專為酒吧派對打造的吹牛骰子搖骰器！顯示距離最後一次搖骰的時間與歷史 5 次紀錄。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

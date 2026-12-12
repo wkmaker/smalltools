@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '台股期貨槓桿與逆風點數估算器',
   url: 'https://tools.cjkuo.net/futures-calculator/',
+  image: 'https://tools.cjkuo.net/futures-calculator/opengraph-image',
   description: '專業免費的台指期 (大台/小台/微台) 槓桿與維持率計算器，支援逆風壓力點數與斷頭臨界估算。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

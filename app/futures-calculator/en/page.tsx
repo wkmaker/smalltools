@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Taiwan Futures Risk & Margin Calculator',
   url: 'https://tools.cjkuo.net/futures-calculator/en/',
+  image: 'https://tools.cjkuo.net/futures-calculator/en/opengraph-image',
   description: 'Free online Taiwan Index Futures risk and margin calculator supporting long/short positions, leverage estimation, and margin call thresholds.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

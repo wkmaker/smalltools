@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Pregnancy & Maternity Leave Calculator',
   url: 'https://tools.cjkuo.net/pregnancy-calculator/en/',
+  image: 'https://tools.cjkuo.net/pregnancy-calculator/en/opengraph-image',
   description: 'Online pregnancy and maternity leave calculator for due dates, milestones, and statutory benefits.',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

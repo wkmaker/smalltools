@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'URL 編碼解碼器',
   url: 'https://tools.cjkuo.net/url/',
+  image: 'https://tools.cjkuo.net/url/opengraph-image',
   description: '專業免費的線上 URL 編碼與解碼工具，支援中文與特殊字元轉換。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

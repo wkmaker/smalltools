@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Epoch Timestamp Converter',
   url: 'https://tools.cjkuo.net/epoch/en/',
+  image: 'https://tools.cjkuo.net/epoch/en/opengraph-image',
   description: 'Free online Unix Epoch timestamp converter tool supporting auto second/millisecond detection and multi-timezone comparison.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

@@ -4,6 +4,15 @@
 
 ## [Unreleased]
 
+## [1.38.1] - 2026-12-12
+
+### Changed
+- **全站 OG 圖片與 JSON-LD `image` 結構化資料統一整理**：
+  - 為全部 42 個工具中英文頁（84 頁）與真實時薪 PR 排行中英文子頁的 `WebApplication` JSON-LD 補齊專屬 `image` 欄位（指向各頁 `opengraph-image` PNG），提升 Google 搜尋與 GSC 圖片擷取完整度。
+  - 統一 `app/layout.tsx` 預設 OG / Twitter 圖片為 `/opengraph-image`（`1200×630` PNG），並為 `/privacy/` 與 `/privacy/en/` 補上專屬 `opengraph-image.tsx` 與完整 OpenGraph / Twitter 設定。
+  - 真實時薪 PR 排行子頁改用統一的 `/hourly-rate-calculator/opengraph-image`（與英文版），並清理全專案已零引用的舊 `public/img/` 32 張 WebP 檔案；同步在 `.github/workflows/deploy-site.yml` 加上 `./out/img` 存在檢查保護。
+  - 強化 `tests/audit-seo.mjs` 防回歸稽核：新增工具必須包含中英文 `opengraph-image.tsx` 與 `WebApplication` JSON-LD `image` 欄位。
+
 ## [1.38.0] - 2026-12-12
 
 ### Added

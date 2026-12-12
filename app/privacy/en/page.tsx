@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PrivacyClient from '../PrivacyClient';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: { absolute: 'Privacy Policy | Online Toolbox' },
   description:
     'Privacy Policy for Smalltools (tools.cjkuo.net): 100% client-side local processing, minimal anonymized GA4 page-path analytics, local storage usage, and open-source transparency.',
   alternates: {
@@ -12,6 +12,21 @@ export const metadata: Metadata = {
       en: 'https://tools.cjkuo.net/privacy/en/',
       'x-default': 'https://tools.cjkuo.net/privacy/',
     },
+  },
+  openGraph: {
+    title: 'Privacy Policy | Smalltools',
+    description:
+      'Privacy Policy for Smalltools (tools.cjkuo.net): 100% client-side local processing, minimal anonymized GA4 page-path analytics, and local storage usage.',
+    url: 'https://tools.cjkuo.net/privacy/en/',
+    siteName: 'Online Toolbox',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Smalltools',
+    description:
+      'Privacy Policy for Smalltools (tools.cjkuo.net): 100% client-side local processing and open-source transparency.',
   },
 };
 

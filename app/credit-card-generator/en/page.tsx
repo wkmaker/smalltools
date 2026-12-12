@@ -41,6 +41,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Test Credit Card Generator & Luhn Validator',
   url: 'https://tools.cjkuo.net/credit-card-generator/en/',
+  image: 'https://tools.cjkuo.net/credit-card-generator/en/opengraph-image',
   description:
     'Pure client-side random test credit card generator and Luhn algorithm validator for QA and software development. Randomly generated only — not real working cards.',
   applicationCategory: 'DeveloperApplication',

@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PAC 測試與除錯器',
   url: 'https://tools.cjkuo.net/pac-tester/',
+  image: 'https://tools.cjkuo.net/pac-tester/opengraph-image',
   description: '專業免費線上 PAC 腳本測試與除錯工具，支援單一網址 Trace 與批量回歸測試。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

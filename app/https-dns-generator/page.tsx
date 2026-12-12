@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'DNS HTTPS 紀錄 (Type 65) 設定產生器與教學',
   url: 'https://tools.cjkuo.net/https-dns-generator/',
+  image: 'https://tools.cjkuo.net/https-dns-generator/opengraph-image',
   description: '線上可視化 DNS HTTPS (Type 65 / RFC 9460) 紀錄產生與設定指南小工具。',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

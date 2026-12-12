@@ -33,6 +33,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '真實時薪計算器',
   url: 'https://tools.cjkuo.net/hourly-rate-calculator/',
+  image: 'https://tools.cjkuo.net/hourly-rate-calculator/opengraph-image',
   description: '專業免費的線上真實時薪與 PR 排行計算工具。',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'All',

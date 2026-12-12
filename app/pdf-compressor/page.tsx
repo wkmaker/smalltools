@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'PDF 壓縮大師',
   url: 'https://tools.cjkuo.net/pdf-compressor/',
+  image: 'https://tools.cjkuo.net/pdf-compressor/opengraph-image',
   description: '專業免費的純前端 PDF 壓縮大師，支援多檔批次、結構預檢估算與圖片明細，100% 瀏覽器本地運算。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

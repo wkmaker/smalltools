@@ -33,6 +33,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '胎動計數器',
   url: 'https://tools.cjkuo.net/kick-counter/',
+  image: 'https://tools.cjkuo.net/kick-counter/opengraph-image',
   description: '免費線上胎動計數器，支援數滿 10 次與 1 小時定時法，自動標記連環踢並評估寶寶活力。',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'All',

@@ -36,6 +36,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '台灣統一編號產生器與驗證器',
   url: 'https://tools.cjkuo.net/taiwan-ubn-generator/',
+  image: 'https://tools.cjkuo.net/taiwan-ubn-generator/opengraph-image',
   description:
     '純前端台灣營利事業統一編號產生及驗證工具，支援 2023 財政部新制（mod 5）與舊制（mod 10）切換、自訂前綴、第 7 碼為 7 例外測試與 8 碼加權檢查碼拆解。',
   applicationCategory: 'DeveloperApplication',

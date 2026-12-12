@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Universal Image Processor',
   url: 'https://tools.cjkuo.net/image-processor/en/',
+  image: 'https://tools.cjkuo.net/image-processor/en/opengraph-image',
   description: 'Free online image processing tool for cropping, resizing, quality compression, and WebP batch conversion.',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'All',

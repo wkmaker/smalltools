@@ -41,6 +41,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Taiwan National ID Generator & Validator',
   url: 'https://tools.cjkuo.net/taiwan-id-generator/en/',
+  image: 'https://tools.cjkuo.net/taiwan-id-generator/en/opengraph-image',
   description:
     'Pure client-side generator and validator for Taiwan National ID and New/Legacy Resident Certificate numbers with batch export and checksum breakdown.',
   applicationCategory: 'DeveloperApplication',

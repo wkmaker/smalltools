@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'SSL Certificate Converter',
   url: 'https://tools.cjkuo.net/ssl-converter/en/',
+  image: 'https://tools.cjkuo.net/ssl-converter/en/opengraph-image',
   description: 'Free online SSL certificate format converter tool supporting PFX, P12, PEM, and DER.',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

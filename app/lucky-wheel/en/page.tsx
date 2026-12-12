@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Lucky Wheel & Slot Spinner',
   url: 'https://tools.cjkuo.net/lucky-wheel/en/',
+  image: 'https://tools.cjkuo.net/lucky-wheel/en/opengraph-image',
   description: 'Free online Lucky Wheel and Slot Machine prize drawer supporting custom prizes, probability weights, dual-draw gala mode, and fullscreen stage.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',

@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: '信貸計算機',
   url: 'https://tools.cjkuo.net/personal-loan/',
+  image: 'https://tools.cjkuo.net/personal-loan/opengraph-image',
   description: '專業免費的線上個人信貸計算機，支援本息均攤、本金均攤與 APR 實質年利率求解試算。',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

@@ -35,6 +35,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'File Hash Calculator & Checksum Verifier',
   url: 'https://tools.cjkuo.net/checksum-verifier/en/',
+  image: 'https://tools.cjkuo.net/checksum-verifier/en/opengraph-image',
   description: 'Client-side file hash calculator and checksum manifest verifier supporting MD5, SHA-1, SHA-256, SHA-512, CRC32.',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'All',

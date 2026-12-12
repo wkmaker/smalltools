@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'Personal Loan Calculator',
   url: 'https://tools.cjkuo.net/personal-loan/en/',
+  image: 'https://tools.cjkuo.net/personal-loan/en/opengraph-image',
   description: 'Free online personal loan calculator with APR solver and monthly schedule.',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',

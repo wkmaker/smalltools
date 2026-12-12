@@ -34,6 +34,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'CA & Server Certificate Generator',
   url: 'https://tools.cjkuo.net/cert-generator/en/',
+  image: 'https://tools.cjkuo.net/cert-generator/en/opengraph-image',
   description: 'Free online client-side self-signed certificate generator with a direct or CA-issued mode, RSA/ECDSA/Ed25519 key algorithms, and PEM/DER/PKCS#12 output.',
   applicationCategory: 'SecurityApplication',
   operatingSystem: 'All',

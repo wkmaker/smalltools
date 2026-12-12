@@ -32,6 +32,7 @@ const jsonLd = {
   '@type': 'WebApplication',
   name: 'IP 子網段與可用 IP 計算器',
   url: 'https://tools.cjkuo.net/ip-calculator/',
+  image: 'https://tools.cjkuo.net/ip-calculator/opengraph-image',
   description: '專業免費的線上 IP 子網段與可用 IP 計算器，支援 CIDR 標記法與標準 IP/Subnet Mask 計算。',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'All',
