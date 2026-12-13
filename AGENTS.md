@@ -28,7 +28,7 @@
 1. **工具目錄**：`app/[tool-name]/` 下為 `page.tsx`（SSR）、`[ToolName]Client.tsx`（`'use client'`，接收 `lang?: 'zh-TW' | 'en'`）、`[tool-name].module.css`（亮暗特化）、選用 `config/`。
 2. **canonical 網域**：`page.tsx` 的 `alternates.canonical` 一律 `https://tools.cjkuo.net/[tool-name]/`；`app/layout.tsx` 設 `metadataBase: new URL('https://tools.cjkuo.net')`。
 3. **中央註冊**：每個工具的路由、分類、主題 SVG 圖示、簡介、`cardClass` 統一收錄 `app/config/tools.tsx`。
-4. **靜態資產**：全站圖片與根資產放 `public/`，確保 `output: 'export'` 時複製到 `out/`；重構後的舊版 HTML/JS 歸檔 `legacy/`。
+4. **靜態資產**：全站圖片與根資產放 `public/`，確保 `output: 'export'` 時複製到 `out/`。
 5. **大型工具測試**：六分拆解的工具需在 `tests/` 建立專屬套件 `tests/test-[tool]-*.mjs`（雙語鍵值對稱、FAQ 結構、色碼/尺寸規範）。
 
 ---
@@ -37,7 +37,7 @@
 
 DoD 四步完整遵循最上層 `C:/PG/AGENTS.md` 之標準程序（CHANGELOG 與版本號推進、README 同步、技能沉澱、全量驗證），本專案特有之驗證要求如下：
 
-- **`npm run test` 完整驗證**：`test:ui`（UI 規範 + WCAG 亮暗對比）+ `test:seo`（SEO 深度審計）+ `test:faq`（FAQ 結構化資料）+ `test:og`（雙語字典 / 常數）四套件 100% 通過。`npm run build` 會先跑 `prebuild` 執行同一批檢查，任何工具遺漏 SEO 標記、未配置 FAQ 或違反 UI 規範將**自動中斷建置**。
+- **`npm run test` 完整驗證**：`test:ui`（UI 規範 + WCAG 亮暗對比）+ `test:seo`（SEO 深度審計）+ `test:faq`（FAQ 結構化資料）+ `test:og`（雙語字典 / 常數）+ `test:i18n`（雙語對稱驗證）+ `test:engine`（全站核心引擎單元測試）六套件 100% 通過。`npm run build` 會先跑 `prebuild` 執行同一批檢查，任何工具遺漏 SEO 標記、未配置 FAQ 或違反 UI 規範將**自動中斷建置**。
 
 <!-- BEGIN:nextjs-agent-rules -->
 

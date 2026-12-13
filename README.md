@@ -45,7 +45,7 @@
 * **[薪資、勞保、健保、預扣稅計算機](https://tools.cjkuo.net/my-salary-calculator/)** (`/my-salary-calculator`) - 查表比對勞健保、勞退與預扣稅金額，呈現員工實領薪資與雇主總營運成本。
 * **[真實時薪計算器](https://tools.cjkuo.net/hourly-rate-calculator/)** (`/hourly-rate-calculator`) - 扣除通勤時間、無酬加班與額外支出，精準計算每小時生命真實淨收益並對照全台薪資 PR 排行。
 * **[離職時間與預告期計算機](https://tools.cjkuo.net/resignation-calculator/)** (`/resignation-calculator`) - 依台灣勞基法第 16 條、第 38 條與勞退條例第 12 條精準計算法定預告天數、離職生效日、最後在職日、台灣國定假日（2025–2027）排休扣除、特休代金與勞退新制資遣費試算，支援互動式排休月曆、月底破月薪資與健保歸屬建議、`.ics` 行事曆匯出與多情境離職信範本。
-* **[孕期與產檢假計算機](https://tools.cjkuo.net/pregnancy-calculator/)** (`/pregnancy-calculator`) - 支援 LMP、預產期、超音波 CRL 與試管推算，精算 40 週 9 大產檢里程碑（含公費/自費標記）、5 階段孕期自我準備與待產包 Check List、胎兒成長尺寸，並整合台灣勞基法試算 8 天產檢假、8 週產假、育嬰留停 8 成薪與勞保生育給付。
+* **[孕期與產檢假計算機](https://tools.cjkuo.net/pregnancy-calculator/)** (`/pregnancy-calculator`) - 支援 LMP、預產期、超音波 CRL 與試管推算，精算 40 週 9 大產檢里程碑（含公費/自費標記）、5 階段孕期自我準備與待產包 Check List、胎兒成長尺寸，並整合台灣勞基法試算 7 天產檢假、2027 新制 14 週產假、育嬰留停 8 成薪與勞保生育給付。
 * **[宮縮計時器](https://tools.cjkuo.net/contraction-timer/)** (`/contraction-timer`) - 按一下開始、再按一下停止，以最近 5 次宮縮滑動視窗中位數精算頻率、持續秒數、規律程度與已維持時長，並提供 6 小時 ECharts 雙軸趨勢圖、螢幕常亮與一鍵複製狀態小抄。資料僅存本機、6 小時自動清除。
 * **[胎動計數器](https://tools.cjkuo.net/kick-counter/)** (`/kick-counter`) - 寶寶有動就按！支援「數滿 10 次法」與「1 小時定時法」雙模式，自動依 2 分鐘門檻智能判定連環踢，精算有效胎動波數與總次數、達標耗時活力走勢、螢幕常亮與防慌報備小抄。資料僅存本機。
 
@@ -132,7 +132,7 @@ npm run build
 
 ### 4. 執行自動化檢查與測試 (Quality Assurance & SEO Tests)
 ```bash
-# 執行全套自動化測試（UI / SEO / FAQ / OG / i18n / 39 工具核心引擎單元測試）
+# 執行全套自動化測試（UI / SEO / FAQ / OG / i18n / 42 工具核心引擎單元測試）
 npm test
 
 # 單獨執行各類稽核與單元測試
@@ -141,7 +141,7 @@ npm run test:seo      # SEO 深度稽核（Metadata、Canonical、Hreflang、Sch
 npm run test:faq      # FAQ 結構化資料覆蓋率
 npm run test:og       # OG 產生器翻譯與常數檢查
 npm run test:i18n     # 全站中英雙語字典對稱驗證
-npm run test:engine   # 全站 39 工具核心引擎單元測試（100% 覆蓋）
+npm run test:engine   # 全站 42 工具核心引擎單元測試（100% 覆蓋）
 npm run audit:aria    # ARIA 無障礙按鈕與標籤稽核
 
 # 執行 TypeScript 型別檢查與 ESLint 靜態檢查
@@ -163,10 +163,10 @@ Smalltools 具備完善的企業級 SEO 架構，確保全站所有工具與頁�
    - 雙語系頁面全面配置 `alternates.languages`（`zh-TW`、`en` 以及 `x-default` 預設國際語言指向英文版）。
 3. **📊 豐富結構化資料 (Schema.org JSON-LD Rich Snippets)**：
    - **`WebApplication` / `SoftwareApplication`**：定義應用程式類別、作業系統相容性與免費價格（Price 0 TWD）。
-   - **`FAQPage`**：全站 39 個工具均配備 7~9 則專業問答，於 Google 搜尋結果呈現問答手風琴展開卡片。
+   - **`FAQPage`**：全站 42 個工具均配備 7~9 則專業問答，於 Google 搜尋結果呈現問答手風琴展開卡片。
    - **`WebSite`**：首頁配置 SearchAction 搜尋框結構化資料。
 4. **🗺️ 靜態 Sitemap 與 Robots.txt (Automated Sitemap & Indexing)**：
-   - `app/sitemap.ts` 自動生成包含 39 項工具中文版、英文版、首頁以及全台時薪 PR 排名動態頁面之完整網站地圖。
+   - `app/sitemap.ts` 自動生成包含 42 項工具中文版、英文版、首頁以及全台時薪 PR 排名動態頁面之完整網站地圖。
    - `robots.txt` 明確規範允許檢索範圍並正確導向 `sitemap.xml`。
 5. **🛡️ 建置與 PR 自動化品質守門員 (Prebuild & CI Gatekeeper)**：
    - 每次執行 `npm run build` 時自動觸發 `prebuild`，且所有合併至 `main` 的 PR 都會執行 `.github/workflows/ci.yml`（含 `tsc --noEmit`、`lint`、`npm test`、`audit:aria`）；若有任何工具遺漏 SEO 標記、未配置 FAQ、雙語缺鍵或違反 UI 規範，將自動阻斷合併與建置。
