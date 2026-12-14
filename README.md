@@ -43,7 +43,7 @@
 
 ### 💼 職場與生活 (Workplace & Life)
 * **[薪資、勞保、健保、預扣稅計算機](https://tools.cjkuo.net/my-salary-calculator/)** (`/my-salary-calculator`) - 查表比對勞健保、勞退與預扣稅金額，呈現員工實領薪資與雇主總營運成本。
-* **[真實時薪計算器](https://tools.cjkuo.net/hourly-rate-calculator/)** (`/hourly-rate-calculator`) - 扣除通勤時間、無酬加班與額外支出，精準計算每小時生命真實淨收益並對照全台薪資 PR 排行。
+* **[真實時薪計算器](https://tools.cjkuo.net/hourly-rate-calculator/)** (`/hourly-rate-calculator`) - 扣除通勤時間、無酬加班與額外支出，精準計算每小時生命真實淨收益，並以含年終的名目年薪與真實時薪雙 PR 對照全台薪資排行，可下載 IG 限動結果卡片。
 * **[離職時間與預告期計算機](https://tools.cjkuo.net/resignation-calculator/)** (`/resignation-calculator`) - 依台灣勞基法第 16 條、第 38 條與勞退條例第 12 條精準計算法定預告天數、離職生效日、最後在職日、台灣國定假日（2025–2027）排休扣除、特休代金與勞退新制資遣費試算，支援互動式排休月曆、月底破月薪資與健保歸屬建議、`.ics` 行事曆匯出與多情境離職信範本。
 * **[孕期與產檢假計算機](https://tools.cjkuo.net/pregnancy-calculator/)** (`/pregnancy-calculator`) - 支援 LMP、預產期、超音波 CRL 與試管推算，精算 40 週 9 大產檢里程碑（含公費/自費標記）、5 階段孕期自我準備與待產包 Check List、胎兒成長尺寸，並整合台灣勞基法試算 7 天產檢假、2027 新制 14 週產假、育嬰留停 8 成薪與勞保生育給付。
 * **[宮縮計時器](https://tools.cjkuo.net/contraction-timer/)** (`/contraction-timer`) - 按一下開始、再按一下停止，以最近 5 次宮縮滑動視窗中位數精算頻率、持續秒數、規律程度與已維持時長，並提供 6 小時 ECharts 雙軸趨勢圖、螢幕常亮與一鍵複製狀態小抄。資料僅存本機、6 小時自動清除。

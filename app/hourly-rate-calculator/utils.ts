@@ -453,6 +453,8 @@ export interface RealHourlyRateInput {
   overtimeHours: number;
   commuteHours: number;
   monthlyExpenses: number;
+  /** 月薪制：年終與各項獎金（月數），與主計總處「全年總薪資」口徑對齊 */
+  bonusMonths?: number;
   /** 專案制：專案報酬 / 投入工時 / 額外工時 / 專案開銷 */
   projectFee: number;
   projectHours: number;
@@ -471,6 +473,10 @@ export interface RealHourlyRateResult {
   annualIncome: number;
   taiwanPR: number;
   globalPR: number;
+  /** 名目年薪 = 月薪 ×（12 + 年終月數），與官方全年總薪資同口徑；專案制為 null */
+  nominalAnnualIncome: number | null;
+  /** 名目年薪對應的全台 PR；專案制為 null */
+  nominalTaiwanPR: number | null;
 }
 
 /**
@@ -484,7 +490,10 @@ export function calculateRealHourlyRate(input: RealHourlyRateInput): RealHourlyR
   let netIncome: number;
   if (input.calcMode === 'monthly') {
     totalHours = D(n(input.monthlyHours)).plus(n(input.overtimeHours)).plus(n(input.commuteHours)).toNumber();
-    netIncome = D(n(input.monthlySalary)).minus(n(input.monthlyExpenses)).toNumber();
+    // 年終攤回每月：月薪 + 月薪 × 年終月數 ÷ 12，讓真實時薪與官方「全年總薪資」同樣含獎金
+    const bonus = sanitizeBonusMonths(n(input.bonusMonths ?? 0));
+    const monthlyBonus = D(n(input.monthlySalary)).times(bonus).div(12);
+    netIncome = D(n(input.monthlySalary)).plus(monthlyBonus).minus(n(input.monthlyExpenses)).toNumber();
   } else {
     totalHours = D(n(input.projectHours)).plus(n(input.extraHours)).toNumber();
     netIncome = D(n(input.projectFee)).minus(n(input.projectExpenses)).toNumber();
@@ -497,7 +506,75 @@ export function calculateRealHourlyRate(input: RealHourlyRateInput): RealHourlyR
   const taiwanPR = realHourlyRate <= 0 ? 0.0 : clampPR(calculatePiecewisePR(annualIncome, input.taiwanAnchors, false));
   const globalPR = realHourlyRate <= 0 ? 0.0 : clampPR(calculatePiecewisePR(annualIncome, input.globalAnchors, true));
 
-  return { totalHours, netIncome, realHourlyRate, annualIncome, taiwanPR, globalPR };
+  let nominalAnnualIncome: number | null = null;
+  let nominalTaiwanPR: number | null = null;
+  if (input.calcMode === 'monthly') {
+    const bonus = sanitizeBonusMonths(n(input.bonusMonths ?? 0));
+    nominalAnnualIncome = D(n(input.monthlySalary)).times(D(12).plus(bonus)).toNumber();
+    nominalTaiwanPR =
+      nominalAnnualIncome <= 0 ? 0.0 : clampPR(calculatePiecewisePR(nominalAnnualIncome, input.taiwanAnchors, false));
+  }
+
+  return { totalHours, netIncome, realHourlyRate, annualIncome, taiwanPR, globalPR, nominalAnnualIncome, nominalTaiwanPR };
 }
 
+// ─── 年終月數、名次與國旗輔助 ──────────────────────────────────────────────
 
+/** 未帶任何參數的新訪客預設年終月數（台灣常見 1～2 個月取中間值） */
+export const DEFAULT_BONUS_MONTHS = 1.5;
+export const MAX_BONUS_MONTHS = 24;
+
+/** 年終月數清洗：非數字視為 0、夾在 0～24、四捨五入到小數一位 */
+export function sanitizeBonusMonths(value: unknown): number {
+  const num = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.round(Math.min(num, MAX_BONUS_MONTHS) * 10) / 10;
+}
+
+/**
+ * 依 PR 推算在全台受僱人口中的名次（PR 0 視為最後一名）。
+ * @param workforce 受僱員工總人數（來自 taiwan_statistics.json）
+ */
+export function getTaiwanRank(pr: number, workforce: number): number {
+  const clamped = Math.min(Math.max(Number.isFinite(pr) ? pr : 0, 0), 100);
+  return Math.max(1, Math.round((1 - clamped / 100) * workforce));
+}
+
+/**
+ * 把國旗 emoji（區域指示符號成對組成）轉成 ISO 3166-1 alpha-2 代碼陣列，
+ * 讓資料檔沿用既有 emoji 欄位，畫面改渲染 SVG 國旗（Windows 不支援國旗 emoji）。
+ * @example flagEmojiToCodes('\u{1F1F9}\u{1F1ED}') → ['TH']（泰國國旗）
+ */
+export function flagEmojiToCodes(flag: string): string[] {
+  const base = 0x1f1e6;
+  const points = Array.from(flag ?? '')
+    .map((ch) => ch.codePointAt(0) ?? 0)
+    .filter((cp) => cp >= base && cp <= base + 25);
+  const codes: string[] = [];
+  for (let i = 0; i + 1 < points.length; i += 2) {
+    codes.push(String.fromCharCode(points[i] - base + 65, points[i + 1] - base + 65));
+  }
+  return codes;
+}
+
+/**
+ * 拆出字串開頭的國旗 emoji（資料檔的旅遊目的地寫成「國旗 + 地名」），
+ * 回傳 ISO 代碼與去掉國旗後的文字，讓畫面改用 SVG 國旗。
+ */
+export function splitLeadingFlags(text: string): { codes: string[]; text: string } {
+  const chars = Array.from(text ?? '');
+  let i = 0;
+  const flagChars: string[] = [];
+  while (i < chars.length) {
+    const cp = chars[i].codePointAt(0) ?? 0;
+    if (cp >= 0x1f1e6 && cp <= 0x1f1ff) {
+      flagChars.push(chars[i]);
+      i += 1;
+    } else if (chars[i] === ' ' && flagChars.length > 0 && i + 1 < chars.length && (chars[i + 1].codePointAt(0) ?? 0) >= 0x1f1e6 && (chars[i + 1].codePointAt(0) ?? 0) <= 0x1f1ff) {
+      i += 1;
+    } else {
+      break;
+    }
+  }
+  return { codes: flagEmojiToCodes(flagChars.join('')), text: chars.slice(i).join('').trimStart() };
+}

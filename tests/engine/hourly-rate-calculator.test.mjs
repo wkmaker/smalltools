@@ -168,3 +168,159 @@ test('官方分位數對齊主計總處表 3、表 4（全體受僱員工）：1
     assert.deepEqual(salaries, [...salaries].sort((a, b) => a - b), `${year} 分位數未遞增`);
   }
 });
+
+// ─── v1.42.0：年終月數、名目 PR、名次、國旗、儲存與分享內容 ─────────────────
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  sanitizeBonusMonths,
+  getTaiwanRank,
+  flagEmojiToCodes,
+  DEFAULT_BONUS_MONTHS,
+} from '../../app/hourly-rate-calculator/utils.ts';
+import { parseSavedInputs } from '../../app/hourly-rate-calculator/inputStorage.ts';
+import { wrapText } from '../../app/hourly-rate-calculator/shareCardImage.ts';
+import { buildShareContent, getStarCount } from '../../app/hourly-rate-calculator/shareContent.ts';
+import { TRANSLATIONS } from '../../app/hourly-rate-calculator/translations.ts';
+import milestones from '../../app/hourly-rate-calculator/config/percentile_milestones.json' with { type: 'json' };
+import countrySuitability from '../../app/hourly-rate-calculator/config/country_suitability.json' with { type: 'json' };
+import costOfLiving from '../../app/hourly-rate-calculator/config/global_cost_of_living.json' with { type: 'json' };
+
+const anchors2027 = taiwanStatsData.statistics['2027'].official_percentiles;
+const baseMonthly = {
+  calcMode: 'monthly',
+  monthlySalary: 50000,
+  monthlyHours: 174,
+  overtimeHours: 0,
+  commuteHours: 0,
+  monthlyExpenses: 0,
+  projectFee: 0,
+  projectHours: 0,
+  extraHours: 0,
+  projectExpenses: 0,
+  hoursPerYear: 2086,
+  taiwanAnchors: anchors2027,
+  globalAnchors: [],
+};
+
+test('年終月數：攤回每月並算出與官方同口徑的名目年薪 PR', () => {
+  const r = calculateRealHourlyRate({ ...baseMonthly, bonusMonths: 1.5 });
+  assert.equal(r.netIncome, 56250); // 50,000 + 50,000 × 1.5 ÷ 12
+  assert.equal(r.nominalAnnualIncome, 675000); // 50,000 × 13.5
+  assert.equal(r.nominalTaiwanPR, calculatePiecewisePR(675000, anchors2027, false));
+
+  // 未帶 bonusMonths（舊呼叫端）等同 0 個月，結果與改版前一致
+  const legacy = calculateRealHourlyRate(baseMonthly);
+  assert.equal(legacy.netIncome, 50000);
+  assert.equal(legacy.nominalAnnualIncome, 600000);
+
+  // 有通勤與加班時，真實時薪 PR 應低於名目 PR
+  const commuter = calculateRealHourlyRate({ ...baseMonthly, bonusMonths: 1.5, commuteHours: 44, overtimeHours: 22 });
+  assert.ok(commuter.taiwanPR < commuter.nominalTaiwanPR);
+
+  // 專案制沒有名目年薪
+  const project = calculateRealHourlyRate({ ...baseMonthly, calcMode: 'project', projectFee: 60000, projectHours: 100 });
+  assert.equal(project.nominalAnnualIncome, null);
+  assert.equal(project.nominalTaiwanPR, null);
+});
+
+test('sanitizeBonusMonths：非數字歸零、夾在 0～24、四捨五入到一位小數', () => {
+  assert.equal(DEFAULT_BONUS_MONTHS, 1.5);
+  assert.equal(sanitizeBonusMonths('abc'), 0);
+  assert.equal(sanitizeBonusMonths(-2), 0);
+  assert.equal(sanitizeBonusMonths(Number.NaN), 0);
+  assert.equal(sanitizeBonusMonths('2.25'), 2.3);
+  assert.equal(sanitizeBonusMonths(99), 24);
+});
+
+test('受僱人數改由統計檔提供，名次依 PR 推算', () => {
+  assert.equal(taiwanStatsData.workforce_population, 8523000);
+  assert.equal(getTaiwanRank(50, 8523000), 4261500);
+  assert.equal(getTaiwanRank(0, 8523000), 8523000);
+  assert.equal(getTaiwanRank(100, 8523000), 1);
+  assert.equal(getTaiwanRank(Number.NaN, 100), 100);
+});
+
+test('國旗 emoji 轉 ISO 代碼，且資料檔用到的每面國旗都已複製到 public/flags', () => {
+  assert.deepEqual(flagEmojiToCodes('\u{1F1F9}\u{1F1ED} \u{1F1EE}\u{1F1E9}'), ['TH', 'ID']);
+  assert.deepEqual(flagEmojiToCodes(''), []);
+
+  // 掃資料檔所有字串值（flag 欄位與旅遊目的地開頭的國旗）
+  const strings = [];
+  const collect = (v) => {
+    if (typeof v === 'string') strings.push(v);
+    else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+  };
+  collect(countrySuitability);
+  collect(costOfLiving);
+  const codes = new Set(['TW', ...strings.flatMap(flagEmojiToCodes)]);
+  assert.ok(codes.size > 100);
+  const flagDir = path.resolve(import.meta.dirname, '../../public/flags');
+  for (const code of codes) {
+    assert.ok(fs.existsSync(path.join(flagDir, `${code}.svg`)), `缺少 public/flags/${code}.svg，請執行 node scripts/copy-flags.mjs`);
+  }
+});
+
+test('parseSavedInputs：壞掉的 JSON 回 null，欄位逐一清洗', () => {
+  assert.equal(parseSavedInputs(null), null);
+  assert.equal(parseSavedInputs('{not json'), null);
+  const parsed = parseSavedInputs(
+    JSON.stringify({ year: 1999, mode: 'hack', monthlySalary: 52000.6, monthlyHours: -5, commuteHours: '', bonusMonths: 30 })
+  );
+  assert.deepEqual(parsed, { monthlySalary: 52001, commuteHours: '', bonusMonths: 24 });
+  assert.deepEqual(parseSavedInputs(JSON.stringify({ year: 2025, mode: 'project' })), { year: 2025, mode: 'project' });
+});
+
+test('wrapText：中文逐字斷行、英文單字不拆、超過行數以刪節號收尾', () => {
+  const measure = (s) => s.length * 10;
+  assert.deepEqual(wrapText('一二三四五六七', 30, measure), ['一二三', '四五六', '七']);
+  assert.deepEqual(wrapText('hello world', 60, measure), ['hello', 'world']);
+  const clipped = wrapText('一二三四五六七八九', 30, measure, 2);
+  assert.equal(clipped.length, 2);
+  assert.ok(clipped[1].endsWith('…'));
+  assert.ok(measure(clipped[1]) <= 30);
+});
+
+test('buildShareContent：文案走翻譯檔、帶受僱人數與名目 PR、不含原生 emoji', () => {
+  const milestone = milestones.find((m) => m.pr === 50);
+  const country = countrySuitability.tiers[2];
+  const ctx = {
+    t: TRANSLATIONS['zh-TW'],
+    isEn: false,
+    workforce: 8523000,
+    year: 2027,
+    isEstimated: true,
+    origin: 'https://tools.cjkuo.net',
+    queryParamsString: 'year=2027',
+  };
+  const zh = buildShareContent({ pr: 52.3, milestone, realHourlyRate: 300, nominalPR: 58.1, country }, ctx);
+  assert.match(zh.text, /852 萬受僱員工中約第 4,065,471 名/);
+  assert.match(zh.text, /名目年薪 PR：58\.1/);
+  assert.equal(zh.url, 'https://tools.cjkuo.net/hourly-rate-calculator/rank/pr50/?year=2027');
+  assert.equal(zh.filename, 'hourly-rate-pr50.png');
+  assert.ok(!/\p{Extended_Pictographic}/u.test(zh.text.replace(/[★➔]/g, '')), '分享文字不應含原生 emoji');
+  assert.equal(zh.card.rows.length, 4);
+
+  const en = buildShareContent(
+    { pr: 52.3, milestone, realHourlyRate: 300, nominalPR: null, country },
+    { ...ctx, t: TRANSLATIONS.en, isEn: true }
+  );
+  assert.match(en.text, /of 8\.5M employees/);
+  assert.ok(!en.text.includes('Nominal pay PR'));
+  assert.equal(en.card.rows.length, 3);
+  assert.match(en.url, /\/hourly-rate-calculator\/en\/rank\/pr50\//);
+});
+
+test('getStarCount：PR 0 無星、85 以上 5 星', () => {
+  assert.equal(getStarCount(0), 0);
+  assert.equal(getStarCount(19.9), 1);
+  assert.equal(getStarCount(50), 3);
+  assert.equal(getStarCount(85), 5);
+});
+
+test('splitLeadingFlags：拆出目的地開頭的國旗，其他文字保留', async () => {
+  const { splitLeadingFlags } = await import('../../app/hourly-rate-calculator/utils.ts');
+  assert.deepEqual(splitLeadingFlags('\u{1F1EF}\u{1F1F5} 日本 (東京)'), { codes: ['JP'], text: '日本 (東京)' });
+  assert.deepEqual(splitLeadingFlags('\u{1F1F9}\u{1F1ED} \u{1F1FB}\u{1F1F3} 東南亞'), { codes: ['TH', 'VN'], text: '東南亞' });
+  assert.deepEqual(splitLeadingFlags('溫馨自家客廳'), { codes: [], text: '溫馨自家客廳' });
+});

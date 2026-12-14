@@ -20,12 +20,26 @@ import {
   CountryMatch,
   SUPPORTED_YEARS,
   DEFAULT_YEAR,
+  DEFAULT_BONUS_MONTHS,
   calculateRealHourlyRate,
   buildYearComparisonRows,
   getSalaryForPR,
-  formatPrCode,
+  sanitizeBonusMonths,
 } from './utils';
 import { TRANSLATIONS, FAQ_DATA } from './translations';
+import { buildShareContent, type ShareSnapshot } from './shareContent';
+import { renderShareCard, shareOrDownloadImage } from './shareCardImage';
+import { loadSavedInputs, saveInputs } from './inputStorage';
+
+/** 最新一個官方統計年度（推估年度的提示文字用） */
+const LATEST_OFFICIAL_YEAR = Math.max(
+  ...SUPPORTED_YEARS.filter(
+    (y) => taiwanStatsData.statistics[String(y) as keyof typeof taiwanStatsData.statistics].data_status === 'official'
+  )
+);
+const DEFAULT_MONTHLY_HOURS =
+  taiwanStatsData.statistics[String(DEFAULT_YEAR) as keyof typeof taiwanStatsData.statistics].default_working_hours
+    .hours_per_month;
 
 interface HourlyRateCalculatorClientProps {
   initialSlug?: string;
@@ -53,10 +67,11 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
 
   // Monthly State
   const [monthlySalary, setMonthlySalary] = useState<number | ''>(50000);
-  const [monthlyHours, setMonthlyHours] = useState<number | ''>(176);
+  const [monthlyHours, setMonthlyHours] = useState<number | ''>(DEFAULT_MONTHLY_HOURS);
   const [overtimeHours, setOvertimeHours] = useState<number | ''>(0);
   const [commuteHours, setCommuteHours] = useState<number | ''>(11);
   const [monthlyExpenses, setMonthlyExpenses] = useState<number | ''>(1200);
+  const [bonusMonths, setBonusMonths] = useState<number | ''>(DEFAULT_BONUS_MONTHS);
 
   // Project State
   const [projectFee, setProjectFee] = useState<number | ''>(60000);
@@ -66,6 +81,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
 
   // Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
 
   // Cleanup timer on unmount
   useEffect(() => {
@@ -99,9 +115,38 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
     const qExpenses = searchParams.get('expenses');
     const qPr = searchParams.get('pr');
     const qRate = searchParams.get('rate');
+    const qBonus = searchParams.get('bonus');
 
-    if (qSalary !== null || qWorkHours !== null || qPr !== null || qRate !== null) {
+    const hasUrlInputs = qSalary !== null || qWorkHours !== null || qPr !== null || qRate !== null;
+    if (hasUrlInputs) {
       setHasCustomParams(true);
+    }
+
+    // 年終月數：網址有帶就用；舊版分享連結沒有 bonus 參數時視為 0，讓連結重現當時的數字
+    if (qBonus !== null) {
+      setBonusMonths(sanitizeBonusMonths(qBonus));
+    } else if (hasUrlInputs) {
+      setBonusMonths(0);
+    }
+
+    // 主計算器頁沒有網址參數時，還原上次輸入（Rank 頁維持里程碑預設值）
+    const isRankPage = Boolean(initialSlug) || initialPr !== undefined;
+    if (!hasUrlInputs && !isRankPage) {
+      const saved = loadSavedInputs();
+      if (saved) {
+        if (saved.year !== undefined) setSelectedYear(saved.year);
+        if (saved.mode) setCalcMode(saved.mode);
+        if (saved.monthlySalary !== undefined) setMonthlySalary(saved.monthlySalary);
+        if (saved.monthlyHours !== undefined) setMonthlyHours(saved.monthlyHours);
+        if (saved.overtimeHours !== undefined) setOvertimeHours(saved.overtimeHours);
+        if (saved.commuteHours !== undefined) setCommuteHours(saved.commuteHours);
+        if (saved.monthlyExpenses !== undefined) setMonthlyExpenses(saved.monthlyExpenses);
+        if (saved.bonusMonths !== undefined) setBonusMonths(saved.bonusMonths);
+        if (saved.projectFee !== undefined) setProjectFee(saved.projectFee);
+        if (saved.projectHours !== undefined) setProjectHours(saved.projectHours);
+        if (saved.extraHours !== undefined) setExtraHours(saved.extraHours);
+        if (saved.projectExpenses !== undefined) setProjectExpenses(saved.projectExpenses);
+      }
     }
 
     if (qYear && (SUPPORTED_YEARS as readonly number[]).includes(Number(qYear))) {
@@ -126,7 +171,9 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
       if (matchedInit) {
         const currentYearStat = taiwanStatsData.statistics[String(DEFAULT_YEAR) as keyof typeof taiwanStatsData.statistics];
         const estAnnual = getSalaryForPR(matchedInit.pr, currentYearStat.official_percentiles);
+        // 分位數年薪已含年終，平均攤成 12 個月時年終月數要歸零，避免重複計算
         setMonthlySalary(Math.round(estAnnual / 12));
+        setBonusMonths(0);
       }
     }
     if (qWorkHours !== null && !isNaN(Number(qWorkHours))) {
@@ -168,7 +215,16 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
   const countryMatches: CountryMatch[] = countrySuitabilityData.tiers;
 
   // 真實時薪主計算（純函數引擎，見 ./utils.ts）；useMemo 僅為避免每次 render 重跑
-  const { totalHours, netIncome, realHourlyRate, annualIncome, taiwanPR, globalPR } = useMemo(
+  const {
+    totalHours,
+    netIncome,
+    realHourlyRate,
+    annualIncome,
+    taiwanPR,
+    globalPR,
+    nominalAnnualIncome,
+    nominalTaiwanPR,
+  } = useMemo(
     () =>
       calculateRealHourlyRate({
         calcMode,
@@ -177,6 +233,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
         overtimeHours: overtimeHours === '' ? 0 : overtimeHours,
         commuteHours: commuteHours === '' ? 0 : commuteHours,
         monthlyExpenses: monthlyExpenses === '' ? 0 : monthlyExpenses,
+        bonusMonths: bonusMonths === '' ? 0 : bonusMonths,
         projectFee: projectFee === '' ? 0 : projectFee,
         projectHours: projectHours === '' ? 0 : projectHours,
         extraHours: extraHours === '' ? 0 : extraHours,
@@ -186,11 +243,13 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
         globalAnchors,
       }),
     [
-      calcMode, monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses,
+      calcMode, monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses, bonusMonths,
       projectFee, projectHours, extraHours, projectExpenses,
       currentTaiwanStat, taiwanAnchors, globalAnchors,
     ],
   );
+  const isEstimatedYear = currentTaiwanStat.data_status !== 'official';
+  const workforce = taiwanStatsData.workforce_population;
 
   // ─── 跨年度對照表資料 ─────────────────────────────────────────────────────
   const yearComparisonRows = useMemo(
@@ -251,6 +310,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
       if (overtimeHours !== '') params.set('overtime', String(overtimeHours));
       if (commuteHours !== '') params.set('commute', String(commuteHours));
       if (monthlyExpenses !== '') params.set('expenses', String(monthlyExpenses));
+      params.set('bonus', String(bonusMonths === '' ? 0 : bonusMonths));
     } else {
       if (projectFee !== '') params.set('salary', String(projectFee));
       if (projectHours !== '') params.set('workHours', String(projectHours));
@@ -261,7 +321,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
     return params.toString();
   }, [
     selectedYear, calcMode,
-    monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses,
+    monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses, bonusMonths,
     projectFee, projectHours, extraHours, projectExpenses,
     taiwanPR, globalPR, realHourlyRate,
   ]);
@@ -272,37 +332,84 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
     window.history.replaceState(null, '', `${window.location.pathname}?${queryParamsString}`);
   }, [queryParamsString]);
 
+  // 主計算器頁的輸入存進 localStorage，下次打開自動還原（Rank 頁不存，避免蓋掉使用者自己的數字）
+  const isRankPage = Boolean(initialSlug) || initialPr !== undefined;
+  useEffect(() => {
+    if (!isHydratedRef.current || isRankPage) return;
+    saveInputs({
+      year: selectedYear,
+      mode: calcMode,
+      monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses, bonusMonths,
+      projectFee, projectHours, extraHours, projectExpenses,
+    });
+  }, [
+    isRankPage, selectedYear, calcMode,
+    monthlySalary, monthlyHours, overtimeHours, commuteHours, monthlyExpenses, bonusMonths,
+    projectFee, projectHours, extraHours, projectExpenses,
+  ]);
+
   // 計算器表單僅在非 Rank 頁面展示（Rank 卡片頁保持乾淨純淨，點擊下方「試算我的時薪與 PR」即可跳轉試算）
   const shouldShowCalculator = !heroMilestone;
 
   // ─── 分享處理器 ───────────────────────────────────────────────────────────
-  const handleShare = async (overrideText?: string) => {
-    const prCode = formatPrCode(matchedMilestone.pr);
-    const targetPath = `/hourly-rate-calculator/${t.urlLangPrefix}rank/${prCode}/`;
-    const shareUrl = `${window.location.origin}${targetPath}?${queryParamsString}`;
+  // 預設分享內容取自主計算器目前的結果；Rank 頁會傳入自己顯示中的數值
+  const defaultSnapshot: ShareSnapshot = {
+    pr: taiwanPR,
+    milestone: matchedMilestone,
+    realHourlyRate,
+    nominalPR: nominalTaiwanPR,
+    country: matchedCountry,
+  };
 
-    const defaultText = `【全台打工人 PR 評定卡片】\n評定等級：PR ${taiwanPR.toFixed(1)}【${matchedMilestone.label}】\n特質語錄：「${matchedMilestone.desc}」\n實質生命時薪：$${Math.round(realHourlyRate)}/hr (每分鐘價值 $${(realHourlyRate / 60).toFixed(2)} 元)\n珍奶自由度：工作 1 小時可換 ${(realHourlyRate / 65).toFixed(1)} 杯珍奶\n全台名次：840 萬打工人中約第 ${Math.round((1 - taiwanPR / 100) * 8400000).toLocaleString('zh-TW')} 名！\n最適移居生活圈：${matchedCountry ? matchedCountry.name : ''}\n\n測測你是在賺薪水，還是在幫老闆付法拉利車貸 ➔ ${shareUrl}`;
+  const getShareContent = (snapshot?: ShareSnapshot) =>
+    buildShareContent(snapshot ?? defaultSnapshot, {
+      t,
+      isEn,
+      workforce,
+      year: selectedYear,
+      isEstimated: isEstimatedYear,
+      origin: window.location.origin,
+      queryParamsString,
+    });
 
-    const textToShare = overrideText || defaultText;
-    const funnyShareTitle = `【打工人靈魂審判】我的真實時薪 $${Math.round(realHourlyRate)}/hr (全台 PR ${taiwanPR.toFixed(1)})`;
+  const handleShare = async (snapshot?: ShareSnapshot) => {
+    const content = getShareContent(snapshot);
 
     // 行動裝置使用原生 Share Sheet，桌機直接複製剪貼簿
     const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     if (isMobile && navigator.share) {
       try {
-        await navigator.share({ title: funnyShareTitle, text: textToShare, url: shareUrl });
+        await navigator.share({ title: content.title, text: content.text, url: content.url });
         return;
-      } catch {
-        // Fallback to clipboard
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        console.warn('[hourly-rate] 系統分享失敗，改為複製文字', err);
       }
     }
 
     try {
-      await navigator.clipboard.writeText(textToShare);
-      showToast('已成功複製專屬卡片梗文與連結！');
-    } catch {
-      showToast('複製失敗，請手動複製網址');
+      await navigator.clipboard.writeText(content.text);
+      showToast(t.toastCopied);
+    } catch (err) {
+      console.warn('[hourly-rate] 複製分享文字失敗', err);
+      showToast(t.toastCopyFailed);
+    }
+  };
+
+  const handleShareImage = async (snapshot?: ShareSnapshot) => {
+    if (isGeneratingImage) return;
+    setIsGeneratingImage(true);
+    try {
+      const content = getShareContent(snapshot);
+      const blob = await renderShareCard(content.card);
+      const result = await shareOrDownloadImage(blob, content.filename, content.title);
+      if (result === 'downloaded') showToast(t.toastImageSaved);
+    } catch (err) {
+      console.error('[hourly-rate] 產生限動圖失敗', err);
+      showToast(t.toastImageFailed);
+    } finally {
+      setIsGeneratingImage(false);
     }
   };
 
@@ -330,11 +437,15 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
             annualIncome={annualIncome}
             taiwanPR={taiwanPR}
             globalPR={globalPR}
-            hoursPerYear={currentTaiwanStat.default_working_hours.hours_per_year}
+            nominalTaiwanPR={nominalTaiwanPR}
+            hoursPerMonth={currentTaiwanStat.default_working_hours.hours_per_month}
+            workforce={workforce}
             milestones={milestones}
             minHourlyWage={minHourlyWage}
             queryParamsString={queryParamsString}
-            handleShare={handleShare}
+            onShareText={handleShare}
+            onShareImage={handleShareImage}
+            isGeneratingImage={isGeneratingImage}
             hasCustomParams={hasCustomParams}
             lang={lang}
           />
@@ -375,6 +486,8 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
               onCommuteHoursChange={setCommuteHours}
               monthlyExpenses={monthlyExpenses}
               onMonthlyExpensesChange={setMonthlyExpenses}
+              bonusMonths={bonusMonths}
+              onBonusMonthsChange={setBonusMonths}
               projectFee={projectFee}
               onProjectFeeChange={setProjectFee}
               projectHours={projectHours}
@@ -395,12 +508,18 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
               diffPercent={diffPercent}
               taiwanPR={taiwanPR}
               globalPR={globalPR}
+              nominalTaiwanPR={nominalTaiwanPR}
+              nominalAnnualIncome={nominalAnnualIncome}
               selectedYear={selectedYear}
+              isEstimatedYear={isEstimatedYear}
+              latestOfficialYear={LATEST_OFFICIAL_YEAR}
               taiwanAnchors={taiwanAnchors}
               matchedCountry={matchedCountry}
               matchedMilestone={matchedMilestone}
               queryParamsString={queryParamsString}
               onShare={() => handleShare()}
+              onShareImage={() => handleShareImage()}
+              isGeneratingImage={isGeneratingImage}
             />
           </div>
         )}
