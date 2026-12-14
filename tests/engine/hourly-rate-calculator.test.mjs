@@ -142,3 +142,29 @@ test('buildYearComparisonRows：同樣真實時薪在不同年份的 PR 差距�
   assert.ok(row2020.taiwanPR > row2027.taiwanPR);
   assert.ok(row2020.prDiffFromSelected > 0);
 });
+
+test('官方分位數對齊主計總處表 3、表 4（全體受僱員工）：114 年十分位數與歷年 Q1', () => {
+  // 主計總處 2026-11-30 發布之 114 年全年總薪資統計，單位萬元
+  const official114 = [34.3, 39.5, 44.9, 50.3, 56.6, 64.8, 77.7, 99.2, 137.4];
+  const hist114 = taiwanStatsData.official_historical_dgbas.find((r) => r.roc_year === 114);
+  assert.deepEqual(
+    ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'].map((k) => hist114[k]),
+    official114
+  );
+  const anchors2025 = taiwanStatsData.statistics['2025'].official_percentiles;
+  official114.forEach((v, i) => {
+    assert.equal(getAnchorSalary(anchors2025, (i + 1) * 10), Math.round(v * 10000), `2025 D${i + 1}`);
+  });
+
+  // P25 採官方第 1 四分位數，不用 D2、D3 內插
+  const officialQ1 = { 2020: 36.0, 2021: 36.7, 2022: 37.5, 2023: 38.8, 2024: 40.6, 2025: 41.9 };
+  for (const [year, q1] of Object.entries(officialQ1)) {
+    assert.equal(getAnchorSalary(taiwanStatsData.statistics[year].official_percentiles, 25), Math.round(q1 * 10000), `${year} P25`);
+  }
+
+  // 每一年的分位數必須隨 PR 單調遞增
+  for (const year of SUPPORTED_YEARS) {
+    const salaries = taiwanStatsData.statistics[String(year)].official_percentiles.map((a) => a.annual_salary);
+    assert.deepEqual(salaries, [...salaries].sort((a, b) => a - b), `${year} 分位數未遞增`);
+  }
+});
