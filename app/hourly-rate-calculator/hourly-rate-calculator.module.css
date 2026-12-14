@@ -470,6 +470,108 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
 }
 
+/* Year Summary Strip & Yearly Comparison Table */
+.yearSummaryBox {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.875rem;
+}
+
+:global([data-theme='light']) .yearSummaryBox {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+.statusOfficialBadge {
+  background: rgba(0, 210, 255, 0.14);
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  color: #00d2ff;
+}
+
+:global([data-theme='light']) .statusOfficialBadge {
+  background: rgba(2, 132, 199, 0.1) !important;
+  border: 1px solid rgba(2, 132, 199, 0.35) !important;
+  color: #0284c7 !important;
+}
+
+.statusEstimatedBadge {
+  background: rgba(255, 184, 0, 0.14);
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  color: #ffb800;
+}
+
+:global([data-theme='light']) .statusEstimatedBadge {
+  background: rgba(217, 119, 6, 0.1) !important;
+  border: 1px solid rgba(217, 119, 6, 0.35) !important;
+  color: #b45309 !important;
+}
+
+.yearTableRow {
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.yearTableRow:hover {
+  background: rgba(0, 245, 160, 0.06);
+}
+
+:global([data-theme='light']) .yearTableRow:hover {
+  background: rgba(5, 150, 105, 0.06) !important;
+}
+
+.yearTableRowActive {
+  background: rgba(0, 245, 160, 0.12) !important;
+}
+
+:global([data-theme='light']) .yearTableRowActive {
+  background: rgba(5, 150, 105, 0.11) !important;
+}
+
+.yearMobileCard {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.875rem;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.yearMobileCard:hover {
+  border-color: rgba(0, 245, 160, 0.4);
+}
+
+:global([data-theme='light']) .yearMobileCard {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+}
+
+.yearMobileCardActive {
+  background: rgba(0, 245, 160, 0.12) !important;
+  border-color: rgba(0, 245, 160, 0.55) !important;
+  box-shadow: 0 0 14px rgba(0, 245, 160, 0.16);
+}
+
+:global([data-theme='light']) .yearMobileCardActive {
+  background: rgba(5, 150, 105, 0.1) !important;
+  border-color: rgba(5, 150, 105, 0.55) !important;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12) !important;
+}
+
+.deltaPositiveText {
+  color: #4ade80;
+}
+
+:global([data-theme='light']) .deltaPositiveText {
+  color: #15803d !important;
+}
+
+.deltaNegativeText {
+  color: #ff6b6b;
+}
+
+:global([data-theme='light']) .deltaNegativeText {
+  color: #dc2626 !important;
+}
+
 
 
 
