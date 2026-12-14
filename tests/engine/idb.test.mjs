@@ -108,10 +108,11 @@ test('createSafeIdb 遭遇 QuotaExceededError 或 SecurityError 時應安全降�
   assert.equal(await idb.clearNamespace('ns'), false);
 });
 
-test('資安紅線契約：敏感工具 (password, har-cleaner, ssl-converter, cert-generator, checksum-verifier) 嚴禁寫入 IndexedDB', () => {
+test('資安紅線契約：敏感工具 (password, har-cleaner, har-viewer, ssl-converter, cert-generator, checksum-verifier) 嚴禁寫入 IndexedDB', () => {
   const zeroPersistenceTools = [
     'password',
     'har-cleaner',
+    'har-viewer',
     'ssl-converter',
     'cert-generator',
     'checksum-verifier',
