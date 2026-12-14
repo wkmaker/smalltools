@@ -45,8 +45,130 @@ export interface CountryMatch {
  * 支援的統計年份清單（降冪排列，與 taiwan_statistics.json 鍵值對應）
  * 年份驗證與 <select> 選單共用此單一資料源，防止兩處各自 hardcoded 導致不同步。
  */
-export const SUPPORTED_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020] as const;
+export const SUPPORTED_YEARS = [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020] as const;
 export type SupportedYear = (typeof SUPPORTED_YEARS)[number];
+export const DEFAULT_YEAR: SupportedYear = 2027;
+
+export type YearDataStatus = 'official' | 'estimated';
+
+export interface TaiwanYearStatistic {
+  year: number;
+  data_status?: string;
+  minimum_wage: { hourly: number; monthly: number };
+  default_working_hours: { hours_per_month: number; hours_per_year: number };
+  official_percentiles: PercentileAnchor[];
+}
+
+export interface YearComparisonRow {
+  year: SupportedYear;
+  dataStatus: YearDataStatus;
+  minHourlyWage: number;
+  minHourlyDelta: number | null;
+  minHourlyDeltaPct: number | null;
+  minMonthlyWage: number;
+  minMonthlyDelta: number | null;
+  medianAnnualSalary: number;
+  medianDeltaPct: number | null;
+  d1AnnualSalary: number;
+  d9AnnualSalary: number;
+  taiwanPR: number;
+  prDiffFromSelected: number;
+  vsMinWagePct: number;
+  isLegal: boolean;
+}
+
+/**
+ * 取得指定分位點（如 PR 10 / 50 / 90）的年薪數值
+ */
+export function getAnchorSalary(anchors: PercentileAnchor[], targetPr: number): number {
+  const found = anchors.find((a) => a.pr === targetPr);
+  return found?.annual_salary ?? 0;
+}
+
+/**
+ * 建立 2020–2027 跨年度基準與個人真實時薪 PR 差距對照表。
+ * 以使用者當前的真實時薪與年化淨收，同時對照歷年法定最低工資與全台薪資分位數，
+ * 讓使用者直觀感受「同樣薪水放在不同年份」的 PR 位階與購買力差距。
+ */
+export function buildYearComparisonRows(params: {
+  realHourlyRate: number;
+  selectedYear: number;
+  statisticsByYear: Record<string, TaiwanYearStatistic>;
+}): YearComparisonRow[] {
+  const { realHourlyRate, selectedYear, statisticsByYear } = params;
+  const clampPR = (v: number) => Math.min(Math.max(v, 1.0), 99.9);
+
+  const selectedStat =
+    statisticsByYear[String(selectedYear)] ?? statisticsByYear[String(DEFAULT_YEAR)];
+  const selectedAnnual = D(realHourlyRate)
+    .times(selectedStat.default_working_hours.hours_per_year)
+    .toNumber();
+  const selectedPR =
+    realHourlyRate <= 0
+      ? 0.0
+      : clampPR(calculatePiecewisePR(selectedAnnual, selectedStat.official_percentiles, false));
+
+  return SUPPORTED_YEARS.map((year) => {
+    const stat = statisticsByYear[String(year)];
+    const prevStat = statisticsByYear[String(year - 1)];
+
+    const minHourlyWage = stat.minimum_wage.hourly;
+    const minMonthlyWage = stat.minimum_wage.monthly;
+    const medianAnnualSalary = getAnchorSalary(stat.official_percentiles, 50);
+    const d1AnnualSalary = getAnchorSalary(stat.official_percentiles, 10);
+    const d9AnnualSalary = getAnchorSalary(stat.official_percentiles, 90);
+
+    const minHourlyDelta = prevStat ? minHourlyWage - prevStat.minimum_wage.hourly : null;
+    const minHourlyDeltaPct =
+      prevStat && prevStat.minimum_wage.hourly > 0
+        ? D(minHourlyWage)
+            .minus(prevStat.minimum_wage.hourly)
+            .div(prevStat.minimum_wage.hourly)
+            .times(100)
+            .toNumber()
+        : null;
+    const minMonthlyDelta = prevStat ? minMonthlyWage - prevStat.minimum_wage.monthly : null;
+
+    const prevMedian = prevStat ? getAnchorSalary(prevStat.official_percentiles, 50) : 0;
+    const medianDeltaPct =
+      prevMedian > 0
+        ? D(medianAnnualSalary).minus(prevMedian).div(prevMedian).times(100).toNumber()
+        : null;
+
+    const annualIncome = D(realHourlyRate)
+      .times(stat.default_working_hours.hours_per_year)
+      .toNumber();
+    const taiwanPR =
+      realHourlyRate <= 0
+        ? 0.0
+        : clampPR(calculatePiecewisePR(annualIncome, stat.official_percentiles, false));
+
+    const prDiffFromSelected =
+      realHourlyRate <= 0 ? 0 : D(taiwanPR).minus(selectedPR).toNumber();
+    const vsMinWagePct =
+      minHourlyWage > 0
+        ? D(realHourlyRate).minus(minHourlyWage).div(minHourlyWage).times(100).toNumber()
+        : 0;
+
+    return {
+      year,
+      dataStatus: stat.data_status === 'official' ? 'official' : 'estimated',
+      minHourlyWage,
+      minHourlyDelta,
+      minHourlyDeltaPct,
+      minMonthlyWage,
+      minMonthlyDelta,
+      medianAnnualSalary,
+      medianDeltaPct,
+      d1AnnualSalary,
+      d9AnnualSalary,
+      taiwanPR,
+      prDiffFromSelected,
+      vsMinWagePct,
+      isLegal: realHourlyRate >= minHourlyWage,
+    };
+  });
+}
 
 /**
  * 格式化 PR 值為 URL 安全的路徑代碼

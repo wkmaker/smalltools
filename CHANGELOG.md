@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-15
+
+### Added
+- **真實時薪計算器 (`/hourly-rate-calculator/`) 新增 2027 最低工資基準、114 年官方薪資統計與「跨年度基準與 PR 差距對照表」**：
+  - 更新 [`taiwan_statistics.json`](app/hourly-rate-calculator/config/taiwan_statistics.json) 至 v2.2：補入主計總處 **114 年（2025 年）** 全體受僱員工官方實績（中位數 56.6 萬、D1 34.3 萬），並新增 **2027 年** 勞動部公告法定最低工資基準（月薪 NT$30,900／時薪 NT$205）與薪資分位數推估，同步標記各年度 `official` / `estimated` 狀態。
+  - 更新 [`global_statistics.json`](app/hourly-rate-calculator/config/global_statistics.json) 美元匯率基準至 `33.0` TWD，並將 [`country_suitability.json`](app/hourly-rate-calculator/config/country_suitability.json) 門檻對齊最新最低時薪 `205`。
+  - 年份下拉選單升級支援 2020–2027 年，下方新增「當前年份基準與較前一年增幅摘要條」（最低時薪、最低月薪、全台中位數 D5 及 YoY 變動）；全台 PR 進度條下方 D1 / D5 / D9 門檻改為依所選年份動態顯示。
+  - 新增全寬響應式元件 [`HourlyRateYearComparison.tsx`](app/hourly-rate-calculator/components/HourlyRateYearComparison.tsx)（桌機多欄表格、手機自動轉直式卡片），支援點擊任一年度列切換基準，並即時對照同樣的真實時薪在 2020–2027 各年度的 PR 差距與最低時薪比例。
+  - 補齊繁英雙語文案與引擎單元測試（`tests/engine/hourly-rate-calculator.test.mjs`）。
+
 ## [1.40.0] - 2026-12-14
 
 ### Added

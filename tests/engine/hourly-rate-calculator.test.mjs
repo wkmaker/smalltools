@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateRealHourlyRate, calculatePiecewisePR } from '../../app/hourly-rate-calculator/utils.ts';
+import taiwanStatsData from '../../app/hourly-rate-calculator/config/taiwan_statistics.json' with { type: 'json' };
+import {
+  SUPPORTED_YEARS,
+  DEFAULT_YEAR,
+  calculateRealHourlyRate,
+  calculatePiecewisePR,
+  buildYearComparisonRows,
+  getAnchorSalary,
+} from '../../app/hourly-rate-calculator/utils.ts';
 
 const anchors = [
   { pr: 1, annual_salary: 300000, annual_salary_twd: 300000 },
@@ -92,4 +100,45 @@ test('與浮點基準交叉驗證（時薪 / 年薪 / PR）', () => {
             assert.ok(Math.abs(a.annualIncome - b.annualIncome) < 1e-3, `annual ${JSON.stringify(i)}`);
             assert.ok(Math.abs(a.taiwanPR - b.taiwanPR) < 1e-9, `twPR ${JSON.stringify(i)}`);
           }
+});
+
+test('歷年數據完整性：涵蓋 2020–2027、2027 法定最低工資 205/30900、2025 官方中位數 56.6 萬', () => {
+  assert.equal(DEFAULT_YEAR, 2027);
+  assert.deepEqual([...SUPPORTED_YEARS], [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020]);
+
+  for (const year of SUPPORTED_YEARS) {
+    const stat = taiwanStatsData.statistics[String(year)];
+    assert.ok(stat, `缺少 ${year} 年統計資料`);
+    assert.ok(stat.minimum_wage.hourly > 0);
+    assert.ok(stat.minimum_wage.monthly > 0);
+    assert.ok(getAnchorSalary(stat.official_percentiles, 50) > 0);
+  }
+
+  assert.equal(taiwanStatsData.statistics['2027'].minimum_wage.hourly, 205);
+  assert.equal(taiwanStatsData.statistics['2027'].minimum_wage.monthly, 30900);
+  assert.equal(taiwanStatsData.statistics['2025'].data_status, 'official');
+  assert.equal(getAnchorSalary(taiwanStatsData.statistics['2025'].official_percentiles, 50), 566000);
+  assert.equal(getAnchorSalary(taiwanStatsData.statistics['2025'].official_percentiles, 10), 343000);
+});
+
+test('buildYearComparisonRows：同樣真實時薪在不同年份的 PR 差距與最低時薪調幅精確計算', () => {
+  const rows = buildYearComparisonRows({
+    realHourlyRate: 280,
+    selectedYear: 2027,
+    statisticsByYear: taiwanStatsData.statistics,
+  });
+
+  assert.equal(rows.length, SUPPORTED_YEARS.length);
+  const row2027 = rows.find((r) => r.year === 2027);
+  const row2026 = rows.find((r) => r.year === 2026);
+  const row2020 = rows.find((r) => r.year === 2020);
+
+  assert.ok(row2027 && row2026 && row2020);
+  assert.equal(row2027.minHourlyDelta, 9); // 205 - 196
+  assert.equal(row2027.minMonthlyDelta, 1400); // 30900 - 29500
+  assert.equal(row2027.prDiffFromSelected, 0);
+  assert.equal(row2020.minHourlyDelta, null); // 起始年無前一年
+  // 同樣的 280/hr 放到 2020 年，PR 應明顯高於 2027 年
+  assert.ok(row2020.taiwanPR > row2027.taiwanPR);
+  assert.ok(row2020.prDiffFromSelected > 0);
 });

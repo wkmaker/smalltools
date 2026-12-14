@@ -13,12 +13,15 @@ import styles from './hourly-rate-calculator.module.css';
 import RankHeroBanner from './RankHeroBanner';
 import HourlyRateInputPanel from './components/HourlyRateInputPanel';
 import HourlyRateResultPanel from './components/HourlyRateResultPanel';
+import HourlyRateYearComparison from './components/HourlyRateYearComparison';
 import HourlyRateDataSources from './components/HourlyRateDataSources';
 import {
   Milestone,
   CountryMatch,
   SUPPORTED_YEARS,
+  DEFAULT_YEAR,
   calculateRealHourlyRate,
+  buildYearComparisonRows,
   getSalaryForPR,
   formatPrCode,
 } from './utils';
@@ -45,7 +48,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ─── States ───────────────────────────────────────────────────────────────
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
+  const [selectedYear, setSelectedYear] = useState<number>(DEFAULT_YEAR);
   const [calcMode, setCalcMode] = useState<'monthly' | 'project'>('monthly');
 
   // Monthly State
@@ -121,7 +124,7 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
         (m) => m.id === initialSlug || m.slug === initialSlug || m.pr === initialPr
       );
       if (matchedInit) {
-        const currentYearStat = taiwanStatsData.statistics['2026'];
+        const currentYearStat = taiwanStatsData.statistics[String(DEFAULT_YEAR) as keyof typeof taiwanStatsData.statistics];
         const estAnnual = getSalaryForPR(matchedInit.pr, currentYearStat.official_percentiles);
         setMonthlySalary(Math.round(estAnnual / 12));
       }
@@ -155,7 +158,9 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
 
   // ─── 靜態資料衍生值 ───────────────────────────────────────────────────────
   const yearKey = String(selectedYear) as keyof typeof taiwanStatsData.statistics;
-  const currentTaiwanStat = taiwanStatsData.statistics[yearKey] || taiwanStatsData.statistics['2026'];
+  const currentTaiwanStat =
+    taiwanStatsData.statistics[yearKey] ||
+    taiwanStatsData.statistics[String(DEFAULT_YEAR) as keyof typeof taiwanStatsData.statistics];
   const minHourlyWage = currentTaiwanStat.minimum_wage.hourly;
   const milestones: Milestone[] = milestoneData;
   const taiwanAnchors = currentTaiwanStat.official_percentiles;
@@ -185,6 +190,17 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
       projectFee, projectHours, extraHours, projectExpenses,
       currentTaiwanStat, taiwanAnchors, globalAnchors,
     ],
+  );
+
+  // ─── 跨年度對照表資料 ─────────────────────────────────────────────────────
+  const yearComparisonRows = useMemo(
+    () =>
+      buildYearComparisonRows({
+        realHourlyRate,
+        selectedYear,
+        statisticsByYear: taiwanStatsData.statistics,
+      }),
+    [realHourlyRate, selectedYear],
   );
 
   // ─── 合法性判斷 ───────────────────────────────────────────────────────────
@@ -379,12 +395,25 @@ export default function HourlyRateCalculatorClient({ initialSlug, initialPr, lan
               diffPercent={diffPercent}
               taiwanPR={taiwanPR}
               globalPR={globalPR}
+              selectedYear={selectedYear}
+              taiwanAnchors={taiwanAnchors}
               matchedCountry={matchedCountry}
               matchedMilestone={matchedMilestone}
               queryParamsString={queryParamsString}
               onShare={() => handleShare()}
             />
           </div>
+        )}
+
+        {/* 歷年基準與跨年度 PR 差距對照表 */}
+        {shouldShowCalculator && (
+          <HourlyRateYearComparison
+            t={t}
+            rows={yearComparisonRows}
+            selectedYear={selectedYear}
+            realHourlyRate={realHourlyRate}
+            onSelectYear={setSelectedYear}
+          />
         )}
 
         {/* 參考數據來源 */}

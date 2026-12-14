@@ -3,7 +3,7 @@
 import React, { useId } from 'react';
 import taiwanStatsData from '../config/taiwan_statistics.json';
 import styles from '../hourly-rate-calculator.module.css';
-import { SUPPORTED_YEARS } from '../utils';
+import { SUPPORTED_YEARS, getAnchorSalary } from '../utils';
 import type { TRANSLATIONS } from '../translations';
 
 type HourlyRateTranslations = (typeof TRANSLATIONS)['zh-TW'];
@@ -81,9 +81,21 @@ export default function HourlyRateInputPanel({
     setter(raw === '' ? '' : parseInt(raw, 10));
   };
 
+  const selectedStat =
+    taiwanStatsData.statistics[String(selectedYear) as keyof typeof taiwanStatsData.statistics] ||
+    taiwanStatsData.statistics['2027'];
+  const prevStat =
+    taiwanStatsData.statistics[String(selectedYear - 1) as keyof typeof taiwanStatsData.statistics];
+  const selectedMedian = getAnchorSalary(selectedStat.official_percentiles, 50);
+  const prevMedian = prevStat ? getAnchorSalary(prevStat.official_percentiles, 50) : 0;
+  const hourlyYoY = prevStat ? selectedStat.minimum_wage.hourly - prevStat.minimum_wage.hourly : null;
+  const monthlyYoY = prevStat ? selectedStat.minimum_wage.monthly - prevStat.minimum_wage.monthly : null;
+  const medianYoYPct =
+    prevMedian > 0 ? (((selectedMedian - prevMedian) / prevMedian) * 100).toFixed(1) : null;
+
   return (
-    <div className={`lg:col-span-6 p-6 ${styles.calcCard}`}>
-      <div className="flex items-center justify-between border-b border-border-glass pb-4 mb-6">
+    <div className={`lg:col-span-6 p-6 ${styles.calcCard} min-w-0`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-glass pb-4 mb-5">
         <h2 className="text-lg font-bold text-text-main flex items-center gap-2">
           <svg className={`w-5 h-5 ${styles.themeAccentText}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -93,24 +105,74 @@ export default function HourlyRateInputPanel({
 
         {/* 年份選單動態由 SUPPORTED_YEARS 渲染，與 URL 驗證邏輯共用同一來源 */}
         <div className="flex items-center gap-2">
-          <label htmlFor={yearSelectId} className="text-xs font-semibold text-text-sub">
+          <label htmlFor={yearSelectId} className="text-xs font-semibold text-text-sub whitespace-nowrap">
             {t.applicableYearLabel}
           </label>
           <select
             id={yearSelectId}
             value={selectedYear}
             onChange={(e) => onSelectedYearChange(Number(e.target.value))}
-            className="bg-select-bg border border-border-glass rounded-lg px-2.5 py-1 text-sm text-text-main font-medium outline-none focus:border-[var(--theme-color)]"
+            className="bg-select-bg border border-border-glass rounded-lg px-2.5 py-1.5 text-sm text-text-main font-medium outline-none focus:border-[var(--theme-color)]"
           >
             {SUPPORTED_YEARS.map((year) => {
               const stat = taiwanStatsData.statistics[String(year) as keyof typeof taiwanStatsData.statistics];
+              const isEstimated = stat.data_status !== 'official';
               return (
                 <option key={year} value={year}>
-                  {t.yearOption(year, stat.minimum_wage.hourly)}
+                  {t.yearOption(year, stat.minimum_wage.hourly, isEstimated)}
                 </option>
               );
             })}
           </select>
+        </div>
+      </div>
+
+      {/* 所選年份基準與較前一年差距摘要條 */}
+      <div className={`p-3.5 mb-6 ${styles.yearSummaryBox}`}>
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <span className="text-xs font-bold text-text-main font-mono">
+            {selectedYear}
+          </span>
+          <span
+            className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
+              selectedStat.data_status === 'official'
+                ? styles.statusOfficialBadge
+                : styles.statusEstimatedBadge
+            }`}
+          >
+            {selectedStat.data_status === 'official' ? t.yearStatusOfficial : t.yearStatusEstimated}
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="min-w-0">
+            <span className="text-xs text-text-sub block truncate">{t.yearSummaryMinHourly}</span>
+            <span className="text-sm font-extrabold text-text-main font-mono block">
+              ${selectedStat.minimum_wage.hourly}
+            </span>
+            <span className="text-xs text-text-sub font-mono block">
+              {hourlyYoY !== null ? t.yearSummaryYoyUp(`$${hourlyYoY}`) : t.yearSummaryBaseYear}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="text-xs text-text-sub block truncate">{t.yearSummaryMinMonthly}</span>
+            <span className="text-sm font-extrabold text-text-main font-mono block">
+              ${selectedStat.minimum_wage.monthly.toLocaleString(t.numberLocale)}
+            </span>
+            <span className="text-xs text-text-sub font-mono block">
+              {monthlyYoY !== null
+                ? t.yearSummaryYoyUp(`$${monthlyYoY.toLocaleString(t.numberLocale)}`)
+                : t.yearSummaryBaseYear}
+            </span>
+          </div>
+          <div className="min-w-0">
+            <span className="text-xs text-text-sub block truncate">{t.yearSummaryMedian}</span>
+            <span className="text-sm font-extrabold text-text-main font-mono block">
+              {t.formatWanSalary(selectedMedian)}
+            </span>
+            <span className="text-xs text-text-sub font-mono block">
+              {medianYoYPct !== null ? t.yearSummaryYoyUp(`${medianYoYPct}%`) : t.yearSummaryBaseYear}
+            </span>
+          </div>
         </div>
       </div>
 

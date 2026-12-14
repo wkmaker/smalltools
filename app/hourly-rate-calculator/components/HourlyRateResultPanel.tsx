@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from '../hourly-rate-calculator.module.css';
-import { Milestone, CountryMatch, formatPrCode } from '../utils';
+import { Milestone, CountryMatch, PercentileAnchor, formatPrCode, getAnchorSalary } from '../utils';
 import type { TRANSLATIONS } from '../translations';
 
 type HourlyRateTranslations = (typeof TRANSLATIONS)['zh-TW'];
@@ -18,6 +18,8 @@ export interface HourlyRateResultPanelProps {
   diffPercent: number;
   taiwanPR: number;
   globalPR: number;
+  selectedYear: number;
+  taiwanAnchors: PercentileAnchor[];
   matchedCountry?: CountryMatch;
   matchedMilestone?: Milestone;
   queryParamsString: string;
@@ -34,12 +36,17 @@ export default function HourlyRateResultPanel({
   diffPercent,
   taiwanPR,
   globalPR,
+  selectedYear,
+  taiwanAnchors,
   matchedCountry,
   matchedMilestone,
   queryParamsString,
   onShare,
 }: HourlyRateResultPanelProps) {
   const [showInfoTooltip, setShowInfoTooltip] = useState(false);
+  const d1Salary = getAnchorSalary(taiwanAnchors, 10);
+  const d5Salary = getAnchorSalary(taiwanAnchors, 50);
+  const d9Salary = getAnchorSalary(taiwanAnchors, 90);
 
   return (
     <div className="lg:col-span-6 space-y-6">
@@ -153,7 +160,7 @@ export default function HourlyRateResultPanel({
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-semibold text-text-main flex items-center gap-1.5">
               <svg className="w-4 h-4" viewBox="0 0 48 48"><path fill="#f0f0f0" d="M44 36c0 4.418-3.582 8-8 8H12c-4.418 0-8-3.582-8-8V12c0-4.418 3.582-8 8-8h24c4.418 0 8 3.582 8 8v24z"/><path fill="#d52b1e" d="M4 12v24c0 4.418 3.582 8 8 8h24c4.418 0 8-3.582-8-8V12c0-4.418-3.582-8-8-8H12c-4.418 0-8 3.582-8 8z"/><path fill="#fff" d="M24 8l-4 8h8l-4 8 4 8h-8l4 8M12 4l12 12 12-12M12 44l12-12 12 12"/></svg>
-              {t.taiwanWorkerPrLabel}
+              {t.taiwanWorkerPrLabel} ({selectedYear})
             </span>
             <span className={`text-base font-extrabold font-mono ${styles.themeAccentText}`}>
               PR {taiwanPR.toFixed(1)}
@@ -166,9 +173,9 @@ export default function HourlyRateResultPanel({
             />
           </div>
           <div className="flex justify-between text-xs text-text-sub mt-1 font-mono">
-            <span>PR 10 {t.pr10Label}</span>
-            <span>PR 50 {t.pr50Label}</span>
-            <span>PR 90 {t.pr90Label}</span>
+            <span>PR 10 {t.pr10Label(t.formatWanSalary(d1Salary))}</span>
+            <span>PR 50 {t.pr50Label(t.formatWanSalary(d5Salary))}</span>
+            <span>PR 90 {t.pr90Label(t.formatWanSalary(d9Salary))}</span>
           </div>
         </div>
 
