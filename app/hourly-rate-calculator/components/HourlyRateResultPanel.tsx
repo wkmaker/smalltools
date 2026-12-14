@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styles from '../hourly-rate-calculator.module.css';
 import { Milestone, CountryMatch, PercentileAnchor, formatPrCode, getAnchorSalary } from '../utils';
 import type { TRANSLATIONS } from '../translations';
+import FlagIcon from './FlagIcon';
 
 type HourlyRateTranslations = (typeof TRANSLATIONS)['zh-TW'];
 
@@ -18,12 +19,18 @@ export interface HourlyRateResultPanelProps {
   diffPercent: number;
   taiwanPR: number;
   globalPR: number;
+  nominalTaiwanPR: number | null;
+  nominalAnnualIncome: number | null;
   selectedYear: number;
+  isEstimatedYear: boolean;
+  latestOfficialYear: number;
   taiwanAnchors: PercentileAnchor[];
   matchedCountry?: CountryMatch;
   matchedMilestone?: Milestone;
   queryParamsString: string;
   onShare: () => void;
+  onShareImage: () => void;
+  isGeneratingImage: boolean;
 }
 
 export default function HourlyRateResultPanel({
@@ -36,17 +43,24 @@ export default function HourlyRateResultPanel({
   diffPercent,
   taiwanPR,
   globalPR,
+  nominalTaiwanPR,
+  nominalAnnualIncome,
   selectedYear,
+  isEstimatedYear,
+  latestOfficialYear,
   taiwanAnchors,
   matchedCountry,
   matchedMilestone,
   queryParamsString,
   onShare,
+  onShareImage,
+  isGeneratingImage,
 }: HourlyRateResultPanelProps) {
   const [showInfoTooltip, setShowInfoTooltip] = useState(false);
   const d1Salary = getAnchorSalary(taiwanAnchors, 10);
   const d5Salary = getAnchorSalary(taiwanAnchors, 50);
   const d9Salary = getAnchorSalary(taiwanAnchors, 90);
+  const prGap = nominalTaiwanPR === null ? null : nominalTaiwanPR - taiwanPR;
 
   return (
     <div className="lg:col-span-6 space-y-6">
@@ -159,8 +173,8 @@ export default function HourlyRateResultPanel({
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-semibold text-text-main flex items-center gap-1.5">
-              <svg className="w-4 h-4" viewBox="0 0 48 48"><path fill="#f0f0f0" d="M44 36c0 4.418-3.582 8-8 8H12c-4.418 0-8-3.582-8-8V12c0-4.418 3.582-8 8-8h24c4.418 0 8 3.582 8 8v24z"/><path fill="#d52b1e" d="M4 12v24c0 4.418 3.582 8 8 8h24c4.418 0 8-3.582-8-8V12c0-4.418-3.582-8-8-8H12c-4.418 0-8 3.582-8 8z"/><path fill="#fff" d="M24 8l-4 8h8l-4 8 4 8h-8l4 8M12 4l12 12 12-12M12 44l12-12 12 12"/></svg>
-              {t.taiwanWorkerPrLabel} ({selectedYear})
+              <FlagIcon codes={['TW']} height={12} />
+              {t.realPrLabel} ({selectedYear})
             </span>
             <span className={`text-base font-extrabold font-mono ${styles.themeAccentText}`}>
               PR {taiwanPR.toFixed(1)}
@@ -177,6 +191,33 @@ export default function HourlyRateResultPanel({
             <span>PR 50 {t.pr50Label(t.formatWanSalary(d5Salary))}</span>
             <span>PR 90 {t.pr90Label(t.formatWanSalary(d9Salary))}</span>
           </div>
+
+          {nominalTaiwanPR !== null && nominalAnnualIncome !== null && (
+            <div className="mt-3 p-3 rounded-xl bg-surface-glass border border-border-glass space-y-1">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-sm font-semibold text-text-main block">{t.nominalPrLabel}</span>
+                  <span className="text-xs text-text-sub font-mono block">
+                    {t.nominalPrFormula(t.formatWanSalary(nominalAnnualIncome))}
+                  </span>
+                </div>
+                <span className="text-base font-extrabold font-mono text-text-main shrink-0">
+                  PR {nominalTaiwanPR.toFixed(1)}
+                </span>
+              </div>
+              {prGap !== null && (
+                <p className={`text-xs font-semibold ${prGap > 0.05 ? styles.themeAccentText : 'text-text-sub'}`}>
+                  {prGap > 0.05 ? t.prGapDrop(prGap.toFixed(1)) : t.prGapNone}
+                </p>
+              )}
+            </div>
+          )}
+
+          {isEstimatedYear && (
+            <p className="text-xs text-text-sub mt-2 leading-relaxed">
+              {t.estimatedPrNote(selectedYear, latestOfficialYear)}
+            </p>
+          )}
         </div>
 
         {/* Worldwide PR Section */}
@@ -282,7 +323,19 @@ export default function HourlyRateResultPanel({
         )}
 
         {/* Share Action */}
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          <button
+            type="button"
+            onClick={onShareImage}
+            disabled={isGeneratingImage}
+            aria-busy={isGeneratingImage}
+            className={styles.shareBtn}
+          >
+            <svg className="w-4 h-4 stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            {isGeneratingImage ? t.shareImageGenerating : t.shareImageBtn}
+          </button>
           <button
             type="button"
             onClick={onShare}

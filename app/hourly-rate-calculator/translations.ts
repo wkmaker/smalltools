@@ -15,11 +15,11 @@ export const FAQ_DATA = {
     items: [
       {
         q: '什麼是「真實時薪」？為什麼不能直接用「月薪 ÷ 法定工時」來計算？',
-        a: '許多人習慣直接以「月薪 ÷ 176 小時」推算時薪，但這種計算法忽略了勞動生活中的各項隱形成本：\n\n① 呈現薪資扣除隱形成本後的真實樣態：\n雖然政府與官方公布的薪資調查數據並不包含通勤、隱形待命或自費工作支出等樣態，但透過本工具的客觀對比，能讓您深刻理解自己目前的「實際收入產出」與生活時間成本。\n\n② 隱形時間與必要支出：\n每天往返公司的通勤時間、無酬待命/假日回訊，以及交通油錢、外食溢價、工作治裝等工作衍生開銷，都會實質侵蝕每小時的生命價值。\n\n③ 真實淨效益公式：\n真實時薪 =（實領薪資 - 工作衍生支出）÷（法定契約工時 + 隱形加班 + 通勤時間），幫助您在轉職、加薪談判與生活平衡上做出最佳決策。',
+        a: '許多人習慣直接以「月薪 ÷ 174 小時」推算時薪，但這種計算法忽略了勞動生活中的各項隱形成本：\n\n① 呈現薪資扣除隱形成本後的真實樣態：\n雖然政府與官方公布的薪資調查數據並不包含通勤、隱形待命或自費工作支出等樣態，但透過本工具的客觀對比，能讓您深刻理解自己目前的「實際收入產出」與生活時間成本。\n\n② 隱形時間與必要支出：\n每天往返公司的通勤時間、無酬待命/假日回訊，以及交通油錢、外食溢價、工作治裝等工作衍生開銷，都會實質侵蝕每小時的生命價值。\n\n③ 真實淨效益公式：\n真實時薪 =（實領薪資 - 工作衍生支出）÷（法定契約工時 + 隱形加班 + 通勤時間），幫助您在轉職、加薪談判與生活平衡上做出最佳決策。',
       },
       {
         q: '「通勤時間與隱形加班」對真實時薪的稀釋效應有多嚴重？',
-        a: '隱形工時對時薪的侵蝕遠超直覺想像：\n\n① 實例分析：\n若月薪為 50,000 元（以每月 22 個工作天、每日 8 小時 = 176 小時計算），表面時薪約為 284 元。\n\n② 加上通勤與待命：\n若每日往返通勤需 2 小時（每月 44 小時），且常態性無酬待命 1 小時（每月 22 小時），每月總投入工時暴增至 242 小時。即便完全不扣除交通油錢，真實時薪立即驟降至 206 元，時薪直接蒸發近 27.5%！',
+        a: '隱形工時對時薪的侵蝕遠超直覺想像：\n\n① 實例分析：\n若月薪為 50,000 元（以每週 40 小時換算每月約 174 小時），表面時薪約為 287 元。\n\n② 加上通勤與待命：\n若每日往返通勤需 2 小時（每月 44 小時），且常態性無酬待命 1 小時（每月 22 小時），每月總投入工時暴增至 240 小時。即便完全不扣除交通油錢，真實時薪立即驟降至 208 元，時薪直接蒸發近 27.5%！',
       },
       {
         q: '台灣全體受僱員工的「薪資 PR 排行榜」數據來源與統計依據為何？',
@@ -49,11 +49,11 @@ export const FAQ_DATA = {
     items: [
       {
         q: 'What is "Real Hourly Rate"? Why is "Monthly Salary ÷ Contract Hours" misleading?',
-        a: 'Many people calculate their hourly rate simply as "Monthly Salary ÷ 176 Hours", but this ignores significant hidden commitments:\n\n① Revealing True Income After Hidden Costs:\nWhile official government labor statistics do not account for commute time, standby duties, or out-of-pocket work expenses, comparing your real hourly rate provides clear insight into your actual financial return on time.\n\n② Hidden Time & Direct Work Expenses:\nDaily commuting, uncompensated overtime, weekend messaging, transport fares, business wardrobe, and work dining directly dilute your real hourly earnings.\n\n③ Real Net Earnings Formula:\nReal Hourly Rate = (Net Take-Home Salary - Work Expenses) ÷ (Contract Hours + Unpaid Overtime + Commute Hours). Subtracting these consumed life costs gives you the true basis for career decisions and life balance.',
+        a: 'Many people calculate their hourly rate simply as "Monthly Salary ÷ 174 Hours", but this ignores significant hidden commitments:\n\n① Revealing True Income After Hidden Costs:\nWhile official government labor statistics do not account for commute time, standby duties, or out-of-pocket work expenses, comparing your real hourly rate provides clear insight into your actual financial return on time.\n\n② Hidden Time & Direct Work Expenses:\nDaily commuting, uncompensated overtime, weekend messaging, transport fares, business wardrobe, and work dining directly dilute your real hourly earnings.\n\n③ Real Net Earnings Formula:\nReal Hourly Rate = (Net Take-Home Salary - Work Expenses) ÷ (Contract Hours + Unpaid Overtime + Commute Hours). Subtracting these consumed life costs gives you the true basis for career decisions and life balance.',
       },
       {
         q: 'How severely do commuting time and unpaid overtime dilute your true hourly earnings?',
-        a: 'The dilutive impact of hidden hours is substantial:\n\n① Baseline Scenario:\nA monthly salary of $50,000 TWD (22 working days × 8 hours = 176 hours) yields a nominal hourly rate of ~$284 TWD/hr.\n\n② Commute & Overtime Impact:\nAdding 2 hours of daily commuting (44 hrs/mo) plus 1 hour of unpaid overtime (22 hrs/mo) increases total monthly committed time to 242 hours. Even without deducting transit costs, the real hourly rate drops sharply to ~$206 TWD/hr—a 27.5% reduction in real hourly value.',
+        a: 'The dilutive impact of hidden hours is substantial:\n\n① Baseline Scenario:\nA monthly salary of $50,000 TWD (40 hours a week ≈ 174 hours a month) yields a nominal hourly rate of ~$287 TWD/hr.\n\n② Commute & Overtime Impact:\nAdding 2 hours of daily commuting (44 hrs/mo) plus 1 hour of unpaid overtime (22 hrs/mo) increases total monthly committed time to 240 hours. Even without deducting transit costs, the real hourly rate drops sharply to ~$208 TWD/hr—a 27.5% reduction in real hourly value.',
       },
       {
         q: 'What is the data source and statistical methodology for the Taiwan Salary Percentile Rank (PR)?',
@@ -78,6 +78,22 @@ export const FAQ_DATA = {
     ],
   },
 };
+
+/** 分享文字所需的參數（中英共用同一組具名欄位，禁止字串拼接組句） */
+export interface ShareTextParams {
+  pr: string;
+  label: string;
+  stars: string;
+  desc: string;
+  rate: string;
+  minuteValue: string;
+  boba: string;
+  rank: string;
+  workforce: string;
+  country: string;
+  nominalPr: string | null;
+  url: string;
+}
 
 export const TRANSLATIONS = {
   'zh-TW': {
@@ -166,6 +182,51 @@ export const TRANSLATIONS = {
     taiwanPrShortLabel: '全台 PR',
     viewExclusiveCard: (code: string) => `查看你的專屬卡片 (${code}) ➔`,
     shareCardBtn: '分享專屬卡片',
+    shareImageBtn: '下載 IG 限動圖',
+    shareImageGenerating: '產生圖片中…',
+    shareTitle: (rate: string, pr: string) => `【打工人靈魂審判】我的真實時薪 $${rate}/hr（全台 PR ${pr}）`,
+    shareText: (p: ShareTextParams) =>
+      [
+        '【全台打工人 PR 評定卡片】',
+        `評定等級：PR ${p.pr}【${p.label}】${p.stars ? ` ${p.stars}` : ''}`,
+        `特質語錄：「${p.desc}」`,
+        `真實時薪：$${p.rate}/hr（每分鐘 $${p.minuteValue} 元）`,
+        ...(p.nominalPr ? [`名目年薪 PR：${p.nominalPr}（月薪 × 12 ＋ 年終）`] : []),
+        `珍奶自由度：工作 1 小時可換 ${p.boba} 杯珍奶`,
+        `全台名次：${p.workforce}受僱員工中約第 ${p.rank} 名`,
+        `最適移居生活圈：${p.country}`,
+        '',
+        `測測你是在賺薪水，還是在幫老闆付法拉利車貸 ➔ ${p.url}`,
+      ].join('\n'),
+    toastCopied: '已複製專屬卡片文字與連結！',
+    toastCopyFailed: '複製失敗，請手動複製網址',
+    toastImageSaved: '已下載限動圖，可以直接上傳 IG 或 Threads',
+    toastImageFailed: '圖片產生失敗，請改用分享文字',
+    noStars: '無星級',
+    zeroRankNote: '（宇宙級純愛義工）',
+    formatWorkforce: (people: number) => `${Math.round(people / 10000)} 萬`,
+    taiwanRankLine: (workforce: string) => `全台 ${workforce}受僱員工約第`,
+    taiwanRankUnit: '名',
+    rankSectionTitle: (workforce: string) => `全台 ${workforce}受僱員工與全球人口落點`,
+    bonusMonthsLabel: '年終與獎金 (月數)',
+    bonusMonthsPlaceholder: '如：1.5',
+    bonusMonthsHint: '主計總處的全年總薪資含年終和獎金，填進來才會跟官方分位數用同一個標準比較。',
+    nominalPrLabel: '名目年薪 PR',
+    nominalPrFormula: (annual: string) => `月薪 × 12 ＋ 年終 = ${annual}`,
+    realPrLabel: '真實時薪 PR',
+    prGapDrop: (gap: string) => `通勤、加班和上班開銷讓你掉了 ${gap} 個 PR`,
+    prGapNone: '扣掉上班成本後，PR 沒有下降',
+    estimatedPrNote: (year: number, baseYear: number) =>
+      `${year} 年分位數是依主計總處 ${baseYear} 年官方數據推估，最新官方數字請切換到 ${baseYear} 年。`,
+    cardBrand: 'Smalltools 真實時薪計算器',
+    cardPrCaption: '全台打工人 PR',
+    cardRealRate: '真實時薪',
+    cardNominalPr: '名目年薪 PR',
+    cardRank: '全台名次',
+    cardRankValue: (rank: string, workforce: string) => `第 ${rank} 名 / ${workforce}人`,
+    cardCountry: '最適生活圈',
+    cardBasis: (year: number, isEstimated: boolean) => `${year} 年${isEstimated ? '推估' : '官方'}基準`,
+    cardFooter: '測測你的真實時薪',
     referenceDataSourcesTitle: '權威資料來源與依據說明',
     taiwanSalaryDataLabel: '台灣薪資與工時數據',
     globalIncomeDataLabel: '全球人口所得數據',
@@ -261,6 +322,51 @@ export const TRANSLATIONS = {
     taiwanPrShortLabel: 'Taiwan PR',
     viewExclusiveCard: (code: string) => `View Exclusive Card (${code}) ➔`,
     shareCardBtn: 'Share Card',
+    shareImageBtn: 'Save Story Image',
+    shareImageGenerating: 'Generating…',
+    shareTitle: (rate: string, pr: string) => `My real hourly rate is $${rate}/hr (Taiwan PR ${pr})`,
+    shareText: (p: ShareTextParams) =>
+      [
+        '【Taiwan Worker PR Rating Card】',
+        `Rating: PR ${p.pr}【${p.label}】${p.stars ? ` ${p.stars}` : ''}`,
+        `Trait: "${p.desc}"`,
+        `Real hourly rate: $${p.rate}/hr ($${p.minuteValue}/min)`,
+        ...(p.nominalPr ? [`Nominal pay PR: ${p.nominalPr} (salary × 12 + bonus)`] : []),
+        `Boba freedom: 1 hr of work = ${p.boba} cups`,
+        `Taiwan rank: approx. #${p.rank} of ${p.workforce} employees`,
+        `Best lifestyle match: ${p.country}`,
+        '',
+        `Check your real hourly rate ➔ ${p.url}`,
+      ].join('\n'),
+    toastCopied: 'Card text and link copied!',
+    toastCopyFailed: 'Copy failed. Please copy the URL manually.',
+    toastImageSaved: 'Story image saved. Upload it to Instagram or Threads.',
+    toastImageFailed: 'Image generation failed. Please share the text instead.',
+    noStars: 'No stars',
+    zeroRankNote: ' (Ultimate volunteer)',
+    formatWorkforce: (people: number) => `${(people / 1_000_000).toFixed(1)}M`,
+    taiwanRankLine: (workforce: string) => `Ranked among ${workforce} employees:`,
+    taiwanRankUnit: '',
+    rankSectionTitle: (workforce: string) => `Taiwan ${workforce} Employees & Global Population Rank`,
+    bonusMonthsLabel: 'Annual Bonus (months)',
+    bonusMonthsPlaceholder: 'e.g. 1.5',
+    bonusMonthsHint: 'Official DGBAS annual pay includes bonuses. Add yours to compare on the same basis.',
+    nominalPrLabel: 'Nominal Pay PR',
+    nominalPrFormula: (annual: string) => `Salary × 12 + bonus = ${annual}`,
+    realPrLabel: 'Real Hourly PR',
+    prGapDrop: (gap: string) => `Commute, overtime and work costs cost you ${gap} PR points`,
+    prGapNone: 'Your PR does not drop after work costs',
+    estimatedPrNote: (year: number, baseYear: number) =>
+      `${year} percentiles are projected from official ${baseYear} DGBAS data. Switch to ${baseYear} for the latest official figures.`,
+    cardBrand: 'Smalltools Real Hourly Rate',
+    cardPrCaption: 'Taiwan Worker PR',
+    cardRealRate: 'Real hourly rate',
+    cardNominalPr: 'Nominal pay PR',
+    cardRank: 'Taiwan rank',
+    cardRankValue: (rank: string, workforce: string) => `#${rank} of ${workforce}`,
+    cardCountry: 'Lifestyle match',
+    cardBasis: (year: number, isEstimated: boolean) => `${year} ${isEstimated ? 'projected' : 'official'} basis`,
+    cardFooter: 'Check your real hourly rate',
     referenceDataSourcesTitle: 'Reference Data Sources',
     taiwanSalaryDataLabel: 'Taiwan Salary & Hours Data',
     globalIncomeDataLabel: 'Global Population Income Data',

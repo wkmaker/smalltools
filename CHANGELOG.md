@@ -4,6 +4,22 @@
 
 ## [Unreleased]
 
+## [1.42.0] - 2026-12-15
+
+### Added
+- **真實時薪計算器 (`/hourly-rate-calculator/`) 新增「年終與獎金（月數）」與名目年薪 PR**：月薪 × 12 ＋ 年終與主計總處「全年總薪資」同口徑比較，並顯示通勤、加班與上班開銷讓你掉了幾個 PR。年終攤回每月一併計入真實時薪；新訪客預設 1.5 個月，舊分享連結沒有 `bonus` 參數時視為 0，維持當時的數字。
+- **IG／Threads 限動卡片**：結果頁與 Rank 專屬頁新增「下載 IG 限動圖」，在瀏覽器用 canvas 產生 1080×1920 PNG（[`shareCardImage.ts`](app/hourly-rate-calculator/shareCardImage.ts)），手機支援檔案分享時直接開系統分享選單，否則下載，不上傳任何資料。
+- **各 PR 等級專屬 OG 預覽圖**：24 個中英文 Rank 頁建置時各自產生含稱號與語錄的 1200×630 圖（[`rankOgImage.tsx`](app/hourly-rate-calculator/rankOgImage.tsx)），貼到 LINE／FB 會顯示該等級卡片。
+- **記住上次輸入**：主計算器頁沒有網址參數時，從 localStorage 還原上次的數字（[`inputStorage.ts`](app/hourly-rate-calculator/inputStorage.ts)，逐欄清洗）。
+- 推估年度（2026、2027）在 PR 下方註明「依 114 年官方數據推估」。
+
+### Changed
+- 國旗改用靜態 SVG（`public/flags/`，由 [`scripts/copy-flags.mjs`](scripts/copy-flags.mjs) 從 `country-flag-icons` 只複製用到的 153 面），解決 Windows 不顯示國旗 emoji 的問題；資料檔維持原 emoji 欄位。
+- 分享文字移入 [`translations.ts`](app/hourly-rate-calculator/translations.ts) 以具名參數組句，主計算器與 Rank 頁共用 [`shareContent.ts`](app/hourly-rate-calculator/shareContent.ts)，並拿掉文字中的 emoji。
+- 「840 萬打工人」改為統計檔 `workforce_population`（主計總處 114 年全體受僱員工平均 852 萬 3 千人）。
+- 月工時預設與 Rank 頁換算由 176 改為統計檔的 174 小時，FAQ 範例同步更新。
+- `RankHeroBanner.tsx` 由 784 行拆為 350 行，購買力指數、旅遊推薦、152 國探索拆成獨立元件，純計算移至 [`rankInsights.ts`](app/hourly-rate-calculator/rankInsights.ts)；中文標題移除冗餘英文括號。
+
 ## [1.41.1] - 2026-12-15
 
 ### Fixed

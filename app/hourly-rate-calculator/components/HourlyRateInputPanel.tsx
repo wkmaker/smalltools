@@ -3,7 +3,7 @@
 import React, { useId } from 'react';
 import taiwanStatsData from '../config/taiwan_statistics.json';
 import styles from '../hourly-rate-calculator.module.css';
-import { SUPPORTED_YEARS, getAnchorSalary } from '../utils';
+import { SUPPORTED_YEARS, MAX_BONUS_MONTHS, getAnchorSalary } from '../utils';
 import type { TRANSLATIONS } from '../translations';
 
 type HourlyRateTranslations = (typeof TRANSLATIONS)['zh-TW'];
@@ -24,6 +24,8 @@ export interface HourlyRateInputPanelProps {
   onCommuteHoursChange: (val: number | '') => void;
   monthlyExpenses: number | '';
   onMonthlyExpensesChange: (val: number | '') => void;
+  bonusMonths: number | '';
+  onBonusMonthsChange: (val: number | '') => void;
   projectFee: number | '';
   onProjectFeeChange: (val: number | '') => void;
   projectHours: number | '';
@@ -50,6 +52,8 @@ export default function HourlyRateInputPanel({
   onCommuteHoursChange,
   monthlyExpenses,
   onMonthlyExpensesChange,
+  bonusMonths,
+  onBonusMonthsChange,
   projectFee,
   onProjectFeeChange,
   projectHours,
@@ -67,6 +71,8 @@ export default function HourlyRateInputPanel({
   const overtimeHoursId = useId();
   const commuteHoursId = useId();
   const monthlyExpensesId = useId();
+  const bonusMonthsId = useId();
+  const bonusHintId = useId();
   const projectFeeId = useId();
   const projectHoursId = useId();
   const extraHoursId = useId();
@@ -79,6 +85,22 @@ export default function HourlyRateInputPanel({
   ) => {
     const raw = e.target.value.replace(/[^\d]/g, '');
     setter(raw === '' ? '' : parseInt(raw, 10));
+  };
+
+  // 年終月數允許一位小數（如 1.5），超過上限自動夾住；輸入中的「1.」先保留文字狀態
+  const [bonusDraft, setBonusDraft] = React.useState<string | null>(null);
+  const handleBonusInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value.replace(/[^\d.]/g, '');
+    const match = raw.match(/^\d{0,2}(\.\d?)?/);
+    const cleaned = match ? match[0] : '';
+    if (cleaned === '' || cleaned === '.') {
+      setBonusDraft(cleaned === '.' ? '0.' : null);
+      onBonusMonthsChange('');
+      return;
+    }
+    const num = Math.min(parseFloat(cleaned), MAX_BONUS_MONTHS);
+    setBonusDraft(cleaned.endsWith('.') && num < MAX_BONUS_MONTHS ? cleaned : null);
+    onBonusMonthsChange(Math.round(num * 10) / 10);
   };
 
   const selectedStat =
@@ -277,6 +299,26 @@ export default function HourlyRateInputPanel({
                 placeholder={t.monthlyExpensesPlaceholder}
               />
             </div>
+          </div>
+
+          <div>
+            <label htmlFor={bonusMonthsId} className="text-sm font-semibold text-text-sub mb-1.5 block">
+              {t.bonusMonthsLabel}
+            </label>
+            <input
+              id={bonusMonthsId}
+              type="text"
+              inputMode="decimal"
+              value={bonusDraft ?? (bonusMonths === '' ? '' : String(bonusMonths))}
+              onChange={handleBonusInput}
+              onBlur={() => setBonusDraft(null)}
+              aria-describedby={bonusHintId}
+              className={styles.inputField}
+              placeholder={t.bonusMonthsPlaceholder}
+            />
+            <p id={bonusHintId} className="text-xs text-text-sub mt-1.5 leading-relaxed">
+              {t.bonusMonthsHint}
+            </p>
           </div>
         </div>
       ) : (

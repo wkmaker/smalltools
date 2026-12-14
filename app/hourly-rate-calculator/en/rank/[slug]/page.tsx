@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HourlyRateCalculatorClient from '../../../HourlyRateCalculatorClient';
 import milestoneData from '../../../config/percentile_milestones.json';
+import { rankOgImagePath } from '../../../rankOgImage';
 
 interface RankPageProps {
   params: Promise<{ slug: string }>;
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       type: 'website',
       images: [
       {
-        url: '/hourly-rate-calculator/en/opengraph-image',
+        url: rankOgImagePath(slug, 'en'),
         width: 1200,
         height: 630,
         type: 'image/png',
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: RankPageProps): Promise<Metad
       card: 'summary_large_image',
       title,
       description,
-      images: ['/hourly-rate-calculator/en/opengraph-image'],
+      images: [rankOgImagePath(slug, 'en')],
   },
   };
 }
@@ -87,7 +88,7 @@ export default async function EnglishRankPage({ params }: RankPageProps) {
     name: `【${milestoneLabel} (PR ${milestonePr})】Taiwan Salary Ranking`,
     description: milestoneDesc,
     url: canonicalUrl,
-    image: 'https://tools.cjkuo.net/hourly-rate-calculator/en/opengraph-image',
+    image: `https://tools.cjkuo.net${rankOgImagePath(slug, 'en')}`,
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requires JavaScript',
