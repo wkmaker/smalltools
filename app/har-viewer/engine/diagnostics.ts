@@ -1,8 +1,11 @@
 import type {
+  DomainNetworkStat,
   DomainStat,
   DuplicateRequestGroup,
   HarDiagnosticsReport,
   ParsedHarEntry,
+  PortStat,
+  ProtocolStat,
   ResourceType,
   ResourceTypeStat,
   StatusDistribution,
@@ -128,6 +131,134 @@ export function buildDiagnosticsReport(entries: ParsedHarEntry[], topN = 10): Ha
 
   const cacheHitRatio = entries.length > 0 ? (cachedCount / entries.length) * 100 : 0;
 
+  // 網域 × Port × 協定 × Server IP 深度網路連線分析
+  interface EndpointAccumulator {
+    domain: string;
+    schemes: Set<string>;
+    ports: Set<string>;
+    protocolCounts: Map<string, number>;
+    serverIps: Set<string>;
+    count: number;
+    errorCount: number;
+    totalTransferBytes: number;
+  }
+
+  const endpointMap = new Map<string, EndpointAccumulator>();
+  const protocolMap = new Map<string, ProtocolStat>();
+  const portMap = new Map<
+    string,
+    { port: string; schemes: Set<string>; count: number; domains: Set<string> }
+  >();
+  let insecureHttpCount = 0;
+
+  for (const entry of entries) {
+    // 使用不含埠號的 hostname 作為網域歸戶鍵，讓同一網域的 80/443/8443 合併顯示
+    let hostname = entry.host || '(unknown)';
+    try {
+      const parsedUrl = new URL(entry.url);
+      if (parsedUrl.hostname) hostname = parsedUrl.hostname;
+    } catch {
+      // 保留原 host
+    }
+
+    const scheme = entry.scheme || 'unknown';
+    const port = entry.port || '-';
+    const proto = entry.httpProtocol || 'Unknown';
+
+    if (scheme === 'http' || scheme === 'ws') {
+      insecureHttpCount += 1;
+    }
+
+    // 網域歸戶
+    let ep = endpointMap.get(hostname);
+    if (!ep) {
+      ep = {
+        domain: hostname,
+        schemes: new Set<string>(),
+        ports: new Set<string>(),
+        protocolCounts: new Map<string, number>(),
+        serverIps: new Set<string>(),
+        count: 0,
+        errorCount: 0,
+        totalTransferBytes: 0,
+      };
+      endpointMap.set(hostname, ep);
+    }
+    ep.count += 1;
+    if (entry.isError) ep.errorCount += 1;
+    ep.totalTransferBytes += entry.transferSize;
+    if (entry.scheme) ep.schemes.add(entry.scheme);
+    if (entry.port) ep.ports.add(entry.port);
+    ep.protocolCounts.set(proto, (ep.protocolCounts.get(proto) || 0) + 1);
+    if (entry.serverIPAddress) ep.serverIps.add(entry.serverIPAddress);
+
+    // 協定分佈
+    const existingProto = protocolMap.get(proto);
+    if (existingProto) {
+      existingProto.count += 1;
+      existingProto.totalTransferBytes += entry.transferSize;
+    } else {
+      protocolMap.set(proto, {
+        protocol: proto,
+        count: 1,
+        totalTransferBytes: entry.transferSize,
+      });
+    }
+
+    // Port 分佈
+    const existingPort = portMap.get(port);
+    if (existingPort) {
+      existingPort.count += 1;
+      if (entry.scheme) existingPort.schemes.add(entry.scheme);
+      existingPort.domains.add(hostname);
+    } else {
+      portMap.set(port, {
+        port,
+        schemes: new Set(entry.scheme ? [entry.scheme] : []),
+        count: 1,
+        domains: new Set([hostname]),
+      });
+    }
+  }
+
+  const networkEndpoints: DomainNetworkStat[] = Array.from(endpointMap.values())
+    .map((ep) => {
+      const schemes = Array.from(ep.schemes).sort();
+      const ports = Array.from(ep.ports).sort((a, b) => Number(a) - Number(b));
+      const protocols = Array.from(ep.protocolCounts.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      const serverIps = Array.from(ep.serverIps).sort();
+
+      return {
+        domain: ep.domain,
+        schemes,
+        ports,
+        protocols,
+        serverIps,
+        count: ep.count,
+        errorCount: ep.errorCount,
+        totalTransferBytes: ep.totalTransferBytes,
+        hasInsecureHttp: schemes.includes('http') || schemes.includes('ws'),
+        hasNonStandardPort: ports.some((p) => p !== '80' && p !== '443'),
+      };
+    })
+    .sort((a, b) => b.count - a.count || b.totalTransferBytes - a.totalTransferBytes);
+
+  const protocolDistribution: ProtocolStat[] = Array.from(protocolMap.values()).sort(
+    (a, b) => b.count - a.count || b.totalTransferBytes - a.totalTransferBytes
+  );
+
+  const portDistribution: PortStat[] = Array.from(portMap.values())
+    .map((item) => ({
+      port: item.port,
+      schemes: Array.from(item.schemes).sort(),
+      count: item.count,
+      domainsCount: item.domains.size,
+      isNonStandard: item.port !== '80' && item.port !== '443' && item.port !== '-',
+    }))
+    .sort((a, b) => b.count - a.count || Number(a.port) - Number(b.port));
+
   return {
     slowestEntries,
     largestEntries,
@@ -137,5 +268,9 @@ export function buildDiagnosticsReport(entries: ParsedHarEntry[], topN = 10): Ha
     resourceStats,
     statusDistribution,
     cacheHitRatio,
+    networkEndpoints,
+    protocolDistribution,
+    portDistribution,
+    insecureHttpCount,
   };
 }

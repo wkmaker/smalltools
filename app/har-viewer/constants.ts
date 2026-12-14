@@ -257,7 +257,7 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           request: {
             method: 'GET',
             url: 'https://cdn.example.com/images/brand-badge.png',
-            httpVersion: 'HTTP/2.0',
+            httpVersion: 'h3',
             headers: [{ name: 'Accept', value: 'image/avif,image/webp,image/png,*/*' }],
             queryString: [],
             cookies: [],
@@ -267,7 +267,7 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           response: {
             status: 200,
             statusText: 'OK',
-            httpVersion: 'HTTP/2.0',
+            httpVersion: 'h3',
             headers: [
               { name: 'Content-Type', value: 'image/png' },
               { name: 'Cache-Control', value: 'public, max-age=86400' },
@@ -482,8 +482,8 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           _resourceType: 'xhr',
           request: {
             method: 'POST',
-            url: 'https://pay.example.com/v1/checkout/authorize',
-            httpVersion: 'HTTP/2.0',
+            url: 'https://pay.example.com:8443/v1/checkout/authorize',
+            httpVersion: 'HTTP/1.1',
             headers: [
               { name: 'Content-Type', value: 'application/json' },
               { name: 'Accept', value: 'application/json' },
@@ -501,7 +501,7 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           response: {
             status: 504,
             statusText: 'Gateway Timeout',
-            httpVersion: 'HTTP/2.0',
+            httpVersion: 'HTTP/1.1',
             headers: [
               { name: 'Content-Type', value: 'application/json; charset=utf-8' },
               { name: 'X-Trace-Id', value: 'req_9f38b2c1a40e' },
@@ -534,8 +534,8 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           _resourceType: 'image',
           request: {
             method: 'GET',
-            url: 'https://cdn.example.com/images/missing-promo-banner.webp',
-            httpVersion: 'HTTP/2.0',
+            url: 'http://cdn.example.com/images/missing-promo-banner.webp',
+            httpVersion: 'HTTP/1.1',
             headers: [{ name: 'Accept', value: 'image/webp,*/*' }],
             queryString: [],
             cookies: [],
@@ -545,7 +545,7 @@ export function generateSampleHar(lang: HarLang): HarDocumentRaw {
           response: {
             status: 404,
             statusText: 'Not Found',
-            httpVersion: 'HTTP/2.0',
+            httpVersion: 'HTTP/1.1',
             headers: [{ name: 'Content-Type', value: 'text/plain; charset=utf-8' }],
             cookies: [],
             content: {

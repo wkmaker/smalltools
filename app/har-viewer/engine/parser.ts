@@ -95,21 +95,57 @@ export function inferResourceType(entry: HarEntryRaw): ResourceType {
   return 'other';
 }
 
-function parseUrlParts(rawUrl: string): { host: string; pathname: string; displayName: string } {
+/**
+ * 正規化 HAR 中的 HTTP 協定版本字串（如 h3 / h3-29 / http/2+quic -> HTTP/3，h2 / HTTP/2.0 -> HTTP/2）
+ */
+export function normalizeHttpProtocol(rawProtocol: string): string {
+  const cleaned = (rawProtocol || '').trim().toLowerCase();
+  if (!cleaned) return 'Unknown';
+  if (cleaned === 'h3' || cleaned.startsWith('h3-') || cleaned.includes('http/3') || cleaned.includes('quic')) {
+    return 'HTTP/3';
+  }
+  if (cleaned === 'h2' || cleaned === 'h2c' || cleaned.startsWith('http/2') || cleaned.includes('spdy')) {
+    return 'HTTP/2';
+  }
+  if (cleaned.startsWith('http/1.1')) return 'HTTP/1.1';
+  if (cleaned.startsWith('http/1.0')) return 'HTTP/1.0';
+  if (cleaned.startsWith('http/0.9')) return 'HTTP/0.9';
+  return rawProtocol.trim().toUpperCase();
+}
+
+function parseUrlParts(rawUrl: string): {
+  scheme: string;
+  host: string;
+  port: string;
+  pathname: string;
+  displayName: string;
+} {
   try {
     const parsed = new URL(rawUrl);
+    const scheme = parsed.protocol.replace(':', '').toLowerCase();
+    const port =
+      parsed.port ||
+      (scheme === 'https' || scheme === 'wss'
+        ? '443'
+        : scheme === 'http' || scheme === 'ws'
+        ? '80'
+        : '');
     const pathname = parsed.pathname || '/';
     const segments = pathname.split('/').filter(Boolean);
     const lastSeg = segments[segments.length - 1] || pathname;
     const displayName = parsed.search ? `${lastSeg}${parsed.search}` : lastSeg;
     return {
-      host: parsed.host || parsed.protocol.replace(':', ''),
+      scheme,
+      host: parsed.host || scheme,
+      port,
       pathname,
       displayName: displayName || rawUrl,
     };
   } catch {
     return {
+      scheme: '',
       host: '(invalid-url)',
+      port: '',
       pathname: rawUrl,
       displayName: rawUrl || '(empty)',
     };
@@ -193,7 +229,9 @@ export function parseHarDocument(raw: unknown): ParsedHarArchive {
     const durationMs = clampTiming(entry.time) > 0 ? clampTiming(entry.time) : timings.total;
 
     const url = String(entry.request?.url || '');
-    const { host, pathname, displayName } = parseUrlParts(url);
+    const { scheme, host, port, pathname, displayName } = parseUrlParts(url);
+    const rawProtocol = String(entry.response?.httpVersion || entry.request?.httpVersion || '');
+    const httpProtocol = normalizeHttpProtocol(rawProtocol);
     const status = typeof entry.response?.status === 'number' ? entry.response.status : 0;
     const statusText = String(entry.response?.statusText || '');
     const transferSize = computeTransferSize(entry);
@@ -225,10 +263,13 @@ export function parseHarDocument(raw: unknown): ParsedHarArchive {
       index: idx + 1,
       method: String(entry.request?.method || 'GET').toUpperCase(),
       url,
+      scheme,
       host,
+      port,
       pathname,
       displayName,
-      protocol: String(entry.response?.httpVersion || entry.request?.httpVersion || ''),
+      protocol: rawProtocol,
+      httpProtocol,
       status,
       statusText,
       mimeType: String(entry.response?.content?.mimeType || ''),
