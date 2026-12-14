@@ -27,10 +27,12 @@ import OverviewDashboard from './components/OverviewDashboard';
 import FilterToolbar from './components/FilterToolbar';
 import WaterfallTable from './components/WaterfallTable';
 import DiagnosticsPanel from './components/DiagnosticsPanel';
+import NetworkProtocolPanel from './components/NetworkProtocolPanel';
 import EntryDetailDrawer from './components/EntryDetailDrawer';
 import {
   ActivityIcon,
   AlertTriangleIcon,
+  GlobeNetworkIcon,
   UploadIcon,
   WaterfallIcon,
 } from './components/Icons';
@@ -64,7 +66,7 @@ export default function HarViewerClient({ lang = 'zh-TW' }: { lang?: HarLang }) 
   const [fileSizeBytes, setFileSizeBytes] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'waterfall' | 'diagnostics'>('waterfall');
+  const [activeTab, setActiveTab] = useState<'waterfall' | 'diagnostics' | 'network'>('waterfall');
   const [filter, setFilter] = useState<FilterState>(DEFAULT_FILTER);
   const [selectedEntry, setSelectedEntry] = useState<ParsedHarEntry | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -242,6 +244,19 @@ export default function HarViewerClient({ lang = 'zh-TW' }: { lang?: HarLang }) 
     setActiveTab('waterfall');
   }, []);
 
+  const handleFilterHostFromNetwork = useCallback(
+    (hostname: string) => {
+      const exactMatch = archive?.summary.uniqueDomains.includes(hostname);
+      if (exactMatch) {
+        setFilter((prev) => ({ ...prev, domain: hostname, search: '' }));
+      } else {
+        setFilter((prev) => ({ ...prev, domain: 'all', search: hostname, useRegex: false }));
+      }
+      setActiveTab('waterfall');
+    },
+    [archive]
+  );
+
   return (
     <ToolLayout
       title={t.title}
@@ -280,7 +295,7 @@ export default function HarViewerClient({ lang = 'zh-TW' }: { lang?: HarLang }) 
             <OverviewDashboard lang={lang} summary={archive.summary} />
 
             {/* 主分頁切換 */}
-            <div className={`${styles.tabBar} inline-flex p-1 rounded-xl gap-1`}>
+            <div className={`${styles.tabBar} inline-flex flex-wrap p-1 rounded-xl gap-1`}>
               <button
                 type="button"
                 onClick={() => setActiveTab('waterfall')}
@@ -292,6 +307,18 @@ export default function HarViewerClient({ lang = 'zh-TW' }: { lang?: HarLang }) 
               >
                 <WaterfallIcon size={16} />
                 <span>{t.tabs.waterfall}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('network')}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer border ${
+                  activeTab === 'network'
+                    ? styles.tabButtonActive
+                    : `${styles.tabButton} border-transparent`
+                }`}
+              >
+                <GlobeNetworkIcon size={16} />
+                <span>{t.tabs.network}</span>
               </button>
               <button
                 type="button"
@@ -329,6 +356,13 @@ export default function HarViewerClient({ lang = 'zh-TW' }: { lang?: HarLang }) 
                   onSelectEntry={setSelectedEntry}
                 />
               </div>
+            ) : activeTab === 'network' ? (
+              <NetworkProtocolPanel
+                lang={lang}
+                report={diagnosticsReport}
+                totalRequests={archive.summary.totalRequests}
+                onFilterHost={handleFilterHostFromNetwork}
+              />
             ) : (
               <DiagnosticsPanel
                 lang={lang}

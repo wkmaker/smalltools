@@ -4,6 +4,7 @@ import {
   parseHarJsonString,
   parseHarDocument,
   normalizeTimings,
+  normalizeHttpProtocol,
   inferResourceType,
   filterAndSortEntries,
   formatDurationMs,
@@ -169,7 +170,7 @@ test('generateCurlCommand 應排除 HTTP/2 偽標頭並安全跳脫單引號與 
   assert.ok(postEntry);
 
   const curl = generateCurlCommand(postEntry);
-  assert.ok(curl.startsWith("curl 'https://pay.example.com/v1/checkout/authorize'"));
+  assert.ok(curl.startsWith("curl 'https://pay.example.com:8443/v1/checkout/authorize'"));
   assert.ok(curl.includes("-X 'POST'"));
   assert.ok(curl.includes("--data-raw '"));
   assert.ok(!curl.includes(':method'));
@@ -200,4 +201,41 @@ test('formatBodyForPreview 應美化 JSON、安全截斷巨量文本並拒絕 SV
   assert.equal(formatDurationMs(0), '0 ms');
   assert.equal(formatDurationMs(450), '450 ms');
   assert.equal(formatDurationMs(1580), '1.58 s');
+});
+
+test('normalizeHttpProtocol 與網路端點分析應正確拆解網域、埠號、協定版本與明文 HTTP 警示', () => {
+  assert.equal(normalizeHttpProtocol('h3-29'), 'HTTP/3');
+  assert.equal(normalizeHttpProtocol('http/2+quic/43'), 'HTTP/3');
+  assert.equal(normalizeHttpProtocol('HTTP/2.0'), 'HTTP/2');
+  assert.equal(normalizeHttpProtocol('h2'), 'HTTP/2');
+  assert.equal(normalizeHttpProtocol('http/1.1'), 'HTTP/1.1');
+  assert.equal(normalizeHttpProtocol(''), 'Unknown');
+
+  const archive = parseHarDocument(generateSampleHar('zh-TW'));
+  const report = buildDiagnosticsReport(archive.entries, 5);
+
+  // 示範封包包含 HTTP/2, HTTP/3, HTTP/1.1 三種協定
+  const protos = report.protocolDistribution.map((p) => p.protocol);
+  assert.ok(protos.includes('HTTP/2'));
+  assert.ok(protos.includes('HTTP/3'));
+  assert.ok(protos.includes('HTTP/1.1'));
+
+  // 示範封包包含 443, 8443, 80 三種埠號
+  const ports = report.portDistribution.map((p) => p.port);
+  assert.ok(ports.includes('443'));
+  assert.ok(ports.includes('8443'));
+  assert.ok(ports.includes('80'));
+
+  // 驗證明文 HTTP 與非標準埠偵測
+  assert.equal(report.insecureHttpCount, 1);
+  const payEndpoint = report.networkEndpoints.find((ep) => ep.domain === 'pay.example.com');
+  assert.ok(payEndpoint);
+  assert.equal(payEndpoint.hasNonStandardPort, true);
+  assert.deepEqual(payEndpoint.ports, ['8443']);
+
+  const cdnEndpoint = report.networkEndpoints.find((ep) => ep.domain === 'cdn.example.com');
+  assert.ok(cdnEndpoint);
+  assert.equal(cdnEndpoint.hasInsecureHttp, true);
+  assert.ok(cdnEndpoint.ports.includes('80'));
+  assert.ok(cdnEndpoint.ports.includes('443'));
 });

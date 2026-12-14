@@ -152,10 +152,13 @@ export interface ParsedHarEntry {
   index: number;
   method: string;
   url: string;
+  scheme: string;
   host: string;
+  port: string;
   pathname: string;
   displayName: string;
   protocol: string;
+  httpProtocol: string;
   status: number;
   statusText: string;
   mimeType: string;
@@ -253,6 +256,33 @@ export interface DuplicateRequestGroup {
   entryIds: string[];
 }
 
+export interface DomainNetworkStat {
+  domain: string;
+  schemes: string[];
+  ports: string[];
+  protocols: { name: string; count: number }[];
+  serverIps: string[];
+  count: number;
+  errorCount: number;
+  totalTransferBytes: number;
+  hasInsecureHttp: boolean;
+  hasNonStandardPort: boolean;
+}
+
+export interface ProtocolStat {
+  protocol: string;
+  count: number;
+  totalTransferBytes: number;
+}
+
+export interface PortStat {
+  port: string;
+  schemes: string[];
+  count: number;
+  domainsCount: number;
+  isNonStandard: boolean;
+}
+
 export interface HarDiagnosticsReport {
   slowestEntries: ParsedHarEntry[];
   largestEntries: ParsedHarEntry[];
@@ -262,4 +292,8 @@ export interface HarDiagnosticsReport {
   resourceStats: ResourceTypeStat[];
   statusDistribution: StatusDistribution[];
   cacheHitRatio: number;
+  networkEndpoints: DomainNetworkStat[];
+  protocolDistribution: ProtocolStat[];
+  portDistribution: PortStat[];
+  insecureHttpCount: number;
 }
