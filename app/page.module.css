@@ -517,6 +517,11 @@
 .pacTesterCard:hover h3 { color: #00f0ff; text-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
 .pacTesterCard .cardAction { color: #00f0ff; }
 
+.harViewerCard::before { background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(56, 189, 248, 0.06), transparent 40%); }
+.harViewerCard:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 20px rgba(56, 189, 248, 0.15); }
+.harViewerCard:hover h3 { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+.harViewerCard .cardAction { color: #38bdf8; }
+
 .textUtilityCard::before { background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255, 0, 127, 0.06), transparent 40%); }
 .textUtilityCard:hover { border-color: rgba(255, 0, 127, 0.4); box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 20px rgba(255, 0, 127, 0.15); }
 .textUtilityCard:hover h3 { color: #ff007f; text-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
@@ -831,6 +836,9 @@
 
 :global([data-theme='light']) .pacTesterCard:hover h3,
 :global([data-theme='light']) .pacTesterCard .cardAction { color: #0284c7; text-shadow: none; } /* 深海天藍 */
+
+:global([data-theme='light']) .harViewerCard:hover h3,
+:global([data-theme='light']) .harViewerCard .cardAction { color: #0284c7; text-shadow: none; } /* 深海天藍 (Sky 600) */
 
 /* 文字編輯區 - 3 個工具獨立配色 */
 :global([data-theme='light']) .textUtilityCard:hover h3,

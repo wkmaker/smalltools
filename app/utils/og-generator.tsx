@@ -52,6 +52,7 @@ const CARD_ACCENT_COLORS: Record<string, string> = {
   pacTesterCard: '#0284c7', // 深海天藍
   harCard: '#ea580c', // 深橘
   harCleanerCard: '#ea580c', // 深橘
+  harViewerCard: '#0284c7', // 深海天藍
   timeCard: '#0284c7', // 深天藍
   timerCard: '#0284c7', // 深天藍
   textCard: '#059669', // 深翠綠
