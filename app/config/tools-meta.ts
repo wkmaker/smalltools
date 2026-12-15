@@ -562,6 +562,22 @@ export const CATEGORIES_META: CategoryMetaSection[] = [
         keywordsEn: 'image processor crop resize compress jsquash wasm batch zip',
       },
       {
+        name: '圖片與 PDF 浮水印大師',
+        nameEn: 'Image & PDF Watermark Studio',
+        subtitle: 'IMAGE & PDF WATERMARK STUDIO',
+        subtitleEn: 'IMAGE & PDF WATERMARK STUDIO',
+        description:
+          '100% 純前端本機運算的圖片與 PDF 雙層浮水印工具。支援證件防盜用滿版斜紋、作品版權、機密文件印記與 EXIF 拍攝資訊自動帶入，可同時疊加文字與 Logo 並批次打包 ZIP 下載。',
+        descriptionEn:
+          '100% client-side image and PDF watermark studio. Features ID copy protection tiles, copyright branding, confidential stamps, auto EXIF variables, dual text + logo layers, and batch ZIP export.',
+        href: '/watermark-studio/',
+        hrefEn: '/watermark-studio/en/',
+        cardClass: 'watermarkStudioCard',
+        category: 'media',
+        keywords: '浮水印 圖片浮水印 PDF浮水印 證件浮水印 身分證浮水印 防盜用斜紋 批次浮水印 EXIF watermark studio',
+        keywordsEn: 'watermark studio image watermark pdf watermark id protection batch zip logo exif stamp',
+      },
+      {
         name: 'PDF 頁面組合器',
         nameEn: 'PDF Page Composer',
         subtitle: 'PDF PAGE COMPOSER',

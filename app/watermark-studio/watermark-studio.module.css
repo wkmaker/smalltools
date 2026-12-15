@@ -1,0 +1,622 @@
+.privacyBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+:global([data-theme='light']) .privacyBanner {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.25);
+  color: #0284c7;
+}
+
+/* 主體雙欄佈局：左控制、右預覽 */
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .studioGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panelCard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+:global([data-theme='light']) .panelCard {
+  background: rgba(255, 255, 255, 0.34);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 拖放區 */
+.dropzone {
+  border: 2px dashed rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.04);
+  border-radius: 1.125rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzoneActive {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+:global([data-theme='light']) .dropzone {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.04);
+}
+
+:global([data-theme='light']) .dropzone:hover,
+:global([data-theme='light']) .dropzoneActive {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+}
+
+.globalDropOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 7, 18, 0.78);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+:global([data-theme='light']) .globalDropOverlay {
+  background: rgba(241, 245, 249, 0.82);
+}
+
+.globalDropBox {
+  border: 2px dashed #38bdf8;
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-primary);
+  padding: 2.5rem 3rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  max-width: 90vw;
+}
+
+:global([data-theme='light']) .globalDropBox {
+  border-color: #0284c7;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* 預設範本按鈕群 */
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.presetBtn {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.presetBtn:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.presetBtnActive {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+:global([data-theme='light']) .presetBtn {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+:global([data-theme='light']) .presetBtn:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+:global([data-theme='light']) .presetBtnActive {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+  box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.3);
+}
+
+/* 分段頁籤 */
+.tabBar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:global([data-theme='light']) .tabBar {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tabBtn:hover {
+  color: var(--text-primary);
+}
+
+.tabBtnActive {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+:global([data-theme='light']) .tabBtnActive {
+  color: #0284c7;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+/* 表單輸入與滑桿 */
+.textInput {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.textInput:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+:global([data-theme='light']) .textInput {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+:global([data-theme='light']) .textInput:focus {
+  background: #ffffff;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+:global([data-theme='light']) .rangeInput {
+  accent-color: #0284c7;
+}
+
+/* 動態變數膠囊 */
+.varChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.varChip:hover {
+  background: rgba(56, 189, 248, 0.2);
+}
+
+:global([data-theme='light']) .varChip {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.28);
+  color: #0284c7;
+}
+
+:global([data-theme='light']) .varChip:hover {
+  background: rgba(2, 132, 199, 0.16);
+}
+
+/* 色彩選擇控制項 */
+.swatchBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.swatchBtn:hover {
+  transform: scale(1.1);
+}
+
+.swatchBtnActive {
+  box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #38bdf8;
+}
+
+:global([data-theme='light']) .swatchBtn {
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+:global([data-theme='light']) .swatchBtnActive {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0284c7;
+}
+
+/* 九宮格定位點選器 */
+.anchorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: fit-content;
+}
+
+:global([data-theme='light']) .anchorGrid {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.anchorDot {
+  width: 38px;
+  height: 30px;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.anchorDot:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.anchorDotActive {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+}
+
+:global([data-theme='light']) .anchorDot {
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+:global([data-theme='light']) .anchorDotActive {
+  background: rgba(2, 132, 199, 0.18);
+  border-color: #0284c7;
+}
+
+/* 預覽舞台 */
+.previewViewport {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  max-height: 68vh;
+  overflow: auto;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+:global([data-theme='light']) .previewViewport {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.backdropChecker {
+  background-color: #1e293b;
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+:global([data-theme='light']) .backdropChecker {
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+}
+
+.backdropLight {
+  background-color: #f8fafc;
+}
+
+.backdropDark {
+  background-color: #090d16;
+}
+
+/* 主要強調按鈕與輔助按鈕 */
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #031525;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:global([data-theme='light']) .primaryBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  border-color: #0284c7;
+}
+
+:global([data-theme='light']) .primaryBtn:hover:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:global([data-theme='light']) .secondaryBtn {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:global([data-theme='light']) .secondaryBtn:hover:not(:disabled) {
+  border-color: rgba(2, 132, 199, 0.45);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+/* PRV5 私密分享專屬按鈕（翡翠綠亮暗雙模 WCAG AA） */
+.prv5Btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.prv5Btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
+}
+
+.prv5Btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:global([data-theme='light']) .prv5Btn {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+:global([data-theme='light']) .prv5Btn:hover:not(:disabled) {
+  background: rgba(5, 150, 105, 0.16);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.2);
+}
+
+.prv5Notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 0.875rem;
+  font-size: 0.8125rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #34d399;
+}
+
+:global([data-theme='light']) .prv5Notice {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #047857;
+}
+
+.prv5NoticeWarn {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+:global([data-theme='light']) .prv5NoticeWarn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #b45309;
+}
+
+/* 檔案佇列卡片 */
+.queueStrip {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.queueItem {
+  flex: 0 0 auto;
+  width: 175px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.queueItem:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.queueItemActive {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+:global([data-theme='light']) .queueItem {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+:global([data-theme='light']) .queueItemActive {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+}
+
+/* 主題文字色（亮暗降階） */
+.accentText {
+  color: #38bdf8;
+}
+
+:global([data-theme='light']) .accentText {
+  color: #0284c7;
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 70;
+  padding: 0.75rem 1.15rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  background: rgba(14, 165, 233, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #f8fafc;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+:global([data-theme='light']) .toast {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(2, 132, 199, 0.4);
+  color: #0369a1;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.toastError {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fef2f2;
+}
+
+:global([data-theme='light']) .toastError {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #b91c1c;
+}

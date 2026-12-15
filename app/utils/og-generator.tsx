@@ -27,6 +27,7 @@ const CARD_ACCENT_COLORS: Record<string, string> = {
   qrCard: '#4f46e5', // 湛藍靛青
   imageCard: '#0d9488', // 深藍綠
   imageProcessorCard: '#0d9488', // 深藍綠
+  watermarkStudioCard: '#0284c7', // 深海天藍
   pdfCard: '#dc2626', // 深紅
   pdfProcessorCard: '#dc2626', // 深紅
   pdfCompressCard: '#dc2626', // 深紅
