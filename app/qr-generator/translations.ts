@@ -163,7 +163,7 @@ export const TRANSLATIONS = {
       },
       {
         q: '這個 Designer QR Code 產生器適合哪些情境與使用者？',
-        a: '非常適合四大情境：① 行銷與設計師：製作活動海報、展場 DM、帶有品牌漸層色的專屬二維碼並導出向量 SVG；② 商家與餐廳老闆：引導 Google 評論、FB 粉專按讚、菜單連結或 WiFi 快速連線；③ 活動主辦與 HR：報到連結、講義下載、行事曆行程 (.ics) 與展場離線應用；④ 一般使用者：交換 vCard 數位名片與分享家用 WiFi。',
+        a: '非常適合四大情境：① 行銷與設計師：製作活動海報、展場 DM、帶有品牌漸層色的專屬二維碼並導出向量 SVG；② 商家與餐廳老闆：引導 Google 評論、FB 粉專按讚、菜單連結或 WiFi 快速連線；③ 活動主辦與 HR：報到連結、講義下載、行事曆行程 (.ics) 與展場離線應用；④ 一般使用者：交換 vCard 數位名片與分享家用 WiFi。\n\n延伸閱讀：[掃描 QR Code 自動開啟 IG、FB、YouTube、X (Twitter) App 或網頁完整實戰指南](https://www.cjkuo.net/qrcode_open_app_guide_2026/)',
       },
     ],
   },
