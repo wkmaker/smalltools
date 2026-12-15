@@ -75,6 +75,7 @@
 ### 📄 圖片與文件 (Media & Documents)
 * **[OG 圖片產生器](https://tools.cjkuo.net/og-generator/)** (`/og-generator`) - 專業 Open Graph 與社群封面圖片產生器，支援 4 款精緻模板、純前端 2x 視網膜超採樣、自訂 Logo 與特色背景圖、多比例自動適應及 PNG/JPEG/WebP/SVG 高速匯出。
 * **[光影裁剪 - 萬能圖片處理大師](https://tools.cjkuo.net/image-processor/)** (`/image-processor`) - 支援視覺化裁切、尺寸調整、jSquash WebAssembly 轉檔壓縮與多檔批次打包。
+* **[圖片與 PDF 浮水印大師](https://tools.cjkuo.net/watermark-studio/)** (`/watermark-studio`) - 100% 純前端圖片與 PDF 雙層浮水印工具，支援證件防盜用斜紋、字間連線網狀格、強化防去水印模式、文字＋Logo 雙層疊加、EXIF 拍攝資訊自動帶入、背景 Web Worker 批次打包 ZIP 與 PRV5 私密分享。
 * **[PDF 頁面組合器](https://tools.cjkuo.net/pdf-processor/)** (`/pdf-processor`) - 純前端 PDF 合併、拖曳頁面排序、單頁 90° 旋轉與頁面刪除。
 * **[PDF 壓縮大師](https://tools.cjkuo.net/pdf-compressor/)** (`/pdf-compressor`) - 針對 PDF 內嵌點陣圖深度壓縮與降採樣，保持向量文字清晰並大幅減少檔案體積。
 * **[兩份文件比對工具](https://tools.cjkuo.net/diff-checker/)** (`/diff-checker`) - 純本機文本差異比對工具，支援 Split 雙窗格與 Unified 混合比對模式。

@@ -74,6 +74,7 @@
 ### 📄 Images & Documents
 * **[Open Graph Image Generator](https://tools.cjkuo.net/og-generator/en/)** (`/og-generator/en/`) - Social cover & OG card builder with 4 templates, 2x Retina rendering, custom logos and backgrounds, multi-ratio presets, and PNG/JPEG/WebP/SVG export.
 * **[Universal Image Processor](https://tools.cjkuo.net/image-processor/en/)** (`/image-processor/en/`) - Visual cropping (Cropper.js v2), resizing, jSquash WebAssembly format conversion & compression, and multi-file batch ZIP packaging.
+* **[Image & PDF Watermark Studio](https://tools.cjkuo.net/watermark-studio/en/)** (`/watermark-studio/en/`) - 100% client-side dual-layer image & PDF watermark tool featuring ID protection tiles, connected mesh grids, enhanced anti-removal mode, auto EXIF variables, Web Worker batch ZIP export, and PRV5 private sharing.
 * **[PDF Page Composer](https://tools.cjkuo.net/pdf-processor/en/)** (`/pdf-processor/en/`) - Client-side PDF & image merging, drag-and-drop page reordering, 90° page rotation, page deletion, and lossless export.
 * **[PDF Compressor Master](https://tools.cjkuo.net/pdf-compressor/en/)** (`/pdf-compressor/en/`) - Compresses and downsamples embedded PDF bitmaps locally while keeping native vector text crisp and selectable.
 * **[Document Diff Checker](https://tools.cjkuo.net/diff-checker/en/)** (`/diff-checker/en/`) - 100% local text and code comparison supporting side-by-side Split and GitHub-style Unified diff views.
