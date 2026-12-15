@@ -137,7 +137,9 @@ export const TRANSLATIONS = {
       },
       {
         q: '為什麼可以在前端網頁執行 OpenSSL 級別的憑證運算，而不需後端伺服器服務？',
-        a: '過往憑證轉碼仰賴伺服器端的 OpenSSL 指令。本工具運用現代瀏覽器強大的 Web Cryptography API 與高效率 JavaScript 密碼學引擎 (Node-Forge)，可在瀏覽器本地記憶體中直接剖析 ASN.1 二進位結構、解密 3DES / AES 加密的 PKCS#12 容器、並進行 RSA / ECC 密碼學 Modulus 雜湊比對。全過程零伺服器延遲、零硬碟寫入，且完全不消耗伺服器頻寬與運算資源。',
+        a: `過往憑證轉碼仰賴伺服器端的 OpenSSL 指令。本工具運用現代瀏覽器強大的 Web Cryptography API 與高效率 JavaScript 密碼學引擎 (Node-Forge)，可在瀏覽器本地記憶體中直接剖析 ASN.1 二進位結構、解密 3DES / AES 加密的 PKCS#12 容器、並進行 RSA / ECC 密碼學 Modulus 雜湊比對。全過程零伺服器延遲、零硬碟寫入，且完全不消耗伺服器頻寬與運算資源。
+
+延伸閱讀：[如何在 Windows 上安裝 OpenSSL？](https://www.cjkuo.net/window_install_openssl/)`,
       },
       {
         q: '為什麼「自動偵測補鏈 (AIA CA Chain Auto-Fix)」對網站營運極為重要？',
@@ -146,7 +148,9 @@ export const TRANSLATIONS = {
 ① 電腦版 Chrome/Edge 可能正常：因為桌面瀏覽器會自動下載 AIA 候補憑證或讀取本機快取。
 ② 手機版 iOS Safari、Android 或 API 客戶端直接崩潰：跳出 NET::ERR_CERT_AUTHORITY_INVALID 警告或 API 呼叫失敗 (unable to get local issuer certificate)。
 
-本工具能自動解析憑證內的 AIA (Authority Information Access) 擴充欄位，精準抓取缺漏的官方 CA 下載網址，協助您一鍵合成分開的中繼憑證鏈！`,
+本工具能自動解析憑證內的 AIA (Authority Information Access) 擴充欄位，精準抓取缺漏的官方 CA 下載網址，協助您一鍵合成分開的中繼憑證鏈！
+
+延伸閱讀：[如何提取並保存完整的憑證鏈：確保網站不會顯示不安全網站](https://www.cjkuo.net/extract-complete-certificate-chain/)`,
       },
       {
         q: '常見的 SSL 憑證格式 (PFX/P12, PEM, CRT, DER) 有何不同？在什麼伺服器使用？',

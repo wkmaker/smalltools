@@ -97,11 +97,15 @@ export const TRANSLATIONS = {
       },
       {
         q: 'PEM、DER、PKCS#12 這三種輸出格式有什麼差異？',
-        a: 'PEM 是 Base64 文字格式（`-----BEGIN CERTIFICATE-----`），最通用，Nginx、Apache、Node.js 都吃這個格式，也方便直接複製貼上。DER 是對應的二進位格式，常見於 Java Keystore 或部分嵌入式裝置。PKCS#12 (.p12/.pfx) 是把憑證與私鑰用密碼加密封裝成單一檔案，主要給 Windows IIS、Java Tomcat 或需要匯入單一憑證檔的場景使用，目前僅支援 RSA 金鑰。',
+        a: `PEM 是 Base64 文字格式（\`-----BEGIN CERTIFICATE-----\`），最通用，Nginx、Apache、Node.js 都吃這個格式，也方便直接複製貼上。DER 是對應的二進位格式，常見於 Java Keystore 或部分嵌入式裝置。PKCS#12 (.p12/.pfx) 是把憑證與私鑰用密碼加密封裝成單一檔案，主要給 Windows IIS、Java Tomcat 或需要匯入單一憑證檔的場景使用，目前僅支援 RSA 金鑰。
+
+延伸閱讀：[如何在 Windows 上安裝 OpenSSL？](https://www.cjkuo.net/window_install_openssl/)`,
       },
       {
         q: '為什麼瀏覽器仍顯示「不安全」或「憑證不受信任」的警告？',
-        a: '自簽憑證的根 CA（或純自簽憑證本身）並未被您的作業系統或瀏覽器內建的信任清單收錄，因此瀏覽器無法驗證這張憑證鏈的真實性，才會顯示警告。這是正常現象，並非工具產生錯誤。若要消除警告，需要手動將產生的憑證匯入系統或瀏覽器的信任清單（見下一題）。',
+        a: `自簽憑證的根 CA（或純自簽憑證本身）並未被您的作業系統或瀏覽器內建的信任清單收錄，因此瀏覽器無法驗證這張憑證鏈的真實性，才會顯示警告。這是正常現象，並非工具產生錯誤。若要消除警告，需要手動將產生的憑證匯入系統或瀏覽器的信任清單（見下一題）。
+
+延伸閱讀：[如何提取並保存完整的憑證鏈：確保網站不會顯示不安全網站](https://www.cjkuo.net/extract-complete-certificate-chain/)`,
       },
       {
         q: '如何讓瀏覽器或作業系統信任這張憑證，消除警告？',
