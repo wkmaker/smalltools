@@ -13,6 +13,11 @@
 
 ---
 
+## 本機 AWS 身分
+
+- 本機 AWS CLI / CDK 指令一律帶 `--profile smalltools`（或設 `AWS_PROFILE=smalltools`），區域 `us-east-1`；動雲端資源前先 `aws sts get-caller-identity --profile smalltools` 確認帳號。
+- 憑證過期時執行 `aws login --profile smalltools`。各 profile 與帳號 ID 對照見 `C:\PG\aws-accounts.md`（本機檔案，不進版控）。
+
 ## 一、 頂欄與版面（專案專屬）
 
 1. **`ToolLayout` 全站共用頂欄**：所有工具頁一律用 `app/components/ToolLayout.tsx` 作最外層容器。它已內建「⟵ 返回首頁」「🔍 搜尋 ⌘K」「🌐 語系切換（地球圖示、手機自適應）」「🌓 亮暗主題切換」，並依路由自動推導 `/[tool]/` ↔ `/[tool]/en/` 雙語連結。
