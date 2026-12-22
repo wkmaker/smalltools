@@ -8,7 +8,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { FaqItem } from '@/app/utils/faqSchema';
 import styles from './FaqSection.module.css';
 
@@ -115,6 +115,7 @@ export default function FaqSection({
 }: FaqSectionProps) {
   const [isExpanded, setIsExpanded] = useState<boolean>(defaultExpanded);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
 
   if (!items || items.length === 0) return null;
 
@@ -150,6 +151,7 @@ export default function FaqSection({
         }}
         className={`${styles.faqMasterHeader} ${isExpanded ? styles.faqHeaderExpanded : ''}`}
         aria-expanded={isExpanded}
+        aria-controls={`${baseId}-list`}
       >
         <div className={styles.faqTitleGroup}>
           <h2 className={styles.faqTitle}>
@@ -185,40 +187,38 @@ export default function FaqSection({
         </div>
       </button>
 
-      {/* 手風琴列表（展開時呈現） */}
-      {isExpanded && (
-        <div className={styles.faqList}>
-          {items.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className={`${styles.faqItem} ${isOpen ? styles.faqItemActive : ''}`}
+      {/* 手風琴列表：收合時只用 hidden 隱藏，答案與連結必須留在靜態 HTML 供搜尋引擎讀取 */}
+      <div id={`${baseId}-list`} className={styles.faqList} hidden={!isExpanded}>
+        {items.map((item, idx) => {
+          const isOpen = openIndex === idx;
+          return (
+            <div
+              key={idx}
+              className={`${styles.faqItem} ${isOpen ? styles.faqItemActive : ''}`}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                className={styles.faqQuestionBtn}
+                aria-expanded={isOpen}
+                aria-controls={`${baseId}-answer-${idx}`}
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className={styles.faqQuestionBtn}
+                {renderQuestionWithIcon(item.q)}
+                <svg
+                  viewBox="0 0 24 24"
+                  className={`${styles.faqIcon} ${isOpen ? styles.faqIconActive : ''}`}
                 >
-                  {renderQuestionWithIcon(item.q)}
-                  <svg
-                    viewBox="0 0 24 24"
-                    className={`${styles.faqIcon} ${isOpen ? styles.faqIconActive : ''}`}
-                  >
-                    <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
-                  </svg>
-                </button>
+                  <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+                </svg>
+              </button>
 
-                {isOpen && (
-                  <div className={styles.faqAnswer}>
-                    {typeof item.a === 'string' ? renderAnswerWithLinks(item.a) : item.a}
-                  </div>
-                )}
+              <div id={`${baseId}-answer-${idx}`} className={styles.faqAnswer} hidden={!isOpen}>
+                {typeof item.a === 'string' ? renderAnswerWithLinks(item.a) : item.a}
               </div>
-            );
-          })}
-        </div>
-      )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
