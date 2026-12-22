@@ -5,7 +5,7 @@ description: 適用於 Smalltools 專案的視覺設計系統、毛玻璃 (Glass
 
 # Smalltools 視覺設計系統與主題規範 (Design System & Theme Standards)
 
-本文件定義 Smalltools 工具庫專案的視覺美學、毛玻璃擬物化設計、雙主題切換架構與無障礙色彩對比度規範。所有前端工具頁面與通用組件皆必須 100% 嚴格遵循本標準。
+本文件定義 Smalltools 工具庫專案的視覺美學、毛玻璃擬物化設計、雙主題切換架構與無障礙色彩對比度規範。所有前端工具頁面與通用組件皆依本標準。
 
 ---
 
@@ -41,7 +41,7 @@ description: 適用於 Smalltools 專案的視覺設計系統、毛玻璃 (Glass
 
 ### 2. 工具卡片獨立 `cardClass` 命名機制
 全站所有小工具皆具備專屬的視覺色彩識別。新增任何小工具時：
-* **中央註冊**：於 `app/config/tools.tsx` 宣告獨立且具辨識度的 `cardClass`（如 `interestCard`、`qrCard`、`harCleanerCard` 等）。
+* **中央註冊**：於 `app/config/tools-meta.ts` 宣告獨立且具辨識度的 `cardClass`（如 `interestCard`、`qrCard`、`harCleanerCard` 等）。
 * **樣式實作**：於首頁樣式檔 (`app/page.module.css`) 註冊對應卡片的 Hover、霓虹 Glow 發光及亮色模式對比度樣式。
 * **嚴禁共用 Class 禁忌**：嚴禁為求省事而複製套用其他工具既有的 `cardClass`，必須維持各工具獨立的視覺識別。
 
@@ -66,9 +66,9 @@ description: 適用於 Smalltools 專案的視覺設計系統、毛玻璃 (Glass
   - 在 `app/layout.tsx` 的 HTML `<head>` 注入同步 `themeScript`，在 React Hydration 前即時讀取 `localStorage` 並鎖定 DOM 主題。
   - `<html ...>` 標籤必須顯式宣告 **`suppressHydrationWarning`**，防止 head 腳本動態設定 `<html data-theme="...">` 時觸發 React SSR / Client Hydration Mismatch 警告。
 
-### 2. Tailwind `dark:` 變體失效陷阱 (CRITICAL)
-* 專案全站由 `<html data-theme="...">` 驅動主題，**嚴禁在 JSX 中直接使用 Tailwind 預設的 `dark:` 類別**（例如 `bg-white/40 dark:bg-black/20`）。在未宣告自訂 `@variant dark` 時，Tailwind 在亮色模式下會無視 `dark:` 條件而誤套用黑底，在淺色背景上疊加出巨幅沉重、髒灰色的「泥塊障礙區」。
-* **正確特化做法**：組件專屬樣式統一寫於對應 CSS Module (`*.module.css`)，使用 `:global([data-theme='light']) .className` 與 `:global([data-theme='dark']) .className` 進行亮暗特化。
+### 2. Tailwind `dark:` 變體與主題特化
+* 專案全站由 `<html data-theme="...">` 驅動主題，`app/globals.css` 已用 `@custom-variant dark` 將 `dark:` 綁定到 `[data-theme=dark]`，JSX 可直接使用 `dark:`（例如 `bg-black/[.04] dark:bg-white/[.06]`）。這行宣告不可移除，否則 `dark:` 會改為跟隨作業系統設定，與站內主題切換脫鉤。
+* **複雜特化**：漸層、發光等組件專屬樣式統一寫於對應 CSS Module (`*.module.css`)，使用 `:global([data-theme='light']) .className` 與 `:global([data-theme='dark']) .className` 進行亮暗特化。
 
 ### 3. CSS 變數別名防錯 (Invalid CSS Variable Fallback Trap)
 在 CSS Module (`*.module.css`) 中引用全域文字變數時，**必須嚴格對齊 `:root` 所宣告之 `var(--text-primary)` 與 `var(--text-secondary)`**。嚴禁使用未於 `:root` 定義的 `var(--text-main)` 或 `var(--text-sub)`，否則在亮色模式下會因變數未命中而繼續套用白字 fallback，引發淺色背景下文字隱形之死鎖 Bug。

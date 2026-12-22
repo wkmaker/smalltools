@@ -4,10 +4,16 @@
 
 ## [Unreleased]
 
+## [1.43.3] - 2026-12-23
+
+### Fixed
+- **Sitemap `lastmod` 改用實際內容修改日**：原本一律填建置時間，每次部署全站都變成剛更新；改由 `app/config/page-updated-at.ts` 登記，並以 `tests/engine/sitemap-lastmod.test.mjs` 確認每個工具都有登記。
+
 ### Changed
 - 孕期計算機與個人信貸計算機的中文 FAQ 補上主站攻略文延伸閱讀連結（wkmaker/cj-blog#83）。
 - `package.json` 的 `engines.node` 由 `>=22` 升級為 `>=24`，與 CI / 部署環境一致。
 - 備註：已嘗試升級 `typescript` 至 `7.0.2`，`tsc --noEmit` 通過但 `eslint-config-next@16.4.6` 內建之 `typescript-eslint` 尚不支援 TS 7.0，依團隊依賴政策暫退回 `^6.0.3` 待上游支援後再升。
+- 專案規範與 skills 對齊現況：ESLint 10、js-yaml 5、工具註冊表與測試路徑、`dark:` 變體用法、iOS 輸入框縮放門檻說明。
 
 ## [1.43.2] - 2026-12-23
 

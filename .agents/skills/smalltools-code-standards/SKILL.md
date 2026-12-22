@@ -9,7 +9,7 @@ description: Smalltools 專案專屬的 Tailwind v4 Cascade Layer 避坑、行�
 
 ---
 
-## 一、 Tailwind v4 CSS-First 與 Cascade Layer 避坑原則 (CRITICAL)
+## 一、 Tailwind v4 CSS-First 與 Cascade Layer 避坑原則
 
 1. **Cascade Layer 優先原則**：專案採用 Tailwind v4 `@import 'tailwindcss';` 與 `@theme` 宣告。
 2. **全域 Reset 禁忌**：
@@ -116,9 +116,10 @@ description: Smalltools 專案專屬的 Tailwind v4 Cascade Layer 避坑、行�
 
 ## 五、 全站 Typography 字級階層與 iOS Auto-Zoom 防護
 
-1. **表單輸入框 14px 規範 (iOS Safari Auto-Zoom 防護)**：
+1. **表單輸入框 14px 規範**：
    - 所有表單輸入框 (`<input>` / `<textarea>`)、下拉選單、Monospace 代碼字級一律保持 **14px (`text-sm` / `0.875rem`)**。
-   - **嚴禁將輸入框字級設為 `< 13px`**，防範 iOS Safari 聚焦輸入框時觸發視埠自動強行放大 (Auto-zoom Bug)。
+   - **嚴禁將輸入框字級設為 `< 13px`**。
+   - iOS Safari 聚焦自動放大的門檻普遍回報為 **16px**，14px 並不能避免；要防止放大，行動端輸入框須為 16px（`text-base`）。現有頁面仍為 14px，調整前先以 iPhone 實機確認。
 2. **表單標籤 (Form Labels)**：統一採用 **`text-sm font-medium text-text-sub`** (14px)，符合 WCAG 2.1 行動端可讀性標準。
 3. **指標看板標題 (Stat Card Titles)**：一律採用 **`text-sm font-semibold text-text-sub`** (14px 粗體醒目化)，嚴禁使用 12px 微縮字級。
 4. **按鈕與模式切換 (Buttons & Tabs)**：一律維持 **13px~14px (`0.8125rem`~`0.875rem` / `text-sm font-semibold` 或 `font-medium`)**，提升觸碰熱區。
@@ -220,9 +221,9 @@ description: Smalltools 專案專屬的 Tailwind v4 Cascade Layer 避坑、行�
 
 在執行全站依賴升級（如 `ncu -u`）時，必須遵守以下生態系約束，嚴禁破壞建置與型別檢查閉環：
 
-### 1. ESLint 9 vs 10 跨版本 Peer 衝突防護
+### 1. ESLint 主版本與外掛 Peer 相容
 * `eslint-config-next` 內建的官方/社群外掛（如 `eslint-plugin-react`、`eslint-plugin-jsx-a11y`、`eslint-plugin-import`）通常落後於 ESLint 頂層大版本。
-* 升級套件時若將 `eslint` 盲目升至 10.x，會引發多個 Peer Dependency ERESOLVE 衝突與執行期崩潰。應鎖定在最新穩定分支（如 `^9.39.x`）。
+* 專案目前使用 ESLint 10（`^10.15.0`）。升 `eslint` 主版本前，先確認 `eslint-config-next` 及其內建外掛的 peer 範圍已支援，否則會出現 ERESOLVE 衝突或執行期錯誤。
 
 ### 2. TypeScript 6 vs 7 與 `typescript-eslint` 支援度
 * `eslint-config-next` 內嵌之 `typescript-eslint` 核心對 TypeScript 主版號有剛性邊界限制。
@@ -233,6 +234,6 @@ description: Smalltools 專案專屬的 Tailwind v4 Cascade Layer 避坑、行�
 * 當手動 `useCallback` 依賴項未列入無害的 `setState` 時，編譯器會報錯阻斷 CI。
 * **標準實作**：在 `eslint.config.mjs` 中將 React Compiler 建議性規則（`react-hooks/set-state-in-effect`, `react-hooks/immutability`, `react-hooks/preserve-manual-memoization`）降為 `'warn'`，保留檢查訊號但不中斷打包。
 
-### 4. `js-yaml` v4 與 v5 破壞性 API 重構避坑
-* `js-yaml` v5 移除了 `yaml.DEFAULT_SCHEMA.extend` 與 `new yaml.Type`，亦取消了預設匯出（Default Export）。
-* 專案內針對 CloudFormation（`!Sub`, `!Ref` 等標籤）之自訂 Schema 契約需維持在 `js-yaml: "^4.3.2"` 穩定分支。
+### 4. `js-yaml` v5 用法
+* `js-yaml` v5 移除了 `yaml.DEFAULT_SCHEMA.extend`、`new yaml.Type` 與預設匯出，v4 範例不能直接照抄。
+* 專案已使用 v5：以 `import * as yaml` 載入，CloudFormation 標籤（`!Sub`、`!Ref` 等）的自訂 Schema 用 `yaml.CORE_SCHEMA.withTags(...)`，寫法見 `tests/engine/cloudfront-infra.test.mjs`。
