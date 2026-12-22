@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+- `package.json` 的 `engines.node` 由 `>=22` 升級為 `>=24`，與 CI / 部署環境一致。
+- 備註：已嘗試升級 `typescript` 至 `7.0.2`，`tsc --noEmit` 通過但 `eslint-config-next@16.4.6` 內建之 `typescript-eslint` 尚不支援 TS 7.0，依團隊依賴政策暫退回 `^6.0.3` 待上游支援後再升。
+
 ## [1.43.0] - 2026-12-15
 
 ### Added
