@@ -8,7 +8,7 @@
 | :--- | :--- |
 | [`smalltools-design-system`](.agents/skills/smalltools-design-system/SKILL.md) | 毛玻璃美學與語意 Token、亮暗雙主題 (`data-theme`) 架構、Tailwind `dark:` 變體陷阱、WCAG AA 霓虹色降階對照表、粒子星網背景、`ToolLayout` 版面。 |
 | [`smalltools-code-standards`](.agents/skills/smalltools-code-standards/SKILL.md) | Tailwind v4 Cascade Layer 避坑、行動端「表格轉直式卡片」與首欄凍結、表單即時千分位與 `number \| ''` 狀態、字級階層與 iOS Auto-Zoom 防護、APR 二分求解、Windows UTF-8 編碼防護。 |
-| [`smalltools-dev-architecture`](.agents/skills/smalltools-dev-architecture/SKILL.md) | 網址參數雙向狀態連動與 `isMountedRef` 防護、中央工具註冊 `app/config/tools.tsx` 與 404 動態推薦、歷史紀錄「呼吸留白」、持續性拖曳上傳 UX。 |
+| [`smalltools-dev-architecture`](.agents/skills/smalltools-dev-architecture/SKILL.md) | 網址參數雙向狀態連動與 `isMountedRef` 防護、中央工具註冊 `app/config/tools-meta.ts` 與 404 動態推薦、歷史紀錄「呼吸留白」、持續性拖曳上傳 UX。 |
 | [`smalltools-i18n-seo`](.agents/skills/smalltools-i18n-seo/SKILL.md) | 雙語子路由 `app/[tool]/en/`、`tools.cjkuo.net` canonical/hreflang、`ToolLayout` 語系自動感應、`TRANSLATIONS` 100% 覆蓋清單、FAQPage JSON-LD 雙架構、`app/sitemap.ts` 與 AWS S3 部署。 |
 
 ---
@@ -32,9 +32,9 @@
 
 1. **工具目錄**：`app/[tool-name]/` 下為 `page.tsx`（SSR）、`[ToolName]Client.tsx`（`'use client'`，接收 `lang?: 'zh-TW' | 'en'`）、`[tool-name].module.css`（亮暗特化）、選用 `config/`。
 2. **canonical 網域**：`page.tsx` 的 `alternates.canonical` 一律 `https://tools.cjkuo.net/[tool-name]/`；`app/layout.tsx` 設 `metadataBase: new URL('https://tools.cjkuo.net')`。
-3. **中央註冊**：每個工具的路由、分類、主題 SVG 圖示、簡介、`cardClass` 統一收錄 `app/config/tools.tsx`。
+3. **中央註冊**：每個工具由 `app/config/tools-meta.ts`（路由、分類、簡介、`cardClass`）與 `app/config/tool-icons.tsx`（SVG 圖示）登記，`tools.tsx` 只負責合併匯出。
 4. **靜態資產**：全站圖片與根資產放 `public/`，確保 `output: 'export'` 時複製到 `out/`。
-5. **大型工具測試**：六分拆解的工具需在 `tests/` 建立專屬套件 `tests/test-[tool]-*.mjs`（雙語鍵值對稱、FAQ 結構、色碼/尺寸規範）。
+5. **大型工具測試**：六分拆解的工具需在 `tests/` 建立專屬套件 `tests/engine/[tool].test.mjs`（雙語鍵值對稱、FAQ 結構、色碼/尺寸規範）。
 
 ---
 

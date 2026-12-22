@@ -76,9 +76,9 @@ alternates: {
 全站共用 `ToolLayout` 內部自動讀取 `usePathname()`。當路徑包含 `/en/` 時，頁面外圍 UI 自動切換：
 * 返回首頁按鈕 ➔ **`Back to Home`**
 * 頁尾贊助疑問句 ➔ **`Enjoying this tool?`**
-* 頁尾贊助按鈕 ➔ **`Sponsor the Author ☕`**
+* 頁尾贊助按鈕 ➔ **`Sponsor the Author`**
 
-繁體中文版面則自動維持 `返回首頁`、`喜歡這個小工具嗎？` 及 `贊助支持作者 ☕`。
+繁體中文版面則自動維持 `返回首頁`、`喜歡這個小工具嗎？` 及 `贊助支持作者`。
 
 ---
 
@@ -110,8 +110,8 @@ alternates: {
 * **強制宣告靜態導出**：`app/sitemap.ts` 頂層**必須顯式加入 `export const dynamic = 'force-static';`**，防止靜態導出模式下中斷編譯。
 
 ### 2. 多語言獨立路由與 `lastModified` 自動推導
-* **路由自動推導**：全站工具頁由中央註冊表 `app/config/tools.tsx` 自動推導雙語路由（`${tool.href}` 與 `${tool.hrefEn}`），並結合百分位里程碑自動生成，新增工具無需手動編輯 sitemap 清單。
-* **建置自動刷新時間戳記**：`app/sitemap.ts` 在靜態匯出 (`force-static`) 時以建置當下的 `new Date()` 作為 `lastModified`，每次部署自動更新，無需人工手動維護日期。
+* **路由自動推導**：全站工具頁由中央註冊表 `app/config/tools-meta.ts` 自動推導雙語路由（`${tool.href}` 與 `${tool.hrefEn}`），並結合百分位里程碑自動生成，新增工具無需手動編輯 sitemap 清單。
+* **`lastModified` 用實際內容修改日**：登記於 `app/config/page-updated-at.ts`（`YYYY-MM-DD`），頁面文案、標題、Metadata 或 FAQ 有實質變動時一併更新，新增工具也要登記；禁用建置時間。由 `tests/engine/sitemap-lastmod.test.mjs` 把關。
 
 ### 3. Sitemap 網址規範化 (Canonical URL)
 * 搭配 `trailingSlash: true`，Sitemap 內所有 `<loc>` 網址必須採用目錄結尾斜線（如 `https://tools.cjkuo.net/time/`），嚴禁帶 `/index.html`。

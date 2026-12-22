@@ -66,14 +66,14 @@ app/[tool-name]/
 * **全域監聽與拖放區不可重複處理**：拖放區 `onDrop` 處理完會冒泡到 `window` 的全域 `drop` 監聽，全域監聽必須先 `if (e.defaultPrevented) return;`（拖放區已 `preventDefault`），否則拖入一個檔案會被加入兩次。`test:ui` 的 `no-duplicate-drop-handling` 規則會擋下漏寫的情況。
 
 ### 4. 中央工具註冊與 404 動態推薦機制
-* 全站所有工具之路由、分類、主題向量 SVG 圖示與簡介統一收錄於 `app/config/tools.tsx`。
+* 全站工具由 `app/config/tools-meta.ts`（路由、分類、簡介、`cardClass`）與 `app/config/tool-icons.tsx`（SVG 圖示）登記，`tools.tsx` 只負責合併匯出。
 * 404 頁面 (`app/not-found.tsx`) 根據請求路徑自動判斷分類，優先推薦同類型工具，若不足 6 個則隨機補充填滿至 6 個。
 
 ---
 
-## 四、 大型複雜工具的專屬單元測試套件 (`tests/test-[tool]-*.mjs`)
+## 四、 大型複雜工具的專屬單元測試套件 (`tests/engine/[tool].test.mjs`)
 
-大型工具的六分拆解法見全域規範。本專案要求：拆解後必須於 `tests/` 目錄建立獨立單元測試腳本（如 `tests/test-og-translations.mjs`、`tests/test-og-constants.mjs`）：
+大型工具的六分拆解法見全域規範。本專案要求：拆解後必須於 `tests/engine/` 建立獨立單元測試（由 `test:engine` 自動納入；雙語字典與常數檢查另見 `tests/test-og-translations.mjs`、`tests/test-og-constants.mjs`）：
 
 * 測試範疇必須包含：雙語鍵值 100% 對稱性、FAQ 結構格式正確性、色碼 Hex 與尺寸規範完整性。
 * 整合至 `package.json` 的 `npm run test` 與 `prebuild` 管線，確保每次 CI/CD 與部署前 100% 通過。
