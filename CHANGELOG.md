@@ -5,6 +5,7 @@
 ## [Unreleased]
 
 ### Changed
+- 孕期計算機與個人信貸計算機的中文 FAQ 補上主站攻略文延伸閱讀連結（wkmaker/cj-blog#83）。
 - `package.json` 的 `engines.node` 由 `>=22` 升級為 `>=24`，與 CI / 部署環境一致。
 - 備註：已嘗試升級 `typescript` 至 `7.0.2`，`tsc --noEmit` 通過但 `eslint-config-next@16.4.6` 內建之 `typescript-eslint` 尚不支援 TS 7.0，依團隊依賴政策暫退回 `^6.0.3` 待上游支援後再升。
 
