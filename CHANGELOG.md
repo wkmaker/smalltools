@@ -9,6 +9,11 @@
 - `package.json` 的 `engines.node` 由 `>=22` 升級為 `>=24`，與 CI / 部署環境一致。
 - 備註：已嘗試升級 `typescript` 至 `7.0.2`，`tsc --noEmit` 通過但 `eslint-config-next@16.4.6` 內建之 `typescript-eslint` 尚不支援 TS 7.0，依團隊依賴政策暫退回 `^6.0.3` 待上游支援後再升。
 
+## [1.43.2] - 2026-12-23
+
+### Fixed
+- **幸運轉盤頁靜態 HTML 為空白**：`LuckyWheelClient` 掛載前不再整頁回傳 `null`，標題、說明與 FAQ 直接輸出到 HTML，僅操作區等讀取本機資料後顯示並預留高度；新增 `tests/engine/client-static-html.test.mjs`，防止工具主元件再出現掛載前整頁空白。
+
 ## [1.43.1] - 2026-12-23
 
 ### Fixed

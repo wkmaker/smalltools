@@ -531,3 +531,14 @@
   background: linear-gradient(to right, rgba(245, 158, 11, 0.15), rgba(168, 85, 247, 0.08), rgba(99, 102, 241, 0.08));
   border-color: rgba(217, 119, 6, 0.3);
 }
+
+/* 操作區載入前先保留高度，避免載入後把下方 FAQ 往下推 */
+.toolPlaceholder {
+  min-height: 1100px;
+}
+
+@media (max-width: 1023px) {
+  .toolPlaceholder {
+    min-height: 1900px;
+  }
+}

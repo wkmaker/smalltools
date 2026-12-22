@@ -181,8 +181,6 @@ export default function LuckyWheelClient({ lang = 'zh-TW' }: LuckyWheelClientPro
     ? history.filter((r) => r.batchId === latestBatchId)
     : history.slice(0, 1);
 
-  if (!isMounted) return null;
-
   return (
     <ToolLayout
       title={t.title}
@@ -191,160 +189,165 @@ export default function LuckyWheelClient({ lang = 'zh-TW' }: LuckyWheelClientPro
       accentColor="#f59e0b"
       accentGlow="rgba(245, 158, 11, 0.6)"
     >
-      <div className="flex flex-col gap-6 text-left w-full px-4 max-sm:px-0">
-        {/* 頂部最新中獎動態與快捷列 */}
-        <TopBannerControls
-          t={t}
-          history={history}
-          soundEnabled={soundEnabled}
-          onToggleSound={() => setSoundEnabled(!soundEnabled)}
-          onOpenHistory={() => setShowHistoryModal(true)}
-          onShareUrl={handleShareUrl}
-          onOpenFullscreen={() => setIsFullscreen(true)}
-        />
+      {/* 操作區依賴 localStorage 與網址參數，掛載後才顯示；標題與 FAQ 必須留在靜態 HTML */}
+      {isMounted ? (
+        <div className="flex flex-col gap-6 text-left w-full px-4 max-sm:px-0">
+          {/* 頂部最新中獎動態與快捷列 */}
+          <TopBannerControls
+            t={t}
+            history={history}
+            soundEnabled={soundEnabled}
+            onToggleSound={() => setSoundEnabled(!soundEnabled)}
+            onOpenHistory={() => setShowHistoryModal(true)}
+            onShareUrl={handleShareUrl}
+            onOpenFullscreen={() => setIsFullscreen(true)}
+          />
 
-        {/* 模式切換、連抽人數、轉速與尾牙雙抽開關列 */}
-        <WheelControlsBar
-          t={t}
-          displayMode={displayMode}
-          setDisplayMode={setDisplayMode}
-          drawCount={drawCount}
-          setDrawCount={setDrawCount}
-          spinSpeed={spinSpeed}
-          setSpinSpeed={setSpinSpeed}
-          enableAwardMode={enableAwardMode}
-          onToggleAwardMode={(enabled) => {
-            setEnableAwardMode(enabled);
-            saveState(undefined, undefined, undefined, enabled);
-          }}
-          enableQuantityLimit={enableQuantityLimit}
-          onToggleQuantityLimit={(enabled) => {
-            setEnableQuantityLimit(enabled);
-            saveState(undefined, undefined, undefined, undefined, enabled);
-          }}
-          drawCountSelectId={drawCountSelectId}
-          speedSelectId={speedSelectId}
-          awardModeToggleId={awardModeToggleId}
-          qtyLimitToggleId={qtyLimitToggleId}
-        />
-
-        {/* 主 Layout (兩欄式) */}
-        <div className="grid grid-cols-2 gap-8 max-lg:grid-cols-1 items-start">
-          {/* 左欄：轉盤 / 拉霸機 舞台區 */}
-          <StageView
+          {/* 模式切換、連抽人數、轉速與尾牙雙抽開關列 */}
+          <WheelControlsBar
             t={t}
             displayMode={displayMode}
-            enableAwardMode={enableAwardMode}
-            awardTiers={awardTiers}
-            selectedAwardId={selectedAwardId}
-            onSelectAwardId={setSelectedAwardId}
-            onCloseAwardMode={() => {
-              setEnableAwardMode(false);
-              saveState(undefined, undefined, undefined, false);
-            }}
-            activeAwardSelectId={activeAwardSelectId}
-            previewCanvasRef={previewCanvasRef}
-            slotStripItems={slotStripItems}
-            slotTranslateY={slotTranslateY}
-            isSpinning={isSpinning}
-            unfinishedPrizes={unfinishedPrizes}
-            isAwardExhausted={isAwardExhausted}
+            setDisplayMode={setDisplayMode}
             drawCount={drawCount}
-            multiSpinProgress={multiSpinProgress}
-            latestBatchRecords={latestBatchRecords}
-            onStartSpin={handleStartSpin}
+            setDrawCount={setDrawCount}
+            spinSpeed={spinSpeed}
+            setSpinSpeed={setSpinSpeed}
+            enableAwardMode={enableAwardMode}
+            onToggleAwardMode={(enabled) => {
+              setEnableAwardMode(enabled);
+              saveState(undefined, undefined, undefined, enabled);
+            }}
+            enableQuantityLimit={enableQuantityLimit}
+            onToggleQuantityLimit={(enabled) => {
+              setEnableQuantityLimit(enabled);
+              saveState(undefined, undefined, undefined, undefined, enabled);
+            }}
+            drawCountSelectId={drawCountSelectId}
+            speedSelectId={speedSelectId}
+            awardModeToggleId={awardModeToggleId}
+            qtyLimitToggleId={qtyLimitToggleId}
           />
 
-          {/* 右欄：獎項與人員名單編輯面板 */}
-          <PrizeEditorPanel
-            t={t}
-            prizes={prizes}
-            unfinishedPrizes={unfinishedPrizes}
-            totalWeight={totalWeight}
-            enableQuantityLimit={enableQuantityLimit}
-            enableAwardMode={enableAwardMode}
-            awardTiers={awardTiers}
-            selectedAwardId={selectedAwardId}
-            saveSlots={saveSlots}
-            onLoadTemplate={loadTemplate}
-            onExportTxt={exportTxt}
-            onTriggerFileUpload={() => fileInputRef.current?.click()}
-            onResetCounts={() => {
-              const resetP = prizes.map((p) => ({ ...p, drawnCount: 0, isFinished: false }));
-              const resetA = awardTiers.map((a) => ({ ...a, drawnCount: 0 }));
-              setPrizes(resetP);
-              setAwardTiers(resetA);
-              saveState(resetP, undefined, resetA);
-              showToast(t.toastResetCount);
-            }}
-            onAddPrize={() => {
-              const newItem: PrizeItem = {
-                id: generateId(),
-                title: `${t.newPrizeDefault} ${prizes.length + 1}`,
-                weight: 1,
-                quantity: 1,
-                drawnCount: 0,
-                color: PRESET_COLORS[prizes.length % PRESET_COLORS.length],
-                isFinished: false,
-              };
-              const updated = [...prizes, newItem];
-              setPrizes(updated);
-              saveState(updated);
-            }}
-            onUpdatePrize={(id, field, value) => {
-              const updated = prizes.map((p) => (p.id === id ? { ...p, [field]: value } : p));
-              setPrizes(updated);
-              saveState(updated);
-            }}
-            onRemovePrize={(id) => {
-              const updated = prizes.filter((p) => p.id !== id);
-              setPrizes(updated);
-              saveState(updated);
-            }}
-            onApplyBatchText={handleApplyBatchText}
-            onShufflePrizes={handleShufflePrizes}
-            onDeduplicatePrizes={handleDeduplicatePrizes}
-            onAddAwardTier={() => {
-              const newTier: AwardTier = {
-                id: generateId(),
-                name: `${t.newPrizeDefault} ${awardTiers.length + 1}`,
-                quantity: 1,
-                drawnCount: 0,
-              };
-              const next = [...awardTiers, newTier];
-              setAwardTiers(next);
-              if (!selectedAwardId) setSelectedAwardId(newTier.id);
-              saveState(undefined, undefined, next);
-            }}
-            onUpdateAwardTier={(id, field, value) => {
-              const next = awardTiers.map((a) => (a.id === id ? { ...a, [field]: value } : a));
-              setAwardTiers(next);
-              saveState(undefined, undefined, next);
-            }}
-            onRemoveAwardTier={(id) => {
-              const next = awardTiers.filter((a) => a.id !== id);
-              setAwardTiers(next);
-              if (selectedAwardId === id) setSelectedAwardId(next[0]?.id || '');
-              saveState(undefined, undefined, next);
-            }}
-            onSelectAwardId={setSelectedAwardId}
-            onCloseAwardMode={() => {
-              setEnableAwardMode(false);
-              saveState(undefined, undefined, undefined, false);
-            }}
-            onSaveSlot={handleSaveSlot}
-            onLoadSlot={handleLoadSlot}
-            onDeleteSlot={handleDeleteSlot}
-          />
-          <input
-            type="file"
-            ref={fileInputRef}
-            accept=".txt,.csv"
-            onChange={handleFileUpload}
-            className="hidden"
-          />
+          {/* 主 Layout (兩欄式) */}
+          <div className="grid grid-cols-2 gap-8 max-lg:grid-cols-1 items-start">
+            {/* 左欄：轉盤 / 拉霸機 舞台區 */}
+            <StageView
+              t={t}
+              displayMode={displayMode}
+              enableAwardMode={enableAwardMode}
+              awardTiers={awardTiers}
+              selectedAwardId={selectedAwardId}
+              onSelectAwardId={setSelectedAwardId}
+              onCloseAwardMode={() => {
+                setEnableAwardMode(false);
+                saveState(undefined, undefined, undefined, false);
+              }}
+              activeAwardSelectId={activeAwardSelectId}
+              previewCanvasRef={previewCanvasRef}
+              slotStripItems={slotStripItems}
+              slotTranslateY={slotTranslateY}
+              isSpinning={isSpinning}
+              unfinishedPrizes={unfinishedPrizes}
+              isAwardExhausted={isAwardExhausted}
+              drawCount={drawCount}
+              multiSpinProgress={multiSpinProgress}
+              latestBatchRecords={latestBatchRecords}
+              onStartSpin={handleStartSpin}
+            />
+
+            {/* 右欄：獎項與人員名單編輯面板 */}
+            <PrizeEditorPanel
+              t={t}
+              prizes={prizes}
+              unfinishedPrizes={unfinishedPrizes}
+              totalWeight={totalWeight}
+              enableQuantityLimit={enableQuantityLimit}
+              enableAwardMode={enableAwardMode}
+              awardTiers={awardTiers}
+              selectedAwardId={selectedAwardId}
+              saveSlots={saveSlots}
+              onLoadTemplate={loadTemplate}
+              onExportTxt={exportTxt}
+              onTriggerFileUpload={() => fileInputRef.current?.click()}
+              onResetCounts={() => {
+                const resetP = prizes.map((p) => ({ ...p, drawnCount: 0, isFinished: false }));
+                const resetA = awardTiers.map((a) => ({ ...a, drawnCount: 0 }));
+                setPrizes(resetP);
+                setAwardTiers(resetA);
+                saveState(resetP, undefined, resetA);
+                showToast(t.toastResetCount);
+              }}
+              onAddPrize={() => {
+                const newItem: PrizeItem = {
+                  id: generateId(),
+                  title: `${t.newPrizeDefault} ${prizes.length + 1}`,
+                  weight: 1,
+                  quantity: 1,
+                  drawnCount: 0,
+                  color: PRESET_COLORS[prizes.length % PRESET_COLORS.length],
+                  isFinished: false,
+                };
+                const updated = [...prizes, newItem];
+                setPrizes(updated);
+                saveState(updated);
+              }}
+              onUpdatePrize={(id, field, value) => {
+                const updated = prizes.map((p) => (p.id === id ? { ...p, [field]: value } : p));
+                setPrizes(updated);
+                saveState(updated);
+              }}
+              onRemovePrize={(id) => {
+                const updated = prizes.filter((p) => p.id !== id);
+                setPrizes(updated);
+                saveState(updated);
+              }}
+              onApplyBatchText={handleApplyBatchText}
+              onShufflePrizes={handleShufflePrizes}
+              onDeduplicatePrizes={handleDeduplicatePrizes}
+              onAddAwardTier={() => {
+                const newTier: AwardTier = {
+                  id: generateId(),
+                  name: `${t.newPrizeDefault} ${awardTiers.length + 1}`,
+                  quantity: 1,
+                  drawnCount: 0,
+                };
+                const next = [...awardTiers, newTier];
+                setAwardTiers(next);
+                if (!selectedAwardId) setSelectedAwardId(newTier.id);
+                saveState(undefined, undefined, next);
+              }}
+              onUpdateAwardTier={(id, field, value) => {
+                const next = awardTiers.map((a) => (a.id === id ? { ...a, [field]: value } : a));
+                setAwardTiers(next);
+                saveState(undefined, undefined, next);
+              }}
+              onRemoveAwardTier={(id) => {
+                const next = awardTiers.filter((a) => a.id !== id);
+                setAwardTiers(next);
+                if (selectedAwardId === id) setSelectedAwardId(next[0]?.id || '');
+                saveState(undefined, undefined, next);
+              }}
+              onSelectAwardId={setSelectedAwardId}
+              onCloseAwardMode={() => {
+                setEnableAwardMode(false);
+                saveState(undefined, undefined, undefined, false);
+              }}
+              onSaveSlot={handleSaveSlot}
+              onLoadSlot={handleLoadSlot}
+              onDeleteSlot={handleDeleteSlot}
+            />
+            <input
+              type="file"
+              ref={fileInputRef}
+              accept=".txt,.csv"
+              onChange={handleFileUpload}
+              className="hidden"
+            />
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className={styles.toolPlaceholder} aria-hidden="true" />
+      )}
 
       {/* 通用 FAQ 常見問題區塊 */}
       <FaqSection items={t.faqItems} title={t.faqTitle} subtitle={t.faqSubtitle} accentColor="#f59e0b" />
