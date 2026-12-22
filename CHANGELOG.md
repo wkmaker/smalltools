@@ -9,6 +9,11 @@
 - `package.json` 的 `engines.node` 由 `>=22` 升級為 `>=24`，與 CI / 部署環境一致。
 - 備註：已嘗試升級 `typescript` 至 `7.0.2`，`tsc --noEmit` 通過但 `eslint-config-next@16.4.6` 內建之 `typescript-eslint` 尚不支援 TS 7.0，依團隊依賴政策暫退回 `^6.0.3` 待上游支援後再升。
 
+## [1.43.1] - 2026-12-23
+
+### Fixed
+- **FAQ 答案未輸出到靜態 HTML**：共用元件 `FaqSection` 收合時改用 `hidden` 隱藏而非不渲染，全站工具頁的 FAQ 答案與延伸閱讀連結現在不需點開就存在 HTML，搜尋引擎讀得到（wkmaker/cj-blog#83）；問題按鈕補上 `aria-expanded` 與 `aria-controls`，並新增 `tests/engine/faq-section.test.mjs` 回歸測試。
+
 ## [1.43.0] - 2026-12-15
 
 ### Added

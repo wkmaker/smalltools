@@ -200,6 +200,12 @@
   width: 100%;
 }
 
+/* display 會蓋掉瀏覽器預設的 [hidden]，收合時需明確隱藏 */
+.faqList[hidden],
+.faqAnswer[hidden] {
+  display: none;
+}
+
 .faqItem {
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.02);
