@@ -73,6 +73,7 @@ const CARD_ACCENT_COLORS: Record<string, string> = {
   taiwanIdCard: '#0d9488', // 深藍綠
   creditCardCard: '#d97706', // 深琥珀金
   taiwanUbnCard: '#0284c7', // 深海天藍
+  taiwanPhoneCard: '#db2777', // 深桃紅
 };
 
 const CATEGORY_NAMES_ZH: Record<string, string> = {

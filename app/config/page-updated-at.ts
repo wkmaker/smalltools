@@ -30,6 +30,7 @@ export const TOOL_UPDATED_AT: Record<string, string> = {
   '/taiwan-id-generator/': '2026-12-12',
   '/credit-card-generator/': '2026-12-12',
   '/taiwan-ubn-generator/': '2026-12-12',
+  '/taiwan-phone-generator/': '2026-12-23',
   '/password/': '2026-12-12',
   '/ssl-converter/': '2026-12-15',
   '/cert-generator/': '2026-12-15',

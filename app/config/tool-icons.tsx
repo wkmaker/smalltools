@@ -185,6 +185,13 @@ export const TOOL_ICONS: Record<string, ReactNode> = {
       <path d="M9 10h2M13 10h2M9 14h2M13 14h2M10 21v-4h4v4" />
     </svg>
   ),
+  "/taiwan-phone-generator/": (
+    <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#f472b6]">
+      <rect x="6" y="2" width="12" height="20" rx="2" />
+      <path d="M10 6h4M11 18h2" />
+      <path d="M9 10h6M9 13h4" />
+    </svg>
+  ),
   "/dns-dig/": (
     <svg viewBox="0 0 24 24" width={22} height={22} fill="currentColor" className="text-[#8b5cf6]">
                 <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-2h6v2h-6zm-10-7l3.5-3.5L7 10l-2.5 2.5L2 10l2.5-2.5L3 6l-3.5 3.5L3 13z" />
