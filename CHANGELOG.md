@@ -4,6 +4,18 @@
 
 ## [Unreleased]
 
+## [1.44.0] - 2026-12-23
+
+### Added
+- **全新上線：台灣電話號碼產生器與驗證器 (`/taiwan-phone-generator/`、`/taiwan-phone-generator/en/`)**：
+  - 依 NCC 政府開放資料「行動通信網路業務用戶號碼核配現況」與「市內交換機局碼核配現況」（2025-12-15 版）產生手機與市話測試號碼，支援手機／市話／混合三種類型、原始核配業者篩選、手機自訂前綴與 14 個市話地區（`04` 依碼長拆分台中 8 碼與彰化 7 碼）。
+  - **含或不含 +886 國碼**切換（含國碼時自動去掉開頭的 0），搭配連字號／空白／不分隔三種分隔符號；不分隔時輸出標準 E.164。
+  - **安全號段模式**：只從 NCC 尚未核配的手機區塊與市話局碼產生，並排除與已核配局碼或更長區碼（如 `08` 與 `082`）字首重疊的號段。
+  - 業者欄位一律標示「可能已攜碼，僅供參考」，台灣之星、亞太電信註記已分別併入台灣大哥大、遠傳電信；`412`、`405`、`406`、`449` 等跨區共用局碼標示為全區統一號碼，不納入產生。
+  - 單筆／批次驗證器：自動正規化 `+886`、`00886`、`886`、`(0)` 與「+886 0912…」誤寫，判斷手機或市話、區碼與碼長，辨識 `080`／`070`／`020` 特殊號碼；附號碼結構拆解、區碼與號碼長度對照表、雙語 FAQ、JSON-LD 與 Open Graph 封面圖，TXT / CSV / JSON 匯出。
+  - 新增資料更新腳本 `scripts/update-taiwan-phone-data.mjs`（產出 `app/taiwan-phone-generator/data/ncc-allocations.ts`）、純函式引擎 `app/taiwan-phone-generator/engine.ts` 與單元測試 `tests/engine/taiwan-phone-generator.test.mjs`。
+  - 同步註冊至 `app/config/tools-meta.ts`、`app/config/tool-icons.tsx`、`app/config/page-updated-at.ts`、`app/page.module.css` 與 `app/utils/og-generator.tsx`。
+
 ## [1.43.3] - 2026-12-23
 
 ### Fixed
