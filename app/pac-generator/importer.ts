@@ -1,4 +1,5 @@
 import type { ConditionType, PacImportResult, PacProjectConfig, ProxyNode, ProxyType, RoutingRule } from './types.ts';
+import { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
 
 /**
  * 將子網遮罩轉為 CIDR 前綴 (例如 255.255.255.0 -> 24)
@@ -118,11 +119,10 @@ export function parseProxyNodeFromString(raw: string, index: number): ProxyNode 
     };
   }
 
-  const match = trimmed.match(/^(PROXY|HTTP|HTTPS|SOCKS|SOCKS5)\s+([^:;\s]+)(?::(\d+))?/i);
+  const match = trimmed.match(/^(PROXY|HTTP|HTTPS|SOCKS|SOCKS5)\s+([^;\s]+)/i);
   if (match) {
     const type = match[1].toUpperCase() as ProxyType;
-    const host = match[2];
-    const port = match[3] ? parseInt(match[3], 10) : 8080;
+    const { host, port = 8080 } = parseProxyHostPort(match[2]);
     return {
       id: `proxy_${Date.now()}_${index}`,
       name: `${host}:${port}`,
@@ -143,6 +143,69 @@ export function parseProxyNodeFromString(raw: string, index: number): ProxyNode 
   };
 }
 
+/**
+ * 若 i 指向註解或字串開頭，回傳其結束後的索引；否則回傳 i。
+ * 供括號平衡掃描略過註解與字串內的括號（如「/* } *\/」、「// :)」）
+ */
+function skipCommentOrString(code: string, i: number): number {
+  const ch = code[i];
+  if (ch === '/' && code[i + 1] === '*') {
+    const end = code.indexOf('*/', i + 2);
+    return end === -1 ? code.length : end + 2;
+  }
+  if (ch === '/' && code[i + 1] === '/') {
+    const end = code.indexOf('\n', i + 2);
+    return end === -1 ? code.length : end;
+  }
+  if (ch === '"' || ch === "'" || ch === '`') {
+    for (let j = i + 1; j < code.length; j++) {
+      if (code[j] === '\\') j++;
+      else if (code[j] === ch) return j + 1;
+      else if (code[j] === '\n' && ch !== '`') return i + 1; // 未閉合的引號（如正則內），視為一般字元
+    }
+    return i + 1;
+  }
+  return i;
+}
+
+/**
+ * 收集值為純字串（可含 + 拼接）的變數，如 const DEFAULT_PROXY = "PROXY a:80"。
+ * 被重複賦值的變數無法靜態確定內容，一律排除。
+ */
+export function collectStringConstants(code: string): Map<string, string> {
+  const src = stripJsComments(code);
+  const literal = `(?:"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')`;
+  const declRegex = new RegExp(
+    `\\b(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*(${literal}(?:\\s*\\+\\s*${literal})*)\\s*(?:;|(?=[\\r\\n]))`,
+    'g'
+  );
+  const constants = new Map<string, string>();
+  for (const m of src.matchAll(declRegex)) {
+    const assignments = src.match(new RegExp(`(?<![\\w$.])${escapeRegExp(m[1])}\\s*\\+?=(?!=)`, 'g')) ?? [];
+    if (assignments.length === 1) constants.set(m[1], parseStringFromExpr(m[2]));
+  }
+  return constants;
+}
+
+/** 將 return 運算式中的已知字串變數代入後取得回傳字串 */
+function resolveReturnExpr(expr: string, constants: ReadonlyMap<string, string>): string {
+  const inlined = expr.replace(
+    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|(?<![\w$.])[A-Za-z_$][\w$]*/g,
+    (token) => {
+      const value = constants.get(token);
+      return value === undefined ? token : JSON.stringify(value);
+    }
+  );
+  return normalizeProxyString(parseStringFromExpr(inlined));
+}
+
+const PROXY_STRING_REGEX = /^(?:PROXY|HTTPS?|SOCKS[45]?)\s+\S/i;
+
+/** 移除本工具產生註解時加上的「[規則 N]」與「說明:」前綴，避免反覆匯入時疊加 */
+function cleanGeneratedComment(comment: string): string {
+  return comment.replace(/^\[規則 \d+\]\s*/, '').replace(/^說明:\s*/, '').trim();
+}
+
 export interface ExtractedIfBlock {
   comment: string;
   condition: string;
@@ -150,16 +213,17 @@ export interface ExtractedIfBlock {
 }
 
 /**
- * 利用括號深度平衡精確提取所有 if 區塊，並自動解開 isResolvable 等外層 wrapper
+ * 利用括號深度平衡精確提取所有 if 區塊，並自動解開 isResolvable 等外層 wrapper；
+ * 會影響分流結果、卻無法保留的外層條件記入 droppedConditions
  */
-export function extractAllIfBlocks(code: string): ExtractedIfBlock[] {
+export function extractAllIfBlocks(code: string, droppedConditions: string[] = []): ExtractedIfBlock[] {
   const results: ExtractedIfBlock[] = [];
   let i = 0;
 
   while (i < code.length) {
-    const match = code.slice(i).match(/^(\s*(?:\/\*([\s\S]*?)\*\/|\/\/([^\r\n]*)))*\s*if\s*\(/);
+    const match = code.slice(i).match(/^(\s*(?:\/\*([\s\S]*?)\*\/|\/\/([^\r\n]*)(?=[\r\n])))*\s*\bif\s*\(/);
     if (!match) {
-      i++;
+      i = Math.max(i + 1, skipCommentOrString(code, i));
       continue;
     }
 
@@ -177,13 +241,18 @@ export function extractAllIfBlocks(code: string): ExtractedIfBlock[] {
     let condEnd = condStart;
 
     while (condEnd < code.length && parenDepth > 0) {
+      const skipped = skipCommentOrString(code, condEnd);
+      if (skipped > condEnd) {
+        condEnd = skipped;
+        continue;
+      }
       const ch = code[condEnd];
       if (ch === '(') parenDepth++;
       else if (ch === ')') parenDepth--;
       condEnd++;
     }
 
-    const condition = code.slice(condStart, condEnd - 1).trim();
+    const condition = stripJsComments(code.slice(condStart, condEnd - 1)).trim();
 
     let bodyStart = condEnd;
     while (bodyStart < code.length && /\s/.test(code[bodyStart])) {
@@ -194,14 +263,8 @@ export function extractAllIfBlocks(code: string): ExtractedIfBlock[] {
     let nextI = bodyStart;
 
     if (code[bodyStart] === '{') {
-      let braceDepth = 1;
-      let bodyEnd = bodyStart + 1;
-      while (bodyEnd < code.length && braceDepth > 0) {
-        const ch = code[bodyEnd];
-        if (ch === '{') braceDepth++;
-        else if (ch === '}') braceDepth--;
-        bodyEnd++;
-      }
+      const close = findMatchingBrace(code, bodyStart);
+      const bodyEnd = close === -1 ? code.length : close + 1;
       body = code.slice(bodyStart + 1, bodyEnd - 1).trim();
       nextI = bodyEnd;
     } else {
@@ -216,7 +279,11 @@ export function extractAllIfBlocks(code: string): ExtractedIfBlock[] {
 
     // 若為 isResolvable 或內部有其他 if 且非單一 return，解開 wrapper 遞迴處理內部
     if (condition.includes('isResolvable') || ((body.includes('if (') || body.includes('if(')) && !/^\s*return\s+/.test(body))) {
-      const inners = extractAllIfBlocks(body);
+      // isResolvable 與目標 IP 格式檢查只是解析前的防護，拿掉不影響分流
+      if (!/isResolvable|hostIP|\bdnsResolve(?:Ex)?\s*\(\s*host\s*\)/i.test(condition)) {
+        droppedConditions.push(condition);
+      }
+      const inners = extractAllIfBlocks(body, droppedConditions);
       results.push(...inners);
     } else {
       results.push({ comment, condition, body });
@@ -368,6 +435,11 @@ export function stripJsComments(code: string): string {
 function findMatchingBrace(code: string, start: number): number {
   let depth = 0;
   for (let i = start; i < code.length; i++) {
+    const skipped = skipCommentOrString(code, i);
+    if (skipped > i) {
+      i = skipped - 1;
+      continue;
+    }
     if (code[i] === '{') depth++;
     else if (code[i] === '}') {
       depth--;
@@ -564,39 +636,56 @@ export function parsePacScript(content: string): PacImportResult {
 
   // 提取所有代理節點字串 (支援字串拼接與引號內分號)
   const returnExpressions = extractReturnExpressions(stripJsComments(routingBody));
+  const constants = collectStringConstants(raw);
   const foundProxyStrings = new Set<string>();
 
+  // 先載入以常數宣告的代理池（本工具產生的 PAC 會列出全部節點，含未被規則引用者）
+  const proxyNames = new Map<string, string>();
+  for (const [varName, value] of constants) {
+    const pStr = normalizeProxyString(value);
+    if (varName === 'DEFAULT_PROXY' || !PROXY_STRING_REGEX.test(pStr)) continue;
+    foundProxyStrings.add(pStr);
+    const label = new RegExp(`\\b${escapeRegExp(varName)}\\s*=(?:\\s|\\+|"[^"]*"|'[^']*')+;[ \\t]*//[ \\t]*([^\\r\\n]+)`).exec(raw);
+    if (!proxyNames.has(pStr)) proxyNames.set(pStr, label ? label[1].trim() : varName);
+  }
+
   for (const expr of returnExpressions) {
-    const pStr = parseStringFromExpr(expr);
+    const pStr = resolveReturnExpr(expr, constants);
     if (pStr && pStr.toUpperCase() !== 'DIRECT') {
       foundProxyStrings.add(pStr);
+      if (!PROXY_STRING_REGEX.test(pStr) && !/^DIRECT\s*;/i.test(pStr)) {
+        warnings.push(`回傳值「${pStr.slice(0, 30)}」無法解析為代理位址，請手動指定對應的代理節點。`);
+      }
     }
   }
 
   // 建立 ProxyNode 池
+  const proxyIdByString = new Map<string, string>();
   Array.from(foundProxyStrings).forEach((pStr, idx) => {
     const node = parseProxyNodeFromString(pStr, idx);
     if (node) {
+      node.name = proxyNames.get(pStr) ?? node.name;
       proxies.push(node);
+      proxyIdByString.set(pStr, node.id);
     }
   });
 
   // 尋找兜底預設行為 (通常是函式末尾的 return 語句)
   if (returnExpressions.length > 0) {
     const lastExpr = returnExpressions[returnExpressions.length - 1];
-    const lastReturn = parseStringFromExpr(lastExpr) || 'DIRECT';
-    const matchedProxy = proxies.find((p) => {
-      if (p.customString && p.customString === lastReturn) return true;
-      return `${p.type} ${p.host}:${p.port}` === lastReturn;
-    });
-    defaultAction = matchedProxy ? matchedProxy.id : lastReturn;
+    const lastReturn = resolveReturnExpr(lastExpr, constants) || 'DIRECT';
+    defaultAction = proxyIdByString.get(lastReturn) ?? lastReturn;
   }
 
-  const ifBlocks = extractAllIfBlocks(routingBody);
+  const droppedConditions: string[] = [];
+  const ifBlocks = extractAllIfBlocks(routingBody, droppedConditions);
+  for (const cond of droppedConditions) {
+    warnings.push(`巢狀 if 的外層條件「${cond.slice(0, 30)}...」無法保留，內層規則將不受其限制，請手動確認。`);
+  }
   let ruleIndex = 1;
 
   for (const block of ifBlocks) {
-    const blockComment = block.comment;
+    const blockComment = cleanGeneratedComment(block.comment);
     const condition = block.condition;
     const body = block.body;
 
@@ -606,12 +695,14 @@ export function parsePacScript(content: string): PacImportResult {
     }
 
     // 取得該規則目標代理（支援字串拼接）
-    const targetRaw = extractReturnString(body) || 'DIRECT';
-    const matchedProxy = proxies.find((p) => {
-      if (p.customString && p.customString === targetRaw) return true;
-      return `${p.type} ${p.host}:${p.port}` === targetRaw;
-    });
-    const targetProxy = matchedProxy ? matchedProxy.id : targetRaw;
+    const bodyReturns = extractReturnExpressions(stripJsComments(body));
+    const targetRaw = (bodyReturns.length > 0 && resolveReturnExpr(bodyReturns[0], constants)) || 'DIRECT';
+    const targetProxy = proxyIdByString.get(targetRaw) ?? targetRaw;
+
+    // && 疊加與 ! 否定目前無法還原成規則，必須提示，避免匯入後分流範圍悄悄改變
+    if (/&&|!(?!=)|!==?/.test(condition.replace(/"[^"]*"|'[^']*'/g, '""'))) {
+      warnings.push(`條件「${condition.slice(0, 30)}...」含有 && 或否定判斷，匯入後的規則範圍可能與原腳本不同，請手動確認。`);
+    }
 
     // 若同一個 if 內以最外層 || 混合了不同類型的條件（例如 isPlainHostName(host) || dnsDomainIs(host, ".x")），
     // 拆成多段各自解析，避免其中一段被單一判斷分支整個消化、導致其餘子句被靜默丟棄

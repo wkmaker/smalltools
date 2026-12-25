@@ -16,6 +16,8 @@ import {
   validateRuleValue,
   splitRuleValues,
   parsePacScript,
+  parseProxyHostPort,
+  normalizeProxyString,
   splitConditionByType,
   classifyHostHelper,
   PRESET_TEMPLATES,
@@ -778,4 +780,73 @@ function FindProxyForURL(url, host) {
       assert.equal(b.returnString, a.returnString, `${url} @ ${JSON.stringify(dnsMap)}`);
     }
   }
+});
+
+test('parseProxyHostPort / normalizeProxyString: 誤填網址時只取主機與埠', () => {
+  assert.deepEqual(parseProxyHostPort('proxy.example.com'), { host: 'proxy.example.com' });
+  assert.deepEqual(parseProxyHostPort(' http://proxy.example.com/ '), { host: 'proxy.example.com' });
+  assert.deepEqual(parseProxyHostPort('http://proxy.example.com/:3128'), { host: 'proxy.example.com', port: 3128 });
+  assert.deepEqual(parseProxyHostPort('https://user:pw@proxy.example.com:3128/path'), { host: 'proxy.example.com', port: 3128 });
+  assert.deepEqual(parseProxyHostPort('[2001:db8::1]:8080'), { host: '[2001:db8::1]', port: 8080 });
+  assert.deepEqual(parseProxyHostPort(''), { host: '' });
+
+  assert.equal(
+    normalizeProxyString('PROXY a.example.com:3129; PROXY http://b.example.com/:3128; DIRECT'),
+    'PROXY a.example.com:3129; PROXY b.example.com:3128; DIRECT'
+  );
+  assert.equal(
+    formatProxyString({ id: 'p', name: 'p', type: 'PROXY', host: 'http://b.example.com/', port: 3128 }),
+    'PROXY b.example.com:3128'
+  );
+});
+
+test('parsePacScript & 往返：本工具產生的 PAC 匯回後，節點、預設行為、停用規則與名稱不變', () => {
+  const proxies = [
+    { id: 'n', name: 'office-n', type: 'PROXY', host: 'http://proxy-n.example.com/', port: 3128 },
+    { id: 'm', name: 'menlo1', type: 'PROXY', host: 'proxy0.menlosecurity.com', port: 3129 },
+    { id: 'c', name: 'menlo', type: 'CHAIN', host: 'cluster', port: 8080, chainHops: ['m', 'n', 'DIRECT'], isConcatFormat: true },
+    { id: 'u', name: 'unused', type: 'PROXY', host: 'proxy-u.example.com', port: 3128 },
+  ];
+  const rules = [
+    { id: 'r1', name: '內部網域', enabled: true, conditionType: 'domainSuffix', value: 'example.com', targetProxy: 'n', description: '內部網域' },
+    { id: 'r2', name: '已停用', enabled: false, conditionType: 'domainSuffix', value: 'disabled.example.org', targetProxy: 'DIRECT' },
+    { id: 'r3', name: '加密連線', enabled: true, conditionType: 'protocol', value: 'https', targetProxy: 'c' },
+  ];
+  const script = generatePacScript({ proxies, rules, defaultAction: 'n', enableIpv6: false, resolveIpFirst: false });
+  assert.ok(!/PROXY https?:/.test(script));
+
+  const result = parsePacScript(script);
+  assert.equal(result.warnings, undefined);
+  assert.deepEqual(result.proxies.map((p) => p.name), ['office-n', 'menlo1', 'menlo', 'unused']);
+  assert.equal(result.proxies[0].host, 'proxy-n.example.com');
+  assert.equal(result.proxies[0].port, 3128);
+  assert.equal(result.defaultAction, result.proxies[0].id);
+  assert.deepEqual(result.rules.map((r) => r.name), ['內部網域', '加密連線']);
+  assert.equal(result.rules[0].targetProxy, result.proxies[0].id);
+  assert.equal(result.rules[1].targetProxy, result.proxies[2].id);
+});
+
+test('parsePacScript: 註解內的括號與 if 不影響解析', () => {
+  const result = parsePacScript(`
+function FindProxyForURL(url, host) {
+  /* } don't stop here */
+  // if (dnsDomainIs(host, ".off.example.com")) { return "DIRECT"; }
+  if (dnsDomainIs(host, ".a.example.com") || // it's Bob :)
+      dnsDomainIs(host, ".b.example.com")) {
+    return "DIRECT";
+  }
+  return "PROXY p.example.com:8080";
+}
+`);
+  assert.equal(result.warnings, undefined);
+  assert.deepEqual(result.rules.map((r) => r.value), ['a.example.com\nb.example.com']);
+  assert.equal(result.defaultAction, result.proxies[0].id);
+});
+
+test('parsePacScript: 無法還原的 && / 否定 / 巢狀條件與未知變數應產生警告', () => {
+  const warn = (body) => parsePacScript(`function FindProxyForURL(url, host) {\n${body}\nreturn "DIRECT";\n}`).warnings ?? [];
+  assert.ok(warn('if (isPlainHostName(host) && dnsDomainIs(host, ".a.com")) { return "DIRECT"; }').some((w) => w.includes('&&')));
+  assert.ok(warn('if (!dnsDomainIs(host, ".a.com")) { return "DIRECT"; }').some((w) => w.includes('否定')));
+  assert.ok(warn('if (url.substring(0, 5) === "http:") { if (dnsDomainIs(host, ".a.com")) { return "DIRECT"; } }').some((w) => w.includes('巢狀')));
+  assert.ok(warn('var p = "PROXY a:80"; p = "PROXY b:80"; if (dnsDomainIs(host, ".a.com")) { return p; }').some((w) => w.includes('無法解析為代理位址')));
 });

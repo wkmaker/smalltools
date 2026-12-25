@@ -40,7 +40,7 @@ export const TOOL_UPDATED_AT: Record<string, string> = {
   '/ip-detector/': '2026-12-12',
   '/https-dns-generator/': '2026-12-12',
   '/ip-calculator/': '2026-12-12',
-  '/pac-generator/': '2026-12-12',
+  '/pac-generator/': '2026-12-25',
   '/pac-tester/': '2026-12-12',
   '/har-viewer/': '2026-12-14',
   '/og-generator/': '2026-12-12',

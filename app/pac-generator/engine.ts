@@ -1,5 +1,7 @@
 import type { ConditionType, PacImportResult, PacPreset, PacProjectConfig, ProxyNode, RoutingRule } from './types.ts';
 import { isValidIpv4 as sharedIsValidIpv4, isValidIpv6 as sharedIsValidIpv6 } from '../utils/ipUtils.ts';
+import { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
+export { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
 export { classifyHostHelper, netmaskToCidr, parsePacScript, parseProxyNodeFromString, splitConditionByType, splitTopLevelOr } from './importer.ts';
 
 /**
@@ -315,7 +317,7 @@ export function parseIpv4Cidr(input: string): { ip: string; mask: string } | nul
  */
 export function formatProxyString(node: ProxyNode, allProxies?: ProxyNode[]): string {
   if (node.type === 'DIRECT') return 'DIRECT';
-  if (node.customString?.trim()) return node.customString.trim();
+  if (node.customString?.trim()) return normalizeProxyString(node.customString.trim());
 
   // 若為備援代理鏈且定義了 hops 序列
   if (node.type === 'CHAIN' && Array.isArray(node.chainHops) && node.chainHops.length > 0) {
@@ -323,17 +325,18 @@ export function formatProxyString(node: ProxyNode, allProxies?: ProxyNode[]): st
       if (hopId === 'DIRECT') return 'DIRECT';
       const target = allProxies?.find((p) => p.id === hopId);
       if (target) {
-        if (target.customString?.trim()) return target.customString.trim();
-        if (target.type === 'DIRECT') return 'DIRECT';
-        return `${target.type} ${target.host}:${target.port}`;
+        if (target.type === 'CHAIN') return `${target.type} ${target.host}:${target.port}`;
+        return formatProxyString(target);
       }
       return hopId;
     });
     return hops.join('; ');
   }
 
-  const host = node.host.trim() || '127.0.0.1';
-  const port = node.port || 8080;
+  // 主機欄若貼入完整網址，以網址內的埠號為準（與輸入欄位失焦時的拆分結果一致）
+  const parsed = parseProxyHostPort(node.host);
+  const host = parsed.host || '127.0.0.1';
+  const port = parsed.port ?? (node.port || 8080);
   return `${node.type} ${host}:${port}`;
 }
 
@@ -362,7 +365,7 @@ export function resolveTargetProxyString(target: string, proxies: ProxyNode[]): 
   if (!target || target === 'DIRECT') return 'DIRECT';
   const found = proxies.find((p) => p.id === target);
   if (found) return formatProxyString(found, proxies);
-  return target;
+  return normalizeProxyString(target);
 }
 
 /**
