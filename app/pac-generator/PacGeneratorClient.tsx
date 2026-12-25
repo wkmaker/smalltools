@@ -14,6 +14,7 @@ import {
 import {
   generatePacDataUrl,
   generatePacScript,
+  mergeImportedConfig,
   parsePacScript,
   PRESET_TEMPLATES,
 } from './engine';
@@ -174,15 +175,10 @@ export default function PacGeneratorClient({ lang = 'zh-TW' }: PacGeneratorClien
       setEnableIpv6(res.enableIpv6);
       setResolveIpFirst(res.resolveIpFirst);
     } else {
-      // 追加模式：合併節點並追加規則
-      setProxies((prev) => {
-        const existingKeys = new Set(prev.map((p) => `${p.type}_${p.host}_${p.port}_${p.customString || ''}`));
-        const newNodes = res.proxies.filter(
-          (p) => !existingKeys.has(`${p.type}_${p.host}_${p.port}_${p.customString || ''}`)
-        );
-        return [...prev, ...newNodes];
-      });
-      setRules((prev) => [...prev, ...res.rules]);
+      // 追加模式：相同節點沿用既有的，並將匯入規則改指向保留下來的節點
+      const merged = mergeImportedConfig(proxies, res);
+      setProxies(merged.proxies);
+      setRules((prev) => [...prev, ...merged.rules]);
     }
 
     setIsImportModalOpen(false);
@@ -255,7 +251,16 @@ export default function PacGeneratorClient({ lang = 'zh-TW' }: PacGeneratorClien
   };
 
   const handleDeleteProxy = (id: string) => {
-    setProxies((prev) => prev.filter((p) => p.id !== id));
+    // 一併移出備援鏈，避免鏈中殘留已刪除節點的 ID
+    setProxies((prev) =>
+      prev
+        .filter((p) => p.id !== id)
+        .map((p) => {
+          if (!p.chainHops?.includes(id)) return p;
+          const hops = p.chainHops.filter((h) => h !== id);
+          return { ...p, chainHops: hops.length > 0 ? hops : ['DIRECT'] };
+        })
+    );
     if (defaultAction === id) {
       setDefaultAction('DIRECT');
     }

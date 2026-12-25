@@ -2,6 +2,7 @@ import type { ConditionType, PacImportResult, PacPreset, PacProjectConfig, Proxy
 import { isValidIpv4 as sharedIsValidIpv4, isValidIpv6 as sharedIsValidIpv6 } from '../utils/ipUtils.ts';
 import { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
 export { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
+export { expandProxyChains, mergeImportedConfig } from './proxyChain.ts';
 export { classifyHostHelper, netmaskToCidr, parsePacScript, parseProxyNodeFromString, splitConditionByType, splitTopLevelOr } from './importer.ts';
 
 /**

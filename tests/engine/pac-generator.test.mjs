@@ -18,6 +18,8 @@ import {
   parsePacScript,
   parseProxyHostPort,
   normalizeProxyString,
+  expandProxyChains,
+  mergeImportedConfig,
   splitConditionByType,
   classifyHostHelper,
   PRESET_TEMPLATES,
@@ -535,10 +537,10 @@ function FindProxyForURL(url, host) {
   });
 
   // 2. 驗證字串拼接後的代理鏈完整性
-  assert.equal(parsed.proxies.length, 2);
-  const p1 = parsed.proxies.find((p) => p.customString?.includes('wcg1.example.com:8080; PROXY wcg2.example.com:8080'));
+  assert.equal(parsed.proxies.filter((p) => p.type === 'CHAIN').length, 2);
+  const p1 = parsed.proxies.find((p) => formatProxyString(p, parsed.proxies).includes('wcg1.example.com:8080; PROXY wcg2.example.com:8080'));
   assert.ok(p1, '應成功還原字串拼接的備援代理鏈 1');
-  const p2 = parsed.proxies.find((p) => p.customString?.includes('wcg2.example.com:8080; PROXY wcg1.example.com:8080'));
+  const p2 = parsed.proxies.find((p) => formatProxyString(p, parsed.proxies).includes('wcg2.example.com:8080; PROXY wcg1.example.com:8080'));
   assert.ok(p2, '應成功還原字串拼接的備援代理鏈 2');
 
   // 3. 測試 clientIpv4 重新生成條件表達式
@@ -643,8 +645,8 @@ function FindProxyForURL(url, host)
   assert.equal(result.warnings, undefined, '不應有未能解析的條件');
 
   // 輔助函式內的 return 不應被當成代理字串
-  assert.equal(result.proxies.length, 1);
-  assert.equal(result.proxies[0].customString, 'PROXY p0.menlosecurity.com:3131; PROXY p1.menlosecurity.com:3131; DIRECT');
+  assert.deepEqual(result.proxies.map((p) => p.type), ['CHAIN', 'PROXY', 'PROXY']);
+  assert.equal(formatProxyString(result.proxies[0], result.proxies), 'PROXY p0.menlosecurity.com:3131; PROXY p1.menlosecurity.com:3131; DIRECT');
 
   // 註解中的「IPv6」不應開啟 IPv6 模式
   assert.equal(result.enableIpv6, false);
@@ -849,4 +851,47 @@ test('parsePacScript: 無法還原的 && / 否定 / 巢狀條件與未知變數�
   assert.ok(warn('if (!dnsDomainIs(host, ".a.com")) { return "DIRECT"; }').some((w) => w.includes('否定')));
   assert.ok(warn('if (url.substring(0, 5) === "http:") { if (dnsDomainIs(host, ".a.com")) { return "DIRECT"; } }').some((w) => w.includes('巢狀')));
   assert.ok(warn('var p = "PROXY a:80"; p = "PROXY b:80"; if (dnsDomainIs(host, ".a.com")) { return p; }').some((w) => w.includes('無法解析為代理位址')));
+});
+
+test('expandProxyChains: 備援鏈還原為可編輯的 CHAIN，順位對應既有節點、缺少的補建，輸出不變', () => {
+  const chain = 'PROXY a.example.com:3129; PROXY b.example.com:3128; DIRECT';
+  const nodes = [
+    { id: 'c', name: 'menlo', type: 'PROXY', host: 'cluster', port: 8080, customString: chain },
+    { id: 'a', name: 'menlo1', type: 'PROXY', host: 'a.example.com', port: 3129 },
+  ];
+  const result = expandProxyChains(nodes);
+  assert.equal(result.length, 3);
+  assert.equal(result[0].type, 'CHAIN');
+  assert.equal(result[0].name, 'menlo');
+  assert.deepEqual(result[0].chainHops, ['a', result[2].id, 'DIRECT']);
+  assert.equal(result[2].host, 'b.example.com');
+  assert.equal(formatProxyString(result[0], result), chain);
+  assert.equal(new Set(result.map((p) => p.id)).size, 3);
+
+  // 未寫埠號的順位保留原字串，不可擅自補上預設埠
+  const raw = expandProxyChains([{ id: 'c', name: 'c', type: 'PROXY', host: 'cluster', port: 8080, customString: 'PROXY a.example.com; DIRECT' }]);
+  assert.equal(raw.length, 1);
+  assert.equal(formatProxyString(raw[0], raw), 'PROXY a.example.com; DIRECT');
+});
+
+test('mergeImportedConfig: 追加匯入時相同節點不重複，規則與備援鏈改指向既有節點', () => {
+  const script = (last) => `function FindProxyForURL(url, host) {
+  if (dnsDomainIs(host, ".a.example.com")) { return "PROXY a.example.com:3129"; }
+  if (dnsDomainIs(host, ".b.example.com")) { return "PROXY a.example.com:3129; ${last}"; }
+  return "DIRECT";
+}`;
+  const existing = [
+    { id: 'x', name: 'x', type: 'PROXY', host: 'a.example.com', port: 3129 },
+    { id: 'old', name: 'old', type: 'CHAIN', host: 'cluster', port: 8080, chainHops: ['x', 'DIRECT'] },
+  ];
+  const same = mergeImportedConfig(existing, parsePacScript(script('DIRECT')));
+  assert.deepEqual(same.proxies.map((p) => p.id), ['x', 'old']);
+  assert.deepEqual(same.rules.map((r) => r.targetProxy), ['x', 'old']);
+
+  // 內容不同的備援鏈必須保留，不可因同為 CHAIN 而被視為重複
+  const other = mergeImportedConfig(existing, parsePacScript(script('PROXY b.example.com:80')));
+  assert.equal(other.proxies.length, 4);
+  const added = other.proxies.find((p) => p.id === other.rules[1].targetProxy);
+  assert.equal(added.chainHops[0], 'x');
+  assert.equal(formatProxyString(added, other.proxies), 'PROXY a.example.com:3129; PROXY b.example.com:80');
 });
