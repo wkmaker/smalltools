@@ -1,4 +1,5 @@
 import type { ConditionType, PacImportResult, PacProjectConfig, ProxyNode, ProxyType, RoutingRule } from './types.ts';
+import { expandProxyChains } from './proxyChain.ts';
 import { normalizeProxyString, parseProxyHostPort } from './proxyHost.ts';
 
 /**
@@ -606,7 +607,7 @@ export function parsePacScript(content: string): PacImportResult {
       if (Array.isArray(parsed.proxies) && Array.isArray(parsed.rules)) {
         return {
           success: true,
-          proxies: parsed.proxies,
+          proxies: expandProxyChains(parsed.proxies),
           rules: parsed.rules,
           defaultAction: parsed.defaultAction || 'DIRECT',
           enableIpv6: !!parsed.enableIpv6,
@@ -669,6 +670,9 @@ export function parsePacScript(content: string): PacImportResult {
       proxyIdByString.set(pStr, node.id);
     }
   });
+
+  // 備援鏈字串還原為可編輯的 CHAIN 節點（節點 ID 不變，規則指向不受影響）
+  proxies.splice(0, proxies.length, ...expandProxyChains(proxies));
 
   // 尋找兜底預設行為 (通常是函式末尾的 return 語句)
   if (returnExpressions.length > 0) {
