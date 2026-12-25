@@ -3,7 +3,7 @@
 import React from 'react';
 import styles from '../pac-generator.module.css';
 import { ProxyNode, ProxyType } from '../types';
-import { formatProxyString } from '../engine';
+import { formatProxyString, parseProxyHostPort } from '../engine';
 import { TRANSLATIONS } from '../translations';
 
 type PacTranslations = (typeof TRANSLATIONS)[keyof typeof TRANSLATIONS];
@@ -133,7 +133,15 @@ export default function ProxyPoolPanel({
                     type="text"
                     value={proxy.host}
                     onChange={(e) => onUpdateProxy(proxy.id, { host: e.target.value })}
+                    onBlur={(e) => {
+                      // 貼入完整網址時拆成主機與埠，避免產生 "PROXY http://..." 這種瀏覽器不接受的格式
+                      const parsed = parseProxyHostPort(e.target.value);
+                      if (parsed.host !== proxy.host || parsed.port !== undefined) {
+                        onUpdateProxy(proxy.id, parsed);
+                      }
+                    }}
                     placeholder={t.proxyHost}
+                    aria-label={t.proxyHost}
                     className={`text-sm rounded-lg px-3 py-2 text-text-main focus:outline-none ${styles.fieldInput}`}
                   />
                   <div className="flex items-center gap-2">
