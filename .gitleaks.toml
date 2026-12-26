@@ -1,0 +1,33 @@
+# Gitleaks 設定：沿用預設規則，只放行已知的非祕密內容。
+# 每一條都同時限定「值」與「路徑」，其他位置出現真金鑰仍會被攔下。
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SSL 轉換工具的變數名稱（privateKeyPemPkcs1 / privateKeyPemPkcs8），不是金鑰"
+condition = "AND"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^privateKeyPemPkcs[18]$''']
+paths = ['''ssl-converter/''']
+
+[[allowlists]]
+description = "HAR 清理工具的示範資料（假 JWT 與假 token）"
+condition = "AND"
+targetRules = ["jwt", "generic-api-key"]
+regexTarget = "secret"
+regexes = [
+  '''MOCK_SIGNATURE_DO_NOT_USE''',
+  '''TJVA95OrM7E2cBab30RMHrHDcEfxjo''',
+  '''K7kK7mQ6lE23fG9h7j2k1L8''',
+  '''^sec_tok_987654321$''',
+]
+paths = ['''^app/har-cleaner/''']
+
+[[allowlists]]
+description = "憑證產生器介面文案中的 PEM 開頭提示字樣"
+condition = "AND"
+targetRules = ["private-key"]
+regexTarget = "secret"
+regexes = ['''^-----BEGIN PRIVATE KEY----- 內容''']
+paths = ['''^app/cert-generator/translations\.ts$''']
