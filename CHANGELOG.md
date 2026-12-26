@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Security
+- **CI 新增祕密掃描**：PR 會以 gitleaks 檢查新增的 commit，發現金鑰即擋下；示範資料與變數名稱的誤判列在 `.gitleaks.toml`。
+
 ## [1.44.2] - 2026-12-25
 
 ### Fixed
