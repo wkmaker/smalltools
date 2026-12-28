@@ -111,3 +111,46 @@ test('實領 = 薪資 − 勞保 − 健保 − 勞退自提 − 稅；雇主總
   assert.ok(r.emprTotalCost > 80000);
   assert.equal(r.emprTotalCost, 80000 + r.emprLabor + r.emprHealth + r.emprPension);
 });
+
+const calc2027 = (salary, extra = {}) =>
+  calculateSalary(
+    { year: 2027, salary, insuranceBase: NaN, dependents: 0, selfPensionRatio: 0, taxMethod: 'none', taxDependents: 0, ...extra },
+    YEAR_CONFIGS_JSON[2027],
+  );
+
+test('2027 最低工資 30,900：官方級距、勞保 13%、健保自付 479 / 雇主 1,495', () => {
+  const r = calc2027(30900);
+  assert.deepEqual([r.insuredLabor, r.insuredHealth, r.insuredPension, r.minSalary], [30900, 30900, 30900, 30900]);
+  assert.equal(r.empLabor, 803); // 30,900 × 13% × 20% = 803.4
+  assert.equal(r.empHealth, 479); // 衛福部公布金額
+  assert.equal(r.emprHealth, 1495);
+  assert.equal(calc2027(30901).insuredLabor, 31800);
+  assert.equal(calc2027(200000).insuredLabor, 45800);
+  const c = YEAR_CONFIGS_JSON[2027];
+  assert.deepEqual([c.labor_insurance, c.health_insurance, c.labor_pension].map(x => x.brackets.length), [10, 57, 62]);
+});
+
+test('所有年度級距首尾相接、無缺口或重疊', () => {
+  for (const c of Object.values(YEAR_CONFIGS_JSON))
+    for (const key of ['labor_insurance', 'health_insurance', 'labor_pension'])
+      c[key].brackets.forEach((b, i, all) => {
+        if (i > 0) assert.equal(b.min, all[i - 1].max + 1, `${c.year} ${key} 第 ${i + 1} 級`);
+      });
+});
+
+test('勞退第 21 級為 25,250 元（113～116 年官方分級表）', () => {
+  for (const c of Object.values(YEAR_CONFIGS_JSON)) {
+    assert.equal(findInsuredAmount(25250, c.labor_pension.brackets), 25250);
+    assert.equal(findInsuredAmount(25251, c.labor_pension.brackets), 26400);
+  }
+});
+
+test('2027 預扣稅：起扣點 90,501，超過 50 萬改用官方公式且與稅額表銜接', () => {
+  const tax = (salary, dep = 0) => calculateTaxFromConfig(salary, dep, YEAR_CONFIGS_JSON[2027], 2027);
+  assert.equal(tax(90500), 0);
+  assert.equal(tax(90501), 2020);
+  assert.equal(tax(500000), 100700);
+  assert.equal(tax(500001), 100908); // (500,001×12 − 600,000)×40% − 949,100，再除以 12
+  assert.equal(tax(600000), 140908);
+  assert.equal(tax(600000, 1), 137541);
+});

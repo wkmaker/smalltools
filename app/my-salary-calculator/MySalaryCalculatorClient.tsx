@@ -21,7 +21,7 @@ function formatNumber(val: number): string {
 export default function MySalaryCalculatorClient({ lang = 'zh-TW' }: Props) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS['zh-TW'];
 
-  const [selectedYear, setSelectedYear] = useState<number>(SUPPORTED_YEARS[0] || 2026);
+  const [selectedYear, setSelectedYear] = useState<number>(SUPPORTED_YEARS[0] || 2027);
   const [monthlySalary, setMonthlySalary] = useState<number | ''>(50000);
   const [customInsuranceBase, setCustomInsuranceBase] = useState<number | ''>('');
   const [dependents, setDependents] = useState<number>(0);
@@ -125,7 +125,7 @@ export default function MySalaryCalculatorClient({ lang = 'zh-TW' }: Props) {
     return () => clearTimeout(timer);
   }, [selectedYear, monthlySalary, customInsuranceBase, dependents, selfPensionRatio, taxMethod, taxDependents]);
 
-  const config = YEAR_CONFIGS_JSON[selectedYear] || YEAR_CONFIGS_JSON[2026];
+  const config = YEAR_CONFIGS_JSON[selectedYear] || YEAR_CONFIGS_JSON[2027];
   const numSalary = monthlySalary === '' ? 0 : monthlySalary;
   const numBase = customInsuranceBase === '' ? numSalary : customInsuranceBase;
 

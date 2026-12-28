@@ -6,7 +6,7 @@ export const TRANSLATIONS = {
     title: '薪資勞健保計算機',
     subtitle: 'TAIWAN SALARY & TAX CALCULATOR',
     description:
-      '專業免費的線上台灣薪資勞保健保計算機！支援 2024~2026 最新法規級距、實領薪資試算、勞退自提%、財政部扣繳稅額表與雇主負擔成本明細。',
+      '專業免費的線上台灣薪資勞保健保計算機！支援 2024~2027 最新法規級距、實領薪資試算、勞退自提%、財政部扣繳稅額表與雇主負擔成本明細。',
     langToggleLabel: 'English',
     langToggleUrl: '/my-salary-calculator/en/',
     salarySettings: '薪資與投保設定',
@@ -62,7 +62,7 @@ export const TRANSLATIONS = {
       },
       {
         q: '台灣薪資勞保費與健保費是如何計算的？員工與雇主各自的分攤比例是多少？',
-        a: '台灣勞工保險與全民健康保險的法定費率及勞雇政三方負擔比例如下：\n\n① 勞工保險（普通事故 11% + 就業保險 1% = 合計 12%）：\n勞工本人負擔 20%、雇主負擔 70%、政府補助 10%。計算公式為「勞保投保級距金額 × 12% × 20%」。\n\n② 全民健康保險（現行費率 5.17%）：\n勞工本人負擔 30%（含依附眷屬口數，最多計 3 口）、雇主負擔 60%（依法加計平均眷口數 0.56）、政府補助 10%。計算公式為「健保投保級距金額 × 5.17% × 30% × (1 + 眷屬人數)」。\n\n③ 投保級距查表制：\n勞健保並非直接以實領毛薪乘算，而是依「約定月薪總額」對照官方公告之投保薪資分級表級距進行申報。',
+        a: '台灣勞工保險與全民健康保險的法定費率及勞雇政三方負擔比例如下：\n\n① 勞工保險（2027 年起普通事故 12% + 就業保險 1% = 合計 13%，2026 年為 12.5%）：\n勞工本人負擔 20%、雇主負擔 70%、政府補助 10%。計算公式為「勞保投保級距金額 × 13% × 20%」。\n\n② 全民健康保險（現行費率 5.17%）：\n勞工本人負擔 30%（含依附眷屬口數，最多計 3 口）、雇主負擔 60%（依法加計平均眷口數 0.56）、政府補助 10%。計算公式為「健保投保級距金額 × 5.17% × 30% × (1 + 眷屬人數)」。\n\n③ 投保級距查表制：\n勞健保並非直接以實領毛薪乘算，而是依「約定月薪總額」對照官方公告之投保薪資分級表級距進行申報。',
       },
       {
         q: '健保「依附扶養眷屬」是如何收費的？若眷屬超過 3 人該如何計算？',
@@ -74,7 +74,7 @@ export const TRANSLATIONS = {
       },
       {
         q: '薪資每月「預扣所得稅」是如何計算的？有哪些扣繳方式？',
-        a: '雇主發放每月薪資時之所得稅扣繳規定如下：\n\n① 財政部薪資所得扣繳稅額表（查表法）：\n依員工每月應稅給付薪資總額及填報之扶養親屬人數查表扣繳。若薪資未達當年度起扣標準（例如單身無扶養約 88,501 元以下），當月預扣稅額為 0 元。\n\n② 固定 5% 預扣率：\n若未填報免稅額申報表或約定固定率扣繳，按每月給付總額預扣 5%。若每次應扣繳稅額未達新台幣 2,000 元（即月薪在 40,000 元以下），依法免予預扣。\n\n③ 預扣稅多退少補：\n每月預扣之稅款本質為「預先繳納」，於隔年 5 月申報綜合所得稅時會全數列為已扣繳稅額，多繳退稅、少繳補稅。',
+        a: '雇主發放每月薪資時之所得稅扣繳規定如下：\n\n① 財政部薪資所得扣繳稅額表（查表法）：\n依員工每月應稅給付薪資總額及填報之扶養親屬人數查表扣繳。若薪資未達當年度起扣標準（例如2026、2027 年單身無扶養者未達 90,501 元），當月預扣稅額為 0 元。\n\n② 固定 5% 預扣率：\n若未填報免稅額申報表或約定固定率扣繳，按每月給付總額預扣 5%。若每次應扣繳稅額未達新台幣 2,000 元（即月薪在 40,000 元以下），依法免予預扣。\n\n③ 預扣稅多退少補：\n每月預扣之稅款本質為「預先繳納」，於隔年 5 月申報綜合所得稅時會全數列為已扣繳稅額，多繳退稅、少繳補稅。',
       },
       {
         q: '雇主每個月聘僱一名員工的「總人事勞務營運成本」包含哪些項目？',
@@ -94,7 +94,7 @@ export const TRANSLATIONS = {
     title: 'Taiwan Salary & Tax Calculator',
     subtitle: 'TAIWAN SALARY & TAX CALCULATOR',
     description:
-      'Professional free online Taiwan salary & labor/health insurance calculator. Supports 2024-2026 regulations, net take-home pay, labor pension self-contribution, withholding tax, and employer total cost breakdowns.',
+      'Professional free online Taiwan salary & labor/health insurance calculator. Supports 2024-2027 regulations, net take-home pay, labor pension self-contribution, withholding tax, and employer total cost breakdowns.',
     langToggleLabel: '繁體中文',
     langToggleUrl: '/my-salary-calculator/',
     salarySettings: 'Salary & Insurance Settings',
@@ -150,7 +150,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'How are Taiwan Labor Insurance and National Health Insurance calculated? What are the contribution shares?',
-        a: 'Taiwan statutory social insurance premium rates and cost-sharing ratios among employees, employers, and government are as follows:\n\n① Labor Insurance (Ordinary Risk 11% + Employment Insurance 1% = 12% total):\nEmployee pays 20%, employer pays 70%, and government subsidizes 10%. Formula: Insured Salary Bracket × 12% × 20%.\n\n② National Health Insurance (Current rate 5.17%):\nEmployee pays 30% (including eligible dependents, capped at 3 dependents), employer pays 60% (factoring in statutory average dependent coefficient of 0.56), and government subsidizes 10%. Formula: Insured Health Bracket × 5.17% × 30% × (1 + Dependents Count).\n\n③ Salary Bracket System:\nContributions are determined by mapping gross monthly salary to official government tiered wage brackets rather than direct multiplication of gross earnings.',
+        a: 'Taiwan statutory social insurance premium rates and cost-sharing ratios among employees, employers, and government are as follows:\n\n① Labor Insurance (Ordinary Risk 12% + Employment Insurance 1% = 13% total from 2027; 12.5% in 2026):\nEmployee pays 20%, employer pays 70%, and government subsidizes 10%. Formula: Insured Salary Bracket × 13% × 20%.\n\n② National Health Insurance (Current rate 5.17%):\nEmployee pays 30% (including eligible dependents, capped at 3 dependents), employer pays 60% (factoring in statutory average dependent coefficient of 0.56), and government subsidizes 10%. Formula: Insured Health Bracket × 5.17% × 30% × (1 + Dependents Count).\n\n③ Salary Bracket System:\nContributions are determined by mapping gross monthly salary to official government tiered wage brackets rather than direct multiplication of gross earnings.',
       },
       {
         q: 'How are Health Insurance Dependents charged? What happens if an employee has more than 3 dependents?',
@@ -162,7 +162,7 @@ export const TRANSLATIONS = {
       },
       {
         q: 'How is Monthly Salary Withholding Tax calculated? What are the standard withholding methods?',
-        a: 'Income tax withholding on monthly employment earnings operates under Ministry of Finance regulations:\n\n① MOF Tax Withholding Table (Matrix Lookup):\nTax is withheld according to official monthly salary tax withholding tables based on taxable earnings and claimed dependents count. If earnings fall below the minimum withholding threshold (e.g., ~$88,501 TWD for single filers with zero dependents), zero tax is withheld.\n\n② Fixed 5% Withholding Rate:\nIf requested or without exemption filings, a flat 5% rate is applied. Under statutory threshold rules, if the computed tax is under 2,000 TWD (monthly salary below ~40,000 TWD), no withholding is required.\n\n③ Annual Tax Reconciliation:\nAll monthly withheld taxes are credited on annual tax returns filed in May, where excess deductions are refunded and underpayments settled.',
+        a: 'Income tax withholding on monthly employment earnings operates under Ministry of Finance regulations:\n\n① MOF Tax Withholding Table (Matrix Lookup):\nTax is withheld according to official monthly salary tax withholding tables based on taxable earnings and claimed dependents count. If earnings fall below the minimum withholding threshold (e.g., $90,501 TWD in 2026 and 2027 for single filers with zero dependents), zero tax is withheld.\n\n② Fixed 5% Withholding Rate:\nIf requested or without exemption filings, a flat 5% rate is applied. Under statutory threshold rules, if the computed tax is under 2,000 TWD (monthly salary below ~40,000 TWD), no withholding is required.\n\n③ Annual Tax Reconciliation:\nAll monthly withheld taxes are credited on annual tax returns filed in May, where excess deductions are refunded and underpayments settled.',
       },
       {
         q: 'What is the Employer Total Labor Cost for hiring an employee in Taiwan?',
