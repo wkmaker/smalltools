@@ -1,6 +1,8 @@
 // app/my-salary-calculator/salaryConfig.ts
-// 直接載入 2024, 2025, 2026 官方原始 JSON 設定檔 (包含完整投保級距表與扣繳稅額表)
+// 直接載入 2024, 2025, 2026, 2027 官方原始 JSON 設定檔 (包含完整投保級距表與扣繳稅額表)
 
+import { D, BigNumber } from '../utils/decimal.ts';
+import raw2027 from './config/2027.json' with { type: 'json' };
 import raw2026 from './config/2026.json' with { type: 'json' };
 import raw2025 from './config/2025.json' with { type: 'json' };
 import raw2024 from './config/2024.json' with { type: 'json' };
@@ -10,6 +12,7 @@ const TAX_TABLES: Record<number, number[][]> = {
   2024: (rawTaxTables as Record<string, number[][]>)['2024'],
   2025: (rawTaxTables as Record<string, number[][]>)['2024'], // 2024 與 2025 扣繳稅額表 100% 相同共用
   2026: (rawTaxTables as Record<string, number[][]>)['2026'],
+  2027: (rawTaxTables as Record<string, number[][]>)['2026'], // 財政部 116 年度稅額表與 115 年度逐格相同
 };
 
 export interface Bracket {
@@ -40,6 +43,7 @@ export interface YearConfigJSON {
 }
 
 export const YEAR_CONFIGS_JSON: Record<number, YearConfigJSON> = {
+  2027: raw2027 as YearConfigJSON,
   2026: raw2026 as YearConfigJSON,
   2025: raw2025 as YearConfigJSON,
   2024: raw2024 as YearConfigJSON,
@@ -58,11 +62,34 @@ export function findInsuredAmount(salary: number, brackets: Bracket[]): number {
   return brackets[brackets.length - 1].insured;
 }
 
+// 115、116 年度稅率級距：[全年應稅所得下限, 稅率, 累進差額]（兩年度相同）
+const TAX_BRACKETS_2026: ReadonlyArray<readonly [number, string, number]> = [
+  [5190000, '0.4', 949100],
+  [2770000, '0.3', 430100],
+  [1380000, '0.2', 153100],
+  [610000, '0.12', 42700],
+  [0, '0.05', 0],
+];
+
+/** 月薪超過稅額表上限（50 萬）時，依財政部稅額表說明（三）的公式計算每月應扣繳稅額 */
+function calculateTaxBeyondTable(salary: number, dependents: number): number {
+  // 本人免稅額 101,000 + 有配偶者標準扣除額 272,000 + 薪資所得特別扣除額 227,000
+  const taxable = D(salary).times(12).minus(600000).minus(D(dependents).times(101000));
+  const bracket = TAX_BRACKETS_2026.find(([floor]) => taxable.gt(floor));
+  if (!bracket) return 0;
+  return taxable
+    .times(bracket[1])
+    .minus(bracket[2])
+    .div(12)
+    .integerValue(BigNumber.ROUND_DOWN)
+    .toNumber();
+}
+
 // 薪資所得稅矩陣查表估算函數 (對照財政部薪資所得扣繳稅額表)
 export function lookupMatrixTax(salary: number, dependents: number, year: number): number {
-  let base = 90501;
-  if (year === 2024) base = 86001;
-  else if (year === 2025) base = 88501;
+  if (year >= 2026) return calculateTaxBeyondTable(salary, dependents);
+
+  const base = year === 2024 ? 86001 : 88501;
 
   // 扣除扶養親屬免稅額，每人每月約 8,400 元
   const shift = dependents * 8400;
@@ -77,21 +104,15 @@ export function lookupMatrixTax(salary: number, dependents: number, year: number
     return 2020 + Math.floor(k / 2) * 50 + (k % 2 === 1 ? 30 : 0);
   } else if (diff <= 75000) {
     const k = Math.floor((diff - 10500) / 500);
-    let startTax = 2560;
-    if (year === 2024) startTax = 2460;
-    else if (year === 2025) startTax = 2510;
+    const startTax = year === 2024 ? 2460 : 2510;
     return startTax + k * 60;
   } else if (diff <= 190000) {
     const k = Math.floor((diff - 75000) / 500);
-    let startTax = 10340;
-    if (year === 2024) startTax = 10140;
-    else if (year === 2025) startTax = 10240;
+    const startTax = year === 2024 ? 10140 : 10240;
     return startTax + k * 100;
   } else {
     const k = Math.floor((diff - 190000) / 500);
-    let startTax = 33340;
-    if (year === 2024) startTax = 32840;
-    else if (year === 2025) startTax = 33090;
+    const startTax = year === 2024 ? 32840 : 33090;
     return startTax + k * 150;
   }
 }
@@ -115,7 +136,7 @@ export function calculateTaxFromConfig(
     }
   }
 
-  const taxTable = TAX_TABLES[year] || TAX_TABLES[2026];
+  const taxTable = TAX_TABLES[year] || TAX_TABLES[2027];
   if (taxTable) {
     if (taxSalary < 80001) {
       return 0;

@@ -17,7 +17,7 @@ export const TOOL_UPDATED_AT: Record<string, string> = {
   '/mortgage-loan/': '2026-12-12',
   '/pledge-calculator/': '2026-12-15',
   '/futures-calculator/': '2026-12-15',
-  '/my-salary-calculator/': '2026-12-12',
+  '/my-salary-calculator/': '2026-12-28',
   '/hourly-rate-calculator/': '2026-12-15',
   '/resignation-calculator/': '2026-12-12',
   '/pregnancy-calculator/': '2026-12-23',
