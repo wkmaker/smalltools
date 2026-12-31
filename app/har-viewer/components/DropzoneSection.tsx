@@ -49,21 +49,19 @@ export default function DropzoneSection({
     e.target.value = '';
   };
 
+  // 不攔截冒泡：HarViewerClient 的 window 監聽要收到 dragleave / drop 才能關閉全螢幕提示，重複載入由 defaultPrevented 防止
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    e.stopPropagation();
     if (!isDragOver) setIsDragOver(true);
   };
 
   const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    e.stopPropagation();
     setIsDragOver(false);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    e.stopPropagation();
     setIsDragOver(false);
     const file = e.dataTransfer?.files?.[0];
     if (file) {
