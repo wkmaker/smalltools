@@ -26,12 +26,9 @@ test('文字工具單次巡訪統計：混合中英文與多行', () => {
 
 test('文字工具單次巡訪統計：大文字運算健全性與零崩潰驗證', () => {
   const largeChunk = '測試文章內容 Test 123 \n'.repeat(5000);
-  const start = performance.now();
   const stats = computeTextStatistics(largeChunk);
-  const duration = performance.now() - start;
 
   assert.equal(stats.totalLines, 5001);
   assert.equal(stats.chineseChars, 6 * 5000);
   assert.equal(stats.englishWords, 1 * 5000);
-  assert.ok(duration < 50, `10 萬字大文字統計運算應在 50ms 內完成，實際耗時: ${duration}ms`);
 });

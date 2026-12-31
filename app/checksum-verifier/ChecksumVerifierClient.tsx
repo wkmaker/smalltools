@@ -173,12 +173,17 @@ export default function ChecksumVerifierClient({ lang = 'zh-TW' }: Props) {
 
   // 全域 Drag & Drop 監聽（持續性拖曳上傳 UX）
   useEffect(() => {
+    // 只處理檔案拖曳；拖曳文字須保留瀏覽器預設行為，才能放進輸入框
+    const hasFiles = (e: DragEvent) => Boolean(e.dataTransfer?.types?.includes('Files'));
+
     const handleDragEnter = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
       e.preventDefault();
       dragCounterRef.current += 1;
-      if (e.dataTransfer?.types?.includes('Files')) setIsDraggingGlobal(true);
+      setIsDraggingGlobal(true);
     };
     const handleDragLeave = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
       e.preventDefault();
       dragCounterRef.current -= 1;
       if (dragCounterRef.current <= 0) {
@@ -186,12 +191,15 @@ export default function ChecksumVerifierClient({ lang = 'zh-TW' }: Props) {
         setIsDraggingGlobal(false);
       }
     };
-    const handleDragOver = (e: DragEvent) => e.preventDefault();
+    const handleDragOver = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+    };
     const handleDrop = (e: DragEvent) => {
       dragCounterRef.current = 0;
       setIsDraggingGlobal(false);
       // 落在頁內拖放區時，該區 onDrop 已加入檔案並 preventDefault；冒泡到 window 不可再加一次
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || !hasFiles(e)) return;
       e.preventDefault();
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) addFiles(e.dataTransfer.files);
     };
